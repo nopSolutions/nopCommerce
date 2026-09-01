@@ -2434,6 +2434,18 @@ public partial class ImportManager : IImportManager
                     case "RecurringTotalCycles":
                         product.RecurringTotalCycles = property.IntValue;
                         break;
+                    case "SpecifyAffiliateCommission":
+                        product.SpecifyAffiliateCommission = property.BooleanValue;
+                        break;
+                    case "AffiliateUsePercentage":
+                        product.AffiliateUsePercentage = property.BooleanValue;
+                        break;
+                    case "AffiliateCommissionAmount":
+                        product.AffiliateCommissionAmount = property.DecimalValueNullable;
+                        break;
+                    case "AffiliateCommissionPercentage":
+                        product.AffiliateCommissionPercentage = property.DecimalValueNullable;
+                        break;
                     case "IsRental":
                         product.IsRental = property.BooleanValue;
                         break;
@@ -3449,6 +3461,12 @@ public partial class ImportManager : IImportManager
                         break;
                     case "AffiliateId":
                         order.AffiliateId = property.IntValue;
+                        break;
+                    case "AffiliateCommissionId":
+                        order.AffiliateCommissionId = property.IntValueNullable;
+                        break;
+                    case "AffiliateCommissionAmount":
+                        order.AffiliateCommissionAmount = property.DecimalValueNullable;
                         break;
                     case "PaymentMethodSystemName":
                         order.PaymentMethodSystemName = property.StringValue;
