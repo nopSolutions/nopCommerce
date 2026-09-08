@@ -11,7 +11,7 @@
             <span asp-validation-for="FilterLevelEnabled"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="FilterLevelEnabled" disable-auto-generation="true">
+    <div class="nested-setting">
         <div class="form-group row" id="pnlDisplayOnHomePage">
             <div class="col-md-3">
                 <nop-label asp-for="DisplayOnHomePage" />
@@ -31,7 +31,7 @@
             </div>
         </div>
         
-    </nop-nested-setting>
+    </div>
 </div>
 <script>
     $(function() {

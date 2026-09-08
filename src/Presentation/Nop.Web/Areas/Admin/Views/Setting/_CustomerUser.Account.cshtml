@@ -12,7 +12,7 @@
             <span asp-validation-for="CustomerSettings.UsernamesEnabled"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="CustomerSettings.UsernamesEnabled">
+    <div class="nested-setting">
         <div class="form-group row advanced-setting">
             <div class="col-md-3">
                 <nop-label asp-for="CustomerSettings.AllowUsersToChangeUsernames" />
@@ -40,7 +40,7 @@
                 <span asp-validation-for="CustomerSettings.UsernameValidationEnabled"></span>
             </div>
         </div>
-        <nop-nested-setting asp-for="CustomerSettings.UsernameValidationEnabled">
+        <div class="nested-setting">
             <div class="form-group row advanced-setting">
                 <div class="col-md-3">
                     <nop-label asp-for="CustomerSettings.UsernameValidationRule" />
@@ -59,8 +59,8 @@
                     <span asp-validation-for="CustomerSettings.UsernameValidationUseRegex"></span>
                 </div>
             </div>
-        </nop-nested-setting>
-    </nop-nested-setting>
+        </div>
+    </div>
     <div class="form-group row advanced-setting">
         <div class="col-md-3">
             <nop-label asp-for="CustomerSettings.CustomerNameFormat" />
@@ -79,7 +79,7 @@
             <span asp-validation-for="CustomerSettings.AllowCustomersToUploadAvatars"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="CustomerSettings.AllowCustomersToUploadAvatars">
+    <div class="nested-setting">
         <div class="form-group row">
             <div class="col-md-3">
                 <nop-label asp-for="CustomerSettings.DefaultAvatarEnabled" />
@@ -89,7 +89,7 @@
                 <span asp-validation-for="CustomerSettings.DefaultAvatarEnabled"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
     <div class="form-group row">
         <div class="col-md-3">
             <nop-label asp-for="CustomerSettings.HideDownloadableProductsTab" />

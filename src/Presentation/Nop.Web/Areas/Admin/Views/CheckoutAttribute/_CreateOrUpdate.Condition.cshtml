@@ -13,7 +13,7 @@
                 <span asp-validation-for="ConditionModel.EnableCondition"></span>
             </div>
         </div>
-        <nop-nested-setting asp-for="ConditionModel.EnableCondition">
+        <div class="nested-setting">
             @if (Model.ConditionModel.ConditionAttributes.Count > 0)
             {
                 <div class="form-group row">
@@ -100,7 +100,7 @@
                     </div>
                 </div>
             }
-        </nop-nested-setting>
+        </div>
     </div>
 }
 else

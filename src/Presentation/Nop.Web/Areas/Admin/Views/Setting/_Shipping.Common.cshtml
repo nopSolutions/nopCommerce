@@ -41,7 +41,7 @@
                 <span asp-validation-for="AllowPickupInStore"></span>
             </div>
         </div>
-        <nop-nested-setting asp-for="AllowPickupInStore">
+        <div class="nested-setting">
             <div class="form-group row advanced-setting">
                 <div class="col-md-3">
                     <nop-override-store-checkbox asp-for="IgnoreAdditionalShippingChargeForPickupInStore_OverrideForStore" asp-input="IgnoreAdditionalShippingChargeForPickupInStore" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -62,7 +62,7 @@
                     <span asp-validation-for="DisplayPickupPointsOnMap"></span>
                 </div>
             </div>
-            <nop-nested-setting asp-for="DisplayPickupPointsOnMap">
+            <div class="nested-setting">
                 <div class="form-group row advanced-setting">
                     <div class="col-md-3">
                         <nop-override-store-checkbox asp-for="GoogleMapsApiKey_OverrideForStore" asp-input="GoogleMapsApiKey" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -73,8 +73,8 @@
                         <span asp-validation-for="GoogleMapsApiKey"></span>
                     </div>
                 </div>
-            </nop-nested-setting>
-        </nop-nested-setting>
+            </div>
+        </div>
         <div class="form-group row">
             <div class="col-md-3">
                 <nop-override-store-checkbox asp-for="FreeShippingOverXEnabled_OverrideForStore" asp-input="FreeShippingOverXEnabled" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -85,7 +85,7 @@
                 <span asp-validation-for="FreeShippingOverXEnabled"></span>
             </div>
         </div>
-        <nop-nested-setting asp-for="FreeShippingOverXEnabled">
+        <div class="nested-setting">
             <div class="form-group row">
                 <div class="col-md-3">
                     <nop-override-store-checkbox asp-for="FreeShippingOverXValue_OverrideForStore" asp-input="FreeShippingOverXValue" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -106,7 +106,7 @@
                     <span asp-validation-for="FreeShippingOverXIncludingTax"></span>
                 </div>
             </div>
-        </nop-nested-setting>
+        </div>
         <div class="form-group row advanced-setting">
             <div class="col-md-3">
                 <nop-override-store-checkbox asp-for="UseWarehouseLocation_OverrideForStore" asp-input="UseWarehouseLocation" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />

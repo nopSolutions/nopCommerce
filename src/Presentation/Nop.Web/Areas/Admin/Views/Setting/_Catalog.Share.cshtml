@@ -11,7 +11,7 @@
             <span asp-validation-for="ShowShareButton"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="ShowShareButton">
+    <div class="nested-setting">
         <div class="form-group row advanced-setting">
             <div class="col-md-3">
                 <nop-override-store-checkbox asp-for="PageShareCode_OverrideForStore" asp-input="PageShareCode" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -22,7 +22,7 @@
                 <span asp-validation-for="PageShareCode"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
     <div class="form-group row">
         <div class="col-md-3">
             <nop-override-store-checkbox asp-for="EmailAFriendEnabled_OverrideForStore" asp-input="EmailAFriendEnabled" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -33,7 +33,7 @@
             <span asp-validation-for="EmailAFriendEnabled"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="EmailAFriendEnabled">
+    <div class="nested-setting">
         <div class="form-group row advanced-setting">
             <div class="col-md-3">
                 <nop-override-store-checkbox asp-for="AllowAnonymousUsersToEmailAFriend_OverrideForStore" asp-input="AllowAnonymousUsersToEmailAFriend" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -44,5 +44,5 @@
                 <span asp-validation-for="AllowAnonymousUsersToEmailAFriend"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
 </div>

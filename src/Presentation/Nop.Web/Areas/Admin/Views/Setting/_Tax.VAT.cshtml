@@ -11,7 +11,7 @@
             <span asp-validation-for="EuVatEnabled"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="EuVatEnabled">
+    <div class="nested-setting">
         <div class="form-group row">
             <div class="col-md-3">
                 <nop-override-store-checkbox asp-for="EuVatEnabledForGuests_OverrideForStore" asp-input="EuVatEnabledForGuests" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -82,7 +82,7 @@
                 <span asp-validation-for="EuVatUseWebService"></span>
             </div>
         </div>
-        <nop-nested-setting asp-for="EuVatUseWebService">
+        <div class="nested-setting">
             <div class="form-group row">
                 <div class="col-md-3">
                     <nop-override-store-checkbox asp-for="HmrcApiUrl_OverrideForStore" asp-input="HmrcApiUrl" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -113,6 +113,6 @@
                     <span asp-validation-for="HmrcClientSecret"></span>
                 </div>
             </div>
-        </nop-nested-setting>
-    </nop-nested-setting>
+        </div>
+    </div>
 </div>

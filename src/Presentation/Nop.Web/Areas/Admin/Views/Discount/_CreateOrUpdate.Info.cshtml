@@ -154,7 +154,7 @@
             <span asp-validation-for="UsePercentage"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="UsePercentage" disable-auto-generation="true">
+    <div class="nested-setting">
         <div class="form-group row" id="pnlDiscountPercentage">
             <div class="col-md-3">
                 <nop-label asp-for="DiscountPercentage" />
@@ -173,7 +173,7 @@
                 <span asp-validation-for="MaximumDiscountAmount"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
     <div class="form-group row" id="pnlDiscountAmount">
         <div class="col-md-3">
             <nop-label asp-for="DiscountAmount" />
@@ -192,7 +192,7 @@
             <span asp-validation-for="RequiresCouponCode"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="RequiresCouponCode" disable-auto-generation="true">
+    <div class="nested-setting">
         <div class="form-group row" id="pnlCouponCode">
             <div class="col-md-3">
                 <nop-label asp-for="CouponCode" />
@@ -202,8 +202,6 @@
                 <span asp-validation-for="CouponCode"></span>
             </div>
         </div>
-    </nop-nested-setting>
-    <nop-nested-setting asp-for="RequiresCouponCode" disable-auto-generation="true">
         <div class="form-group row" id="pnlDiscountUrl">
             <div class="col-md-3">
                 <nop-label asp-for="DiscountUrl" />
@@ -212,7 +210,7 @@
                 <div class="form-text-row">@Model.DiscountUrl</div>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
     <div class="form-group advanced-setting row">
         <div class="col-md-3">
             <nop-label asp-for="StartDateUtc" />

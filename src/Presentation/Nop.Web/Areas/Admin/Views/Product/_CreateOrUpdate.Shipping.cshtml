@@ -11,7 +11,7 @@
                 <span asp-validation-for="IsShipEnabled"></span>
             </div>
         </div>
-        <nop-nested-setting asp-for="IsShipEnabled">
+        <div class="nested-setting">
             <div class="form-group row @(Model.ProductEditorSettingsModel.Weight ? null : "advanced-setting")">
                 <div class="col-md-3">
                     <nop-label asp-for="Weight" />
@@ -84,6 +84,6 @@
                     <span asp-validation-for="DeliveryDateId"></span>
                 </div>
             </div>
-        </nop-nested-setting>
+        </div>
     </div>
 </div>

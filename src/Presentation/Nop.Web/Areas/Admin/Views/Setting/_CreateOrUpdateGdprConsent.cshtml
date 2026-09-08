@@ -3,7 +3,7 @@
 <div asp-validation-summary="ModelOnly"></div>
 <input asp-for="Id" type="hidden" />
 
-<section class="content">
+<section class="app-content">
     <div class="container-fluid">
         <div class="form-horizontal">
             <div class="cards-group">
@@ -47,7 +47,7 @@
                         </div>
                         @if (Model.Locales.Count == 1)
                         {
-                            <nop-nested-setting asp-for="IsRequired" disable-auto-generation="true">
+                            <div class="nested-setting">
                                 <div id="pnlRequiredMessage">
                                     <div class="form-group row">
                                         <div class="col-md-3">
@@ -59,7 +59,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </nop-nested-setting>
+                            </div>
                         }
                         else
                         {

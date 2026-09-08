@@ -31,7 +31,7 @@
             <span asp-validation-for="EmailWishlistEnabled"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="EmailWishlistEnabled">
+    <div class="nested-setting">
         <div class="form-group row">
             <div class="col-md-3">
                 <nop-override-store-checkbox asp-for="AllowAnonymousUsersToEmailWishlist_OverrideForStore" asp-input="AllowAnonymousUsersToEmailWishlist" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -42,7 +42,7 @@
                 <span asp-validation-for="AllowAnonymousUsersToEmailWishlist"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
     <div class="form-group row">
         <div class="col-md-3">
             <nop-override-store-checkbox asp-for="AllowMultipleWishlist_OverrideForStore" asp-input="AllowMultipleWishlist" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -53,7 +53,7 @@
             <span asp-validation-for="AllowMultipleWishlist"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="AllowMultipleWishlist">
+    <div class="nested-setting">
         <div class="form-group row">
             <div class="col-md-3">
                 <nop-override-store-checkbox asp-for="MaximumNumberOfCustomWishlist_OverrideForStore" asp-input="MaximumNumberOfCustomWishlist" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -64,7 +64,7 @@
                 <span asp-validation-for="MaximumNumberOfCustomWishlist"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
     <div class="form-group row">
         <div class="col-md-3">
             <nop-override-store-checkbox asp-for="AllowOutOfStockItemsToBeAddedToWishlist_OverrideForStore" asp-input="AllowOutOfStockItemsToBeAddedToWishlist" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />

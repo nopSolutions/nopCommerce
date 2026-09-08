@@ -154,7 +154,7 @@
                     <div class="col-md-9 offset-md-3 mb-3">
                         @if (!string.IsNullOrEmpty(Model.UseSandbox ? Model.SandboxSignUpUrl : Model.LiveSignUpUrl))
                         {
-                            <a id="onboardingButton" href="@(Model.UseSandbox ? Model.SandboxSignUpUrl : Model.LiveSignUpUrl)" target="_blank" class="btn btn-info" data-paypal-onboard-complete="onboardedCallback" data-paypal-button="true" onclick="return onboarding();">
+                            <a id="onboardingButton" href="@(Model.UseSandbox ? Model.SandboxSignUpUrl : Model.LiveSignUpUrl)" target="_blank" class="btn btn-info text-white" data-paypal-onboard-complete="onboardedCallback" data-paypal-button="true" onclick="return onboarding();">
                                 @T("Plugins.Payments.PayPalCommerce.Onboarding.Button")
                             </a>
                             <script src="@PayPalCommerceDefaults.Onboarding.ScriptUrl" id="paypal-js"></script>
@@ -255,7 +255,7 @@
                             <span asp-validation-for="SetCredentialsManually"></span>
                         </div>
                     </div>
-                    <nop-nested-setting asp-for="SetCredentialsManually" id="pnlCredentials" disable-auto-generation="true">
+                    <div class="nested-setting">
                         <div class="form-group row">
                             <div class="col-md-3">
                                 <nop-override-store-checkbox asp-for="ClientId_OverrideForStore" asp-input="ClientId" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -286,7 +286,7 @@
                                 <span asp-validation-for="MerchantId"></span>
                             </div>
                         </div>
-                    </nop-nested-setting>
+                    </div>
                 }
                 @if (Model.IsConfigured)
                 {
@@ -310,7 +310,7 @@
                             <span asp-validation-for="UseCardFields"></span>
                         </div>
                     </div>
-                    <nop-nested-setting asp-for="UseCardFields">
+                    <div class="nested-setting">
                         <div class="form-group row">
                             <div class="col-md-3">
                                 <nop-override-store-checkbox asp-for="CustomerAuthenticationRequired_OverrideForStore" asp-input="CustomerAuthenticationRequired" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -321,7 +321,7 @@
                                 <span asp-validation-for="CustomerAuthenticationRequired"></span>
                             </div>
                         </div>
-                    </nop-nested-setting>
+                    </div>
                     <div class="form-group row">
                         <div class="col-md-3">
                             <nop-override-store-checkbox asp-for="UseApplePay_OverrideForStore" asp-input="UseApplePay" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -422,7 +422,7 @@
                                     <span asp-validation-for="DisplayLogoInHeaderLinks"></span>
                                 </div>
                             </div>
-                            <nop-nested-setting asp-for="DisplayLogoInHeaderLinks">
+                            <div class="nested-setting">
                                 <div class="form-group row advanced-setting">
                                     <div class="col-md-3">
                                         <nop-override-store-checkbox asp-for="LogoInHeaderLinks_OverrideForStore" asp-input="LogoInHeaderLinks" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -433,7 +433,7 @@
                                         <span asp-validation-for="LogoInHeaderLinks"></span>
                                     </div>
                                 </div>
-                            </nop-nested-setting>
+                            </div>
                             <div class="form-group row advanced-setting">
                                 <div class="col-md-3">
                                     <nop-override-store-checkbox asp-for="DisplayLogoInFooter_OverrideForStore" asp-input="DisplayLogoInFooter" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -444,7 +444,7 @@
                                     <span asp-validation-for="DisplayLogoInFooter"></span>
                                 </div>
                             </div>
-                            <nop-nested-setting asp-for="DisplayLogoInFooter">
+                            <div class="nested-setting">
                                 <div class="form-group row advanced-setting">
                                     <div class="col-md-3">
                                         <nop-override-store-checkbox asp-for="LogoInFooter_OverrideForStore" asp-input="LogoInFooter" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -455,7 +455,7 @@
                                         <span asp-validation-for="LogoInFooter"></span>
                                     </div>
                                 </div>
-                            </nop-nested-setting>
+                            </div>
                         </div>
                     </div>
                     <div class="form-group row"></div>

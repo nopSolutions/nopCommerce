@@ -119,7 +119,7 @@
                             <span asp-validation-for="AutoSyncEnabled"></span>
                         </div>
                     </div>
-                    <nop-nested-setting asp-for="AutoSyncEnabled">
+                    <div class="nested-setting">
                         <div class="form-group row">
                             <div class="col-md-3">
                                 <nop-label asp-for="AutoSyncPeriod" />
@@ -129,7 +129,7 @@
                                 <span asp-validation-for="AutoSyncPeriod"></span>
                             </div>
                         </div>
-                    </nop-nested-setting>
+                    </div>
                     <div class="form-group row">
                         <div class="col-md-3">
                             <nop-override-store-checkbox asp-for="ProductPictureSize_OverrideForStore" asp-input="ProductPictureSize" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />

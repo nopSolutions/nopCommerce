@@ -14,12 +14,14 @@
       asp-route-customerIdInput="@customerIdInput"
       asp-route-customerInfoInput="@customerInfoInput"
       asp-route-btnId="@btnId">
-    <div class="content-header clearfix">
-        <h1 class="float-left">
-            @T("Admin.Vendors.PmCustomer.Choose")
-        </h1>
-        <div class="float-right">
-            &nbsp;
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <h1>
+                @T("Admin.Vendors.PmCustomer.Choose")
+            </h1>
+            <div class="app-content-header-actions">
+                &nbsp;
+            </div>
         </div>
     </div>
 
@@ -38,7 +40,7 @@
     else
     {
         <input type="hidden" asp-for="AddCustomerToVendorModel.CustomerId" />
-        <div class="content">
+        <div class="app-content">
             <div class="form-horizontal">
                 <div class="cards-group">
                     <div class="card card-default card-search card-popup">

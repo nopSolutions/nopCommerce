@@ -11,7 +11,7 @@
             <span asp-validation-for="DistributedCacheConfigModel.Enabled"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="DistributedCacheConfigModel.Enabled" disable-auto-generation="true">
+    <div class="nested-setting">
         <div class="form-group row" id="distributed-cache-type">
             <div class="col-md-3">
                 <nop-label asp-for="DistributedCacheConfigModel.DistributedCacheTypeValues" />
@@ -65,7 +65,7 @@
                 <span asp-validation-for="DistributedCacheConfigModel.PublishIntervalMs"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
 </div>
 <script>
     $(function() {

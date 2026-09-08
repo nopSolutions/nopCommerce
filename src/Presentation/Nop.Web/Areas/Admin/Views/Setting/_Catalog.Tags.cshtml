@@ -21,7 +21,7 @@
             <span asp-validation-for="ProductsByTagAllowCustomersToSelectPageSize"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="ProductsByTagAllowCustomersToSelectPageSize" disable-auto-generation="true">
+    <div class="nested-setting">
         <div class="form-group row" id="pnlProductsByTagPageSize">
             <div class="col-md-3">
                 <nop-override-store-checkbox asp-for="ProductsByTagPageSize_OverrideForStore" asp-input="ProductsByTagPageSize" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -42,7 +42,7 @@
                 <span asp-validation-for="ProductsByTagPageSizeOptions"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
     <div class="form-group row">
         <div class="col-md-3">
             <nop-override-store-checkbox asp-for="ProductsByTagPriceRangeFiltering_OverrideForStore" asp-input="ProductsByTagPriceRangeFiltering" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -53,7 +53,7 @@
             <span asp-validation-for="ProductsByTagPriceRangeFiltering"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="ProductsByTagPriceRangeFiltering">
+    <div class="nested-setting">
         <div class="form-group row advanced-setting">
             <div class="col-md-3">
                 <nop-override-store-checkbox asp-for="ProductsByTagManuallyPriceRange_OverrideForStore" asp-input="ProductsByTagManuallyPriceRange" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -64,7 +64,7 @@
                 <span asp-validation-for="ProductsByTagManuallyPriceRange"></span>
             </div>
         </div>
-        <nop-nested-setting asp-for="ProductsByTagManuallyPriceRange">
+        <div class="nested-setting">
             <div class="form-group row advanced-setting">
                 <div class="col-md-3">
                     <nop-override-store-checkbox asp-for="ProductsByTagPriceFrom_OverrideForStore" asp-input="ProductsByTagPriceFrom" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -85,8 +85,8 @@
                     <span asp-validation-for="ProductsByTagPriceTo"></span>
                 </div>
             </div>
-        </nop-nested-setting>
-    </nop-nested-setting>
+        </div>
+    </div>
 </div>
 
 <script>

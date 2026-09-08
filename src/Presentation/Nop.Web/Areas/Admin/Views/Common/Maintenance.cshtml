@@ -40,19 +40,21 @@
     var hideClearSearchHistoryBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideClearSearchHistoryAttributeName);
 }
 
-<div class="content-header clearfix">
-    <h1 class="float-left">
-        @T("Admin.System.Maintenance")
-    </h1>
-    <div class="float-right">
-        &nbsp;
-        @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.MaintenanceButtons, additionalData = Model })
+<div class="app-content-header">
+    <div class="container-fluid">
+        <h1>
+            @T("Admin.System.Maintenance")
+        </h1>
+        <div class="app-content-header-actions">
+            &nbsp;
+            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.MaintenanceButtons, additionalData = Model })
+        </div>
     </div>
 </div>
 
 <form asp-controller="Common" asp-action="Maintenance" method="post">
 	<input type="hidden" asp-for="BackupSupported" />
-    <section class="content">
+    <section class="app-content">
         <div class="container-fluid">
             <div class="form-horizontal">
                 <nop-doc-reference asp-string-resource="@T("Admin.Documentation.Reference.Maintenance", Docs.Maintenance + Utm.OnAdmin)"/>

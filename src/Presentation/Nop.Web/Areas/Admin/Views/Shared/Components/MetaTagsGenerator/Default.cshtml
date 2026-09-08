@@ -49,7 +49,7 @@
                 success: function (data, textStatus, jqXHR) { 
                     if (data.error) {
                         displayBarNotification(data.error, @((int)NotifyType.Warning));
-                        $('#backTop').click();
+                        $('#backTop').trigger('click');
                     }else{
                         $('#@Model.MetaTitleElementId').val(data.Title);
                         $('#@Model.MetaKeywordsElementId').val(data.Keywords);

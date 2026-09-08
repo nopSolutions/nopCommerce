@@ -7,20 +7,22 @@
     NopHtml.SetActiveMenuItemSystemName("Newsletter subscription types");
 }
 
-<div class="content-header clearfix">
-    <h1 class="float-left">
-        @T("Admin.Promotions.NewsLetterSubscriptionType")
-    </h1>
-    <div class="float-right">
-        <a href="@Url.Action("Create")" class="btn btn-primary">
-            <i class="fas fa-square-plus"></i>
-            @T("Admin.Common.AddNew")
-        </a>
-        @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.NewsLetterSubscriptionTypeListButtons, additionalData = Model })
+<div class="app-content-header">
+    <div class="container-fluid">
+        <h1>
+            @T("Admin.Promotions.NewsLetterSubscriptionType")
+        </h1>
+        <div class="app-content-header-actions">
+            <a href="@Url.Action("Create")" class="btn btn-primary">
+                <i class="fas fa-square-plus"></i>
+                @T("Admin.Common.AddNew")
+            </a>
+            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.NewsLetterSubscriptionTypeListButtons, additionalData = Model })
+        </div>
     </div>
 </div>
 
-<section class="content">
+<section class="app-content">
     <div class="container-fluid">
         <div class="form-horizontal">
             <div class="cards-group">

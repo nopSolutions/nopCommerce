@@ -17,28 +17,30 @@
 }
 
 <form asp-controller="NewsLetterSubscription" asp-action="List" method="post">
-    <div class="content-header clearfix">
-        <h1 class="float-left">
-            @T("Admin.Promotions.NewsLetterSubscriptions")
-        </h1>
-        <div class="float-right">
-            <a asp-action="Create" class="btn btn-primary">
-                <i class="fas fa-square-plus"></i>
-                @T("Admin.Common.AddNew")
-            </a>
-            <button asp-action="ExportCSV" type="submit" name="exportcsv" class="btn btn-success">
-                <i class="fas fa-download"></i>
-                @T("Admin.Common.ExportToCsv")
-            </button>
-            <button type="button" name="importcsv" class="btn bg-olive" data-toggle="modal" data-target="#importcsv-window">
-                <i class="fas fa-upload"></i>
-                @T("Admin.Common.ImportFromCsv")
-            </button>
-            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.NewsLetterSubscriptionListButtons, additionalData = Model })
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <h1>
+                @T("Admin.Promotions.NewsLetterSubscriptions")
+            </h1>
+            <div class="app-content-header-actions">
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="fas fa-square-plus"></i>
+                    @T("Admin.Common.AddNew")
+                </a>
+                <button asp-action="ExportCSV" type="submit" name="exportcsv" class="btn btn-success">
+                    <i class="fas fa-download"></i>
+                    @T("Admin.Common.ExportToCsv")
+                </button>
+                <button type="button" name="importcsv" class="btn text-bg-olive" data-bs-toggle="modal" data-bs-target="#importcsv-window">
+                    <i class="fas fa-upload"></i>
+                    @T("Admin.Common.ImportFromCsv")
+                </button>
+                @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.NewsLetterSubscriptionListButtons, additionalData = Model })
+            </div>
         </div>
     </div>
 
-    <section class="content">
+    <section class="app-content">
     <div class="container-fluid">
         <div class="form-horizontal">
             <div class="cards-group">
@@ -199,12 +201,12 @@
 </form>
 
 @*import emails form*@
-<div id="importcsv-window" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="importcsv-window-title">
+<div id="importcsv-window" class="modal fade" tabindex="-1" aria-labelledby="importcsv-window-title">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="importcsv-window-title">@T("Admin.Common.ImportFromCsv")</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>                
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>                
             </div>
             <form asp-controller="NewsLetterSubscription" asp-action="ImportCsv" method="post" enctype="multipart/form-data">
                 <div class="form-horizontal">

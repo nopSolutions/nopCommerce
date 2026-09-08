@@ -71,13 +71,13 @@ public partial class NopTabTagHelper : TagHelper
         var linkTag = new TagBuilder("a")
         {
             Attributes =
-            {
-                new KeyValuePair<string, string>("data-tab-name", Name),
-                new KeyValuePair<string, string>("href", $"#{Name}"),
-                new KeyValuePair<string, string>("data-toggle", "pill"),
-                new KeyValuePair<string, string>("role", "tab"),
-                new KeyValuePair<string, string>("aria-selected", "false"),
-            }
+        {
+            new KeyValuePair<string, string>("data-tab-name", Name),
+            new KeyValuePair<string, string>("href", $"#{Name}"),
+            new KeyValuePair<string, string>("data-bs-toggle", "pill"),
+            new KeyValuePair<string, string>("role", "tab"),
+            new KeyValuePair<string, string>("aria-selected", tabNameToSelect == Name ? "true" : "false"),
+        }
         };
         //active class
         if (tabNameToSelect == Name)
@@ -94,22 +94,17 @@ public partial class NopTabTagHelper : TagHelper
         tabTitle.InnerHtml.AppendHtml(await linkTag.RenderHtmlContentAsync());
 
         //tab content
-        var tabContenttop = new TagBuilder("div");
-        tabContenttop.AddCssClass("card-body");
-
         var tabContent = new TagBuilder("div");
-        tabContent.AddCssClass("tab-pane fade{0}");
+        tabContent.AddCssClass("tab-pane fade");
         tabContent.Attributes.Add("id", Name);
         tabContent.Attributes.Add("role", "tabpanel");
 
         var childContent = await output.GetChildContentAsync();
         tabContent.InnerHtml.AppendHtml(childContent.GetContent());
 
-        tabContenttop.InnerHtml.AppendHtml(await tabContent.RenderHtmlContentAsync());
-
         //active class
         if (tabNameToSelect == Name)
-            tabContent.AddCssClass("active");
+            tabContent.AddCssClass("show active");
 
         //add to context
         var tabContext = (List<NopTabContextItem>)context.Items[typeof(NopTabsTagHelper)];

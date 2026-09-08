@@ -12,7 +12,7 @@
             <span asp-validation-for="ArtificialIntelligenceSettingsModel.Enabled"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="ArtificialIntelligenceSettingsModel.Enabled">
+    <div class="nested-setting">
         <div class="form-group row">
             <div class="col-md-3">
                 <nop-label asp-for="ArtificialIntelligenceSettingsModel.ProviderTypeId"/>
@@ -61,7 +61,7 @@
                 <span asp-validation-for="ArtificialIntelligenceSettingsModel.AllowProductDescriptionGeneration"></span>
             </div>
         </div>
-        <nop-nested-setting asp-for="ArtificialIntelligenceSettingsModel.AllowProductDescriptionGeneration">
+        <div class="nested-setting">
             <div class="form-group row">
                 <div class="col-md-3">
                     <nop-label asp-for="ArtificialIntelligenceSettingsModel.ProductDescriptionQuery" />
@@ -71,7 +71,7 @@
                     <span asp-validation-for="ArtificialIntelligenceSettingsModel.ProductDescriptionQuery"></span>
                 </div>
             </div>
-        </nop-nested-setting>
+        </div>
         
         <div class="form-group row">
             <div class="col-md-3">
@@ -82,7 +82,7 @@
                 <span asp-validation-for="ArtificialIntelligenceSettingsModel.AllowMetaTitleGeneration"></span>
             </div>
         </div>
-        <nop-nested-setting asp-for="ArtificialIntelligenceSettingsModel.AllowMetaTitleGeneration">
+        <div class="nested-setting">
             <div class="form-group row">
                 <div class="col-md-3">
                     <nop-label asp-for="ArtificialIntelligenceSettingsModel.MetaTitleQuery" />
@@ -92,7 +92,7 @@
                     <span asp-validation-for="ArtificialIntelligenceSettingsModel.MetaTitleQuery"></span>
                 </div>
             </div>
-        </nop-nested-setting>
+        </div>
         
         <div class="form-group row">
             <div class="col-md-3">
@@ -103,7 +103,7 @@
                 <span asp-validation-for="ArtificialIntelligenceSettingsModel.AllowMetaKeywordsGeneration"></span>
             </div>
         </div>
-        <nop-nested-setting asp-for="ArtificialIntelligenceSettingsModel.AllowMetaKeywordsGeneration">
+        <div class="nested-setting">
             <div class="form-group row">
                 <div class="col-md-3">
                     <nop-label asp-for="ArtificialIntelligenceSettingsModel.MetaKeywordsQuery"/>
@@ -113,7 +113,7 @@
                     <span asp-validation-for="ArtificialIntelligenceSettingsModel.MetaKeywordsQuery"></span>
                 </div>
             </div>
-        </nop-nested-setting>
+        </div>
         
         <div class="form-group row">
             <div class="col-md-3">
@@ -124,7 +124,7 @@
                 <span asp-validation-for="ArtificialIntelligenceSettingsModel.AllowMetaDescriptionGeneration"></span>
             </div>
         </div>
-        <nop-nested-setting asp-for="ArtificialIntelligenceSettingsModel.AllowMetaDescriptionGeneration">
+        <div class="nested-setting">
             <div class="form-group row">
                 <div class="col-md-3">
                     <nop-label asp-for="ArtificialIntelligenceSettingsModel.MetaDescriptionQuery" />
@@ -134,7 +134,7 @@
                     <span asp-validation-for="ArtificialIntelligenceSettingsModel.MetaDescriptionQuery"></span>
                 </div>
             </div>
-        </nop-nested-setting>
+        </div>
         <div class="form-group row">
             <div class="col-md-3">
                 <nop-label asp-for="ArtificialIntelligenceSettingsModel.LogRequests" />
@@ -144,7 +144,7 @@
                 <span asp-validation-for="ArtificialIntelligenceSettingsModel.LogRequests"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
 </div>
 
 <script asp-location="Footer">
