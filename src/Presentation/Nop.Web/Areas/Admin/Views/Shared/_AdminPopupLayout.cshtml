@@ -12,7 +12,7 @@
     await eventPublisher.PublishAsync(new PageRenderingEvent(NopHtml));
 }
 <!DOCTYPE html>
-<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@Html.GetUIDirection(localizationSettings.IgnoreRtlPropertyForAdminArea)">
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@Html.GetUIDirection(localizationSettings.IgnoreRtlPropertyForAdminArea)" data-bs-theme="light">
 <head>
     <title>@adminPageTitle</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -23,9 +23,9 @@
     @* CSS & Script resources *@
     @{ await Html.RenderPartialAsync("_AdminScripts");  }
 </head>
-<body class="hold-transition skin-blue sidebar-collapse layout-fixed">
-    <div class="wrapper">
-        <div class="content-wrapper">
+<body class="bg-body-tertiary">
+    <div class="app-wrapper">
+        <div class="app-main">
             @await Html.PartialAsync("~/Areas/Admin/Views/Shared/Notifications.cshtml")
             <div>
                 <nop-antiforgery-token />
@@ -36,8 +36,9 @@
 
     <script>
         $(function() {
-            //enable tooltips
-            $('[data-toggle="tooltip"]').tooltip();
+            document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (element) {
+                new bootstrap.Tooltip(element);
+            });
         });
     </script>
 

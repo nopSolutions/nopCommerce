@@ -7,24 +7,26 @@
     NopHtml.SetActiveMenuItemSystemName("Checkout attributes");
 }
 
-<div class="content-header clearfix">
-    <h1 class="float-left">
-        @T("Admin.Catalog.Attributes.CheckoutAttributes")
-    </h1>
-    <div class="float-right">
-        <a asp-action="Create" class="btn btn-primary">
-            <i class="fas fa-square-plus"></i>
-            @T("Admin.Common.AddNew")
-        </a>
-        @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.CheckoutAttributeListButtons, additionalData = Model })
-        <button type="button" id="delete-selected" class="btn btn-danger">
-            <i class="far fa-trash-can"></i>
-            @T("Admin.Common.Delete.Selected")
-        </button>
+<div class="app-content-header">
+    <div class="container-fluid">
+        <h1>
+            @T("Admin.Catalog.Attributes.CheckoutAttributes")
+        </h1>
+        <div class="app-content-header-actions">
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="fas fa-square-plus"></i>
+                @T("Admin.Common.AddNew")
+            </a>
+            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.CheckoutAttributeListButtons, additionalData = Model })
+            <button type="button" id="delete-selected" class="btn btn-danger">
+                <i class="far fa-trash-can"></i>
+                @T("Admin.Common.Delete.Selected")
+            </button>
+        </div>
     </div>
 </div>
 
-<section class="content">
+<section class="app-content">
     <div class="container-fluid">
         <div class="form-horizontal">
             <div class="cards-group">

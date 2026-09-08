@@ -8,31 +8,35 @@
 }
 
 <form asp-controller="Setting" asp-action="EditFilterLevel" method="post">
-    <div class="content-header clearfix">
-        <h1 class="float-left">
-            @T("Admin.Configuration.Settings.FilterLevel.Edit")
-            <small>
-                <i class="fas fa-arrow-circle-left"></i>
-                <a asp-action="FilterLevel">@T("Admin.Configuration.Settings.FilterLevel.BackToList")</a>
-            </small>
-        </h1>
-        <div class="float-right">
-            <button type="submit" name="save" class="btn btn-primary">
-                <i class="far fa-floppy-disk"></i>
-                @T("Admin.Common.Save")
-            </button>
-            <button type="submit" name="save-continue" class="btn btn-primary">
-                <i class="far fa-floppy-disk"></i>
-                @T("Admin.Common.SaveContinue")
-            </button>
-            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.FilterLevelDetailsButtons, additionalData = Model })
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <h1>
+                @T("Admin.Configuration.Settings.FilterLevel.Edit")
+                <small>
+                    <a asp-action="FilterLevel">
+                        <i class="fas fa-arrow-circle-left"></i>
+                        @T("Admin.Configuration.Settings.FilterLevel.BackToList")
+                    </a>
+                </small>
+            </h1>
+            <div class="app-content-header-actions">
+                <button type="submit" name="save" class="btn btn-primary">
+                    <i class="far fa-floppy-disk"></i>
+                    @T("Admin.Common.Save")
+                </button>
+                <button type="submit" name="save-continue" class="btn btn-primary">
+                    <i class="far fa-floppy-disk"></i>
+                    @T("Admin.Common.SaveContinue")
+                </button>
+                @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.FilterLevelDetailsButtons, additionalData = Model })
+            </div>
         </div>
     </div>
 
     <div asp-validation-summary="ModelOnly"></div>
     <input asp-for="Id" type="hidden" />
 
-    <section class="content">
+    <section class="app-content">
         <div class="container-fluid">
             <div class="form-horizontal">
                 <div class="cards-group">

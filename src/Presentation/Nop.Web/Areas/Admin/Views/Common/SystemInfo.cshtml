@@ -7,13 +7,15 @@
     NopHtml.SetActiveMenuItemSystemName("System information");
 }
 
-<div class="content-header clearfix">
-    <h1 class="float-left">
-        @T("Admin.System.SystemInfo")
-    </h1>
-    <div class="float-right">
-        &nbsp;
-        @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.SystemInfoButtons, additionalData = Model })
+<div class="app-content-header">
+    <div class="container-fluid">
+        <h1>
+            @T("Admin.System.SystemInfo")
+        </h1>
+        <div class="app-content-header-actions">
+            &nbsp;
+            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.SystemInfoButtons, additionalData = Model })
+        </div>
     </div>
 </div>
 
@@ -39,7 +41,7 @@
     }
 </script>
 
-<section class="content">
+<section class="app-content">
     <div class="container-fluid">
         <div class="form-horizontal">
             <div class="cards-group">

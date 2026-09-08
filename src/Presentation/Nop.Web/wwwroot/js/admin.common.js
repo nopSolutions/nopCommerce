@@ -30,7 +30,15 @@ function showThrobber(message) {
     }, 1000);
 }
 
-$(function() {
+$(function () {
+    //blocked aria-hidden fix
+    $(document).on('hide.bs.modal', '.modal', function () {
+      this.inert = true;
+    });
+    $(document).on('show.bs.modal', '.modal', function () {
+      this.inert = false;
+    });
+
     $('.multi-store-override-option').each(function (k, v) {
         checkOverriddenStoreValue(v, $(v).attr('data-for-input-selector'));
     });
@@ -76,7 +84,7 @@ function checkOverriddenStoreValue(obj, selector) {
 }
 
 function bindBootstrapTabSelectEvent(tabsId, inputId) {
-    $('#' + tabsId + ' > div ul li a[data-toggle="pill"]').on('shown.bs.tab', function (e) {
+  $('#' + tabsId + ' > div ul li a[data-bs-toggle="pill"], #' + tabsId + ' > div ul li a[data-bs-toggle="pill"]').on('shown.bs.tab', function (e) {
         var tabName = $(e.target).attr("data-tab-name");
         $("#" + inputId).val(tabName);
     });
@@ -239,27 +247,19 @@ $(document).ajaxStart(function () {
 //no-tabs solution
 $(function() {
   $(".card.card-secondary >.card-header").click(CardToggle);
-
-  //expanded
-  $('.card.card-secondary').on('expanded.lte.cardwidget', function () {
-    WrapAndSaveBlockData($(this), false)
-    
-    if ($(this).find('table.dataTable').length > 0) {
-      setTimeout(function () {
-        ensureDataTablesRendered();
-      }, 420);
-    }
-  });
-
-  //collapsed
-  $('.card.card-secondary').on('collapsed.lte.cardwidget', function () {
-    WrapAndSaveBlockData($(this), true)
-  });
 });
 
 function CardToggle() {
   var card = $(this).parent(".card.card-secondary");
-  card.CardWidget('toggle'); 
+  var collapsed = !card.hasClass("collapsed-card");
+  card.children(".card-body, .card-footer").stop(true, true).slideToggle(150);
+  card.toggleClass("collapsed-card", collapsed);
+  WrapAndSaveBlockData(card, collapsed);
+  if (!collapsed && card.find('table.dataTable').length > 0) {
+    setTimeout(function () {
+      ensureDataTablesRendered();
+    }, 420);
+  }
 }
 
 function WrapAndSaveBlockData(card, collapsed) {
@@ -318,7 +318,7 @@ function showAlert(alertId, text)
 //scrolling and hidden DataTables issue workaround
 //More info - https://datatables.net/examples/api/tabs_and_scrolling.html
 $(function() {
-  $('button[data-card-widget="collapse"]').on('click', function (e) {
+  $('button[data-card-widget="collapse"], button[data-lte-toggle="card-collapse"]').on('click', function (e) {
     //hack with waiting animation. 
     //when page is loaded, a box that should be collapsed have style 'display: none;'.that's why a table is not updated
     setTimeout(function () {
@@ -333,7 +333,7 @@ $(function() {
     }, 1);
   });
 
-  $('ul li a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+  $('ul li a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
     ensureDataTablesRendered();
   });
 
@@ -367,42 +367,22 @@ function prepareTableCheckboxes(masterCheckbox, childCheckbox) {
 }
 
 function displayBarNotification(message, notifyTypeId, timeout) {
+  const cssStyles = ["alert-success", "alert-danger", "alert-warning"];
+  const cssStyle = cssStyles[notifyTypeId] || cssStyles;
 
-  var cssStyles = ["alert-success", "alert-danger", "alert-warning"]
+  const $alert = $(`
+    <div class="alert ${cssStyle} alert-dismissible" role="alert">
+      <button type="button" class="btn-close" aria-label="Close"></button>
+      <span>${message}</span>
+    </div>
+  `).appendTo('#admin-notifications');
 
-  cssStyle = notifyTypeId >= 0 && notifyTypeId <= 2 ? cssStyles[notifyTypeId] : cssStyles[0];
+  const closeAlert = () => $alert.fadeOut('fast', () => $alert.remove());
 
-  var htmlcode = document.createElement('div');
-  htmlcode.classList.add('alert', cssStyle, 'alert-dismissable');
+  $alert.find('.btn-close').on('click', closeAlert);
 
-  var button = document.createElement('button');
-  button.classList.add('close');
-  button.setAttribute('data-dismiss', 'alert');
-  button.setAttribute('aria-hidden', 'true');
-  button.innerHTML = '&times;';
-  htmlcode.appendChild(button);
-
-  var html = document.createElement('span');
-  html.innerHTML = message;
-  htmlcode.appendChild(html);
-
-  $('#admin-notifications').append(htmlcode);
-
-  //callback for notification removing
-  var removeNoteItem = function () {
-    $(htmlcode).remove();
-  };
-
-  //timeout (if set)
   if (timeout > 0) {
-    var notificationTimeout = setTimeout(function () {
-      $(htmlcode).fadeOut('slow', removeNoteItem);
-    }, timeout);
-
-    $(htmlcode)
-      .fadeIn('slow')
-      .on('mouseenter', function () {
-        clearTimeout(notificationTimeout);
-      });
+    const timer = setTimeout(closeAlert, timeout);
+    $alert.on('mouseenter', () => clearTimeout(timer));
   }
 }

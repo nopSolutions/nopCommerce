@@ -14,32 +14,34 @@
 }
 @inject IStoreService storeService
 
-<div class="content-header clearfix">
-    <h1 class="float-left">
-        @T("Admin.Catalog.ProductReviews")
-    </h1>
-    <div class="float-right">
-        @if (!Model.IsLoggedInAsVendor)
-        {
-            //these buttons are not visible to vendors
-            <button type="button" id="approve-selected" class="btn btn-success">
-                <i class="fas fa-square-check"></i>
-                @T("Admin.Catalog.ProductReviews.ApproveSelected")
-            </button>
-            <button type="button" id="disapprove-selected" class="btn btn-secondary">
-                <i class="fas fa-square-minus"></i>
-                @T("Admin.Catalog.ProductReviews.DisapproveSelected")
-            </button>
-            <button type="button" id="delete-selected" class="btn btn-danger">
-                <i class="far fa-trash-can"></i>
-                @T("Admin.Catalog.ProductReviews.DeleteSelected")
-            </button>
-        }
-        @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.ProductReviewListButtons, additionalData = Model })
+<div class="app-content-header">
+    <div class="container-fluid">
+        <h1>
+            @T("Admin.Catalog.ProductReviews")
+        </h1>
+        <div class="app-content-header-actions">
+            @if (!Model.IsLoggedInAsVendor)
+            {
+                //these buttons are not visible to vendors
+                <button type="button" id="approve-selected" class="btn btn-success">
+                    <i class="fas fa-square-check"></i>
+                    @T("Admin.Catalog.ProductReviews.ApproveSelected")
+                </button>
+                <button type="button" id="disapprove-selected" class="btn btn-secondary">
+                    <i class="fas fa-square-minus"></i>
+                    @T("Admin.Catalog.ProductReviews.DisapproveSelected")
+                </button>
+                <button type="button" id="delete-selected" class="btn btn-danger">
+                    <i class="far fa-trash-can"></i>
+                    @T("Admin.Catalog.ProductReviews.DeleteSelected")
+                </button>
+            }
+            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.ProductReviewListButtons, additionalData = Model })
+        </div>
     </div>
 </div>
 
-<section class="content">
+<section class="app-content">
     <div class="container-fluid">
         <div class="form-horizontal">
         <div class="cards-group">
@@ -111,7 +113,7 @@
                                         </script>
 
                                         <span id="search-product-friendly-name"></span>
-                                        <button type="button" id="search-product-clear" class="btn bg-gray" style="display: none; margin-top: 5px;">@T("Admin.Common.Clear")</button>
+                                        <button type="button" id="search-product-clear" class="btn btn-secondary" style="display: none; margin-top: 5px;">@T("Admin.Common.Clear")</button>
                                         <input asp-for="SearchProductId" autocomplete="off" style="display: none;" />
 
                                         <script>

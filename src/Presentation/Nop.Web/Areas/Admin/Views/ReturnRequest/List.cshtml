@@ -12,16 +12,18 @@
     var hideSearchBlock = await genericAttributeService.GetAttributeAsync<bool>(await workContext.GetCurrentCustomerAsync(), hideSearchBlockAttributeName);
 }
 
-<div class="content-header clearfix">
-    <h1 class="float-left">
-        @T("Admin.ReturnRequests")
-    </h1>
-    <div class="float-right">
-        &nbsp;
-        @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.ReturnRequestListButtons, additionalData = Model })
+<div class="app-content-header">
+    <div class="container-fluid">
+        <h1>
+            @T("Admin.ReturnRequests")
+        </h1>
+        <div class="app-content-header-actions">
+            &nbsp;
+            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.ReturnRequestListButtons, additionalData = Model })
+        </div>
     </div>
 </div>
-<section class="content">
+<section class="app-content">
     <div class="container-fluid">
     <div class="form-horizontal">
         <div class="cards-group">
@@ -182,7 +184,7 @@
                         function renderColumnOrderInfo(data, type, row, meta) {
                             if (row.OrderId > 0) {
                                 var textRenderer = $.fn.dataTable.render.text().display;
-                                return '<a class="btn btn-default" href="@Url.Content("~/Admin/Order/Edit/")' + row.OrderId + '"><i class="far fa-eye"></i>' + textRenderer(row.CustomOrderNumber) + ' - @T("Admin.Common.View").Text</a>';
+                                return '<a class="btn btn-default" href="@Url.Content("~/Admin/Order/Edit/")' + row.OrderId + '"><i class="bi bi-eye"></i>' + textRenderer(row.CustomOrderNumber) + ' - @T("Admin.Common.View").Text</a>';
                             } else {
                                 return 'order item is deleted';
                             }

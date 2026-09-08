@@ -9,15 +9,17 @@
 <form asp-controller="SpecificationAttribute" asp-action="OptionEditPopup" 
       asp-route-btnId="@Context.Request.Query["btnId"]"
       asp-route-formId="@Context.Request.Query["formId"]">
-    <div class="content-header clearfix">
-        <h1 class="float-left">
-            @T("Admin.Catalog.Attributes.SpecificationAttributes.SpecificationAttribute.Options.EditOptionDetails")
-        </h1>
-        <div class="float-right">
-            <button type="submit" name="save" class="btn btn-primary">
-                @T("Admin.Common.Save")
-            </button>
-            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.SpecificationAttributeOptionDetailsButtons, additionalData = Model })
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <h1>
+                @T("Admin.Catalog.Attributes.SpecificationAttributes.SpecificationAttribute.Options.EditOptionDetails")
+            </h1>
+            <div class="app-content-header-actions">
+                <button type="submit" name="save" class="btn btn-primary">
+                    @T("Admin.Common.Save")
+                </button>
+                @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.SpecificationAttributeOptionDetailsButtons, additionalData = Model })
+            </div>
         </div>
     </div>
     @await Html.PartialAsync("_CreateOrUpdateOption", Model)

@@ -16,17 +16,18 @@
     NopHtml.SetActiveMenuItemSystemName("Dashboard");
 }
 
-<link rel="stylesheet" href="~/lib_npm/ionicons/css/ionicons.min.css" />
 <script src="~/js/admin.table.js" asp-location="Footer"></script>
 
-<div class="content-header">
-    <h1>
-        @T("Admin.Dashboard")
-    </h1>
-</div>
-<section class="content">
+<div class="app-content-header">
     <div class="container-fluid">
-        <div class="container-fluid">
+        <h1>
+            @T("Admin.Dashboard")
+        </h1>
+    </div>
+</div>
+<section class="app-content">
+    <div class="container-fluid">
+        <div class="form-horizontal">
             <div class="row">
                 <div class="col-md-12">
                     @if (!closeConfigurationStepsCard)
@@ -123,5 +124,5 @@
         </div>
     </div>
 </section>
-    <nop-alert asp-alert-id="loadOrderStatisticsAlert" asp-alert-message="@T("Admin.SalesReport.OrderStatistics.Alert.FailedLoad")" />
-    <nop-alert asp-alert-id="loadCustomerStatisticsAlert" asp-alert-message="@T("Admin.Reports.Customers.CustomerStatistics.Alert.FailedLoad")" />
+<nop-alert asp-alert-id="loadOrderStatisticsAlert" asp-alert-message="@T("Admin.SalesReport.OrderStatistics.Alert.FailedLoad")" />
+<nop-alert asp-alert-id="loadCustomerStatisticsAlert" asp-alert-message="@T("Admin.Reports.Customers.CustomerStatistics.Alert.FailedLoad")" />

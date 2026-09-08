@@ -13,24 +13,26 @@
 }
 
 <form asp-controller="Log" asp-action="List" method="post">
-    <div class="content-header clearfix">
-        <h1 class="float-left">
-            @T("Admin.System.Log")
-        </h1>
-        <div class="float-right">
-            <button type="button" id="delete-selected" class="btn btn-danger">
-                <i class="far fa-trash-can"></i>
-                @T("Admin.System.Log.DeleteSelected")
-            </button>
-            <button type="submit" id="clearall" name="clearall" class="btn btn-danger">
-                <i class="far fa-trash-can"></i>
-                @T("Admin.System.Log.ClearLog")
-            </button>
-            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.LogListButtons, additionalData = Model })
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <h1>
+                @T("Admin.System.Log")
+            </h1>
+            <div class="app-content-header-actions">
+                <button type="button" id="delete-selected" class="btn btn-danger">
+                    <i class="far fa-trash-can"></i>
+                    @T("Admin.System.Log.DeleteSelected")
+                </button>
+                <button type="submit" id="clearall" name="clearall" class="btn btn-danger">
+                    <i class="far fa-trash-can"></i>
+                    @T("Admin.System.Log.ClearLog")
+                </button>
+                @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.LogListButtons, additionalData = Model })
+            </div>
         </div>
     </div>
 
-    <section class="content">
+    <section class="app-content">
         <div class="container-fluid">
             <div class="form-horizontal">
                 <div class="cards-group">

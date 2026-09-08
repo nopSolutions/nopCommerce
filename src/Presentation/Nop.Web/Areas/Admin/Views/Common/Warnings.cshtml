@@ -7,17 +7,19 @@
     NopHtml.SetActiveMenuItemSystemName("Warnings");
 }
 
-<div class="content-header clearfix">
-    <h1 class="float-left">
-        @T("Admin.System.Warnings")
-    </h1>
-    <div class="float-right">
-        &nbsp;
-        @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.WarningsButtons, additionalData = Model })
+<div class="app-content-header">
+    <div class="container-fluid">
+        <h1>
+            @T("Admin.System.Warnings")
+        </h1>
+        <div class="app-content-header-actions">
+            &nbsp;
+            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.WarningsButtons, additionalData = Model })
+        </div>
     </div>
 </div>
 
-<section class="content">
+<section class="app-content">
     <div class="container-fluid">
         <div class="form-horizontal">
             <div class="cards-group">

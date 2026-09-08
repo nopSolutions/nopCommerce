@@ -8,24 +8,28 @@
 }
 
 <form asp-controller="Product" asp-action="ProductAttributeMappingCreate" method="post" id="productattribute-form">
-    <div class="content-header clearfix">
-        <h1 class="float-left">
-            @T("Admin.Catalog.Products.ProductAttributes.Attributes.AddNew")
-            <small>
-                <i class="fas fa-arrow-circle-left"></i>
-                <a asp-action="Edit" asp-route-id="@Model.ProductId">@T("Admin.Catalog.Products.ProductAttributes.Attributes.BackToProduct")</a>
-            </small>
-        </h1>
-        <div class="float-right">
-            <button type="submit" name="save" class="btn btn-primary">
-                <i class="far fa-floppy-disk"></i>
-                @T("Admin.Common.Save")
-            </button>
-            <button type="submit" name="save-continue" class="btn btn-primary">
-                <i class="far fa-floppy-disk"></i>
-                @T("Admin.Common.SaveContinue")
-            </button>
-            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.ProductAttributeMappingDetailsButtons, additionalData = Model })
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <h1>
+                @T("Admin.Catalog.Products.ProductAttributes.Attributes.AddNew")
+                <small>
+                    <a asp-action="Edit" asp-route-id="@Model.ProductId">
+                        <i class="fas fa-arrow-circle-left"></i>
+                        @T("Admin.Catalog.Products.ProductAttributes.Attributes.BackToProduct")
+                    </a>
+                </small>
+            </h1>
+            <div class="app-content-header-actions">
+                <button type="submit" name="save" class="btn btn-primary">
+                    <i class="far fa-floppy-disk"></i>
+                    @T("Admin.Common.Save")
+                </button>
+                <button type="submit" name="save-continue" class="btn btn-primary">
+                    <i class="far fa-floppy-disk"></i>
+                    @T("Admin.Common.SaveContinue")
+                </button>
+                @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.ProductAttributeMappingDetailsButtons, additionalData = Model })
+            </div>
         </div>
     </div>
     @await Html.PartialAsync("_CreateOrUpdateProductAttributeMapping", Model)

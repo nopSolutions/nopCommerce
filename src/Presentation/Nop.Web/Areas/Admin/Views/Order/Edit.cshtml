@@ -23,42 +23,46 @@
 }
 
     <form asp-controller="Order" asp-action="Edit" method="post" id="order-form">
-        <div class="content-header clearfix">
-            <h1 class="float-left">
-                @T("Admin.Orders.EditOrderDetails") - @Model.CustomOrderNumber
-                <small>
-                    <i class="fas fa-arrow-circle-left"></i>
-                    <a asp-action="List">@T("Admin.Orders.BackToList")</a>
-                </small>
-            </h1>
-            <div class="float-right">
-                <a asp-action="PdfInvoice" asp-route-orderId="@Model.Id" class="btn btn-info">
-                    <i class="far fa-file-pdf"></i>
-                    @T("Admin.Orders.PdfInvoice")
-                </a>
-                @if (!Model.IsLoggedInAsVendor)
-                {
-                    <span id="order-delete" class="btn btn-danger">
-                        <i class="far fa-trash-can"></i>
-                        @T("Admin.Common.Delete")
-                    </span>
-                }
-                <button type="submit" id="btnRefreshPage" style="display: none"></button>
-                <script>
-                    $(function() {
-                        $('#btnRefreshPage').click(function () {
-                            //refresh pageed
-                            location.reload();
+        <div class="app-content-header">
+            <div class="container-fluid">
+                <h1>
+                    @T("Admin.Orders.EditOrderDetails") - @Model.CustomOrderNumber
+                    <small>
+                        <a asp-action="List">
+                            <i class="fas fa-arrow-circle-left"></i>
+                            @T("Admin.Orders.BackToList")
+                        </a>
+                    </small>
+                </h1>
+                <div class="app-content-header-actions">
+                    <a asp-action="PdfInvoice" asp-route-orderId="@Model.Id" class="btn btn-info text-white">
+                        <i class="far fa-file-pdf"></i>
+                        @T("Admin.Orders.PdfInvoice")
+                    </a>
+                    @if (!Model.IsLoggedInAsVendor)
+                    {
+                        <span id="order-delete" class="btn btn-danger">
+                            <i class="far fa-trash-can"></i>
+                            @T("Admin.Common.Delete")
+                        </span>
+                    }
+                    <button type="submit" id="btnRefreshPage" style="display: none"></button>
+                    <script>
+                        $(function() {
+                            $('#btnRefreshPage').click(function () {
+                                //refresh pageed
+                                location.reload();
+                            });
                         });
-                    });
-                </script>
-                @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.OrderDetailsButtons, additionalData = Model })
+                    </script>
+                    @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.OrderDetailsButtons, additionalData = Model })
+                </div>
             </div>
         </div>
 
         <div asp-validation-summary="All"></div>
 
-        <section class="content">
+        <section class="app-content">
             <div class="container-fluid">
                 <div class="form-horizontal">
 

@@ -10,93 +10,93 @@
 }
 
 <form asp-controller="Customer" asp-action="Edit" method="post">
-    <div class="content-header clearfix">
-        <h1 class="float-left">
-            @T("Admin.Customers.Customers.EditCustomerDetails") - @Model.LastName @Model.FirstName
-            <small>
-                <i class="fas fa-arrow-circle-left"></i>
-                <a asp-action="List">@T("Admin.Customers.Customers.BackToList")</a>
-            </small>
-        </h1>
-        <div class="float-right">
-            <button type="submit" name="save" class="btn btn-primary">
-                <i class="far fa-floppy-disk"></i>
-                @T("Admin.Common.Save")
-            </button>
-            <button type="submit" name="save-continue" class="btn btn-primary">
-                <i class="far fa-floppy-disk"></i>
-                @T("Admin.Common.SaveContinue")
-            </button>
-            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#sendemail-window">
-                <i class="far fa-envelope"></i>
-                @T("Admin.Customers.Customers.SendEmail")
-            </button>
-             @if (Model.AllowSendingOfPrivateMessage)
-             {
-                <button type="button" class="btn btn-success" data-toggle="modal" data-target="#sendprivatemessage-window">
-                    <i class="fas fa-at"></i>
-                    @T("Admin.Customers.Customers.SendPM")
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <h1>
+                @T("Admin.Customers.Customers.EditCustomerDetails") - @Model.LastName @Model.FirstName
+                <small>
+                    <a asp-action="List">
+                        <i class="fas fa-arrow-circle-left"></i>
+                        @T("Admin.Customers.Customers.BackToList")
+                    </a>
+                </small>
+            </h1>
+            <div class="app-content-header-actions">
+                <button type="submit" name="save" class="btn btn-primary">
+                    <i class="far fa-floppy-disk"></i>
+                    @T("Admin.Common.Save")
                 </button>
-             }
-            @if (Model.AllowSendingOfWelcomeMessage)
-            {
-                <button type="submit" id="send-welcome-message" name="send-welcome-message" class="btn btn-success">
-                    <i class="far fa-smile"></i>
-                    @T("Admin.Customers.Customers.SendWelcomeMessage")
+                <button type="submit" name="save-continue" class="btn btn-primary">
+                    <i class="far fa-floppy-disk"></i>
+                    @T("Admin.Common.SaveContinue")
                 </button>
-            }
-            @if (Model.AllowReSendingOfActivationMessage)
-            {
-                <button type="submit" id="resend-activation-message" name="resend-activation-message" class="btn btn-success">
-                    <i class="fas fa-check-circle"></i>
-                    @T("Admin.Customers.Customers.ReSendActivationMessage")
+                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#sendemail-window">
+                    <i class="far fa-envelope"></i>
+                    @T("Admin.Customers.Customers.SendEmail")
                 </button>
-            }
-            @if (Model.GdprEnabled)
-            {
-                
-                <div class="btn-group">
-                    <button type="button" class="btn btn-success">
-                        <i class="fas fa-download"></i>
-                        @T("Admin.Customers.Customers.Gdpr")
+                 @if (Model.AllowSendingOfPrivateMessage)
+                 {
+                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#sendprivatemessage-window">
+                        <i class="fas fa-at"></i>
+                        @T("Admin.Customers.Customers.SendPM")
                     </button>
-                    <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
-                        <span class="caret"></span>
-                        <span class="sr-only">&nbsp;</span>
+                 }
+                @if (Model.AllowSendingOfWelcomeMessage)
+                {
+                    <button type="submit" id="send-welcome-message" name="send-welcome-message" class="btn btn-success">
+                        <i class="far fa-smile"></i>
+                        @T("Admin.Customers.Customers.SendWelcomeMessage")
                     </button>
-                    <ul class="dropdown-menu" role="menu">
-                        <li class="dropdown-item">
-                            <a asp-action="GdprExport" asp-route-id="@Model.Id">
-                                <i class="far fa-file-code"></i>
-                                @T("Admin.Customers.Customers.Gdpr.Export")
-                            </a>
-                        </li>
-                        <li class="dropdown-item">
-                            <a id="customer-gdpr-delete" href="#">
-                                <i class="far fa-trash-can"></i>
-                                @T("Admin.Customers.Customers.Gdpr.Delete")
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            }
-            <span id="customer-delete" class="btn btn-danger">
-                <i class="far fa-trash-can"></i>
-                @T("Admin.Common.Delete")
-            </span>
-            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.CustomerDetailsButtons, additionalData = Model })
+                }
+                @if (Model.AllowReSendingOfActivationMessage)
+                {
+                    <button type="submit" id="resend-activation-message" name="resend-activation-message" class="btn btn-success">
+                        <i class="fas fa-check-circle"></i>
+                        @T("Admin.Customers.Customers.ReSendActivationMessage")
+                    </button>
+                }
+                @if (Model.GdprEnabled)
+                {
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-success">
+                            <i class="fas fa-download"></i>
+                            @T("Admin.Customers.Customers.Gdpr")
+                        </button>
+                        <button type="button" class="btn btn-success dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false"></button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" asp-action="GdprExport" asp-route-id="@Model.Id">
+                                    <i class="far fa-file-code"></i>
+                                    @T("Admin.Customers.Customers.Gdpr.Export")
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" id="customer-gdpr-delete" href="#">
+                                    <i class="far fa-trash-can"></i>
+                                    @T("Admin.Customers.Customers.Gdpr.Delete")
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                }
+                <span id="customer-delete" class="btn btn-danger">
+                    <i class="far fa-trash-can"></i>
+                    @T("Admin.Common.Delete")
+                </span>
+                @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.CustomerDetailsButtons, additionalData = Model })
+            </div>
         </div>
     </div>
     @await Html.PartialAsync("_CreateOrUpdate", Model)
 </form>
 
 @*send email form*@
-<div id="sendemail-window" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="sendemail-window-title">
+<div id="sendemail-window" class="modal fade" tabindex="-1" aria-labelledby="sendemail-window-title">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="sendemail-window-title">@T("Admin.Customers.Customers.SendEmail")</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>                
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>                
             </div>
             <form asp-controller="Customer" asp-action="SendEmail" method="post">
                 <input type="hidden" asp-for="Id" id="SendEmail_Id"/>
@@ -172,12 +172,12 @@
 </script>
 
 @*send PM form*@
-<div id="sendprivatemessage-window" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="sendprivatemessage-window-title">
+<div id="sendprivatemessage-window" class="modal fade" tabindex="-1" aria-labelledby="sendprivatemessage-window-title">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">                
                 <h4 class="modal-title" id="sendprivatemessage-window-title">@T("Admin.Customers.Customers.SendPM")</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form asp-controller="Customer" asp-action="SendPm" method="post">
                 <input type="hidden" asp-for="Id" id="SendPm_Id"/>

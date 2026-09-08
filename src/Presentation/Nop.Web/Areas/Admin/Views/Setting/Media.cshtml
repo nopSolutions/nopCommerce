@@ -23,20 +23,22 @@
 }
 
 <form asp-controller="Setting" asp-action="Media" method="post">
-    <div class="content-header clearfix">
-        <h1 class="float-left">
-            @T("Admin.Configuration.Settings.Media")
-        </h1>
-        <div class="float-right">
-            <button type="submit" name="save" class="btn btn-primary">
-                <i class="far fa-floppy-disk"></i>
-                @T("Admin.Common.Save")
-            </button>
-            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.MediaSettingsButtons, additionalData = Model })
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <h1>
+                @T("Admin.Configuration.Settings.Media")
+            </h1>
+            <div class="app-content-header-actions">
+                <button type="submit" name="save" class="btn btn-primary">
+                    <i class="far fa-floppy-disk"></i>
+                    @T("Admin.Common.Save")
+                </button>
+                @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.MediaSettingsButtons, additionalData = Model })
+            </div>
         </div>
     </div>
 
-    <section class="content">
+    <section class="app-content">
         <div class="container-fluid">
             <div class="form-horizontal">
                 @await Component.InvokeAsync(typeof(StoreScopeConfigurationViewComponent))

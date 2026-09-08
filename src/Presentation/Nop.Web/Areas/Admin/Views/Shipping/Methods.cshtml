@@ -7,24 +7,28 @@
     NopHtml.SetActiveMenuItemSystemName("Shipping providers");
 }
 
-<div class="content-header clearfix">
-    <h1 class="float-left">
-        @T("Admin.Configuration.Shipping.Methods")
-        <small>
-            <i class="fas fa-arrow-circle-left"></i>
-            <a asp-action="Providers">@T("Admin.Configuration.Shipping.Providers.BackToList")</a>
-        </small>
-    </h1>
-    <div class="float-right">
-        <a asp-action="CreateMethod" class="btn btn-primary">
-            <i class="fas fa-square-plus"></i>
-            @T("Admin.Common.AddNew")
-        </a>
-        @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.ShippingMethodListButtons, additionalData = Model })
+<div class="app-content-header">
+    <div class="container-fluid">
+        <h1>
+            @T("Admin.Configuration.Shipping.Methods")
+            <small>
+                <a asp-action="Providers">
+                    <i class="fas fa-arrow-circle-left"></i>
+                    @T("Admin.Configuration.Shipping.Providers.BackToList")
+                </a>
+            </small>
+        </h1>
+        <div class="app-content-header-actions">
+            <a asp-action="CreateMethod" class="btn btn-primary">
+                <i class="fas fa-square-plus"></i>
+                @T("Admin.Common.AddNew")
+            </a>
+            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.ShippingMethodListButtons, additionalData = Model })
+        </div>
     </div>
 </div>
 
-<section class="content">
+<section class="app-content">
     <div class="container-fluid">
     <div class="form-horizontal">
         <div class="cards-group">

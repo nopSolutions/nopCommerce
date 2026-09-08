@@ -6,12 +6,12 @@
     var routeData = new { menuItemId = Model.Id, entityIdInput = Html.IdFor(model => model.ProductId), entityInfoBlock = "product-info", btnId = "btnRefreshEntity" };
 }
 
-<section class="content">
+<section class="app-content">
     <div class="container-fluid">
         <div class="form-horizontal">
             <div class="row">
                 <div class="col-md-12 clearfix">
-                    <div class="float-left">
+                    <div class="float-start">
                         @await Component.InvokeAsync(typeof(SettingModeViewComponent), new { modeName = "menu-advanced-mode" })
                     </div>
                 </div>

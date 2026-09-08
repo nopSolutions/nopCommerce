@@ -72,11 +72,11 @@
         {
             <text>
             $('.mastercheckbox', $('#@Model.Name').parents('.dt-scroll').first()).first().click(function () {
-                $('#@Model.Name .checkboxGroups').prop('checked', $(this).is(':checked')).change();
-            });
+                    $('#@Model.Name .checkboxGroups').prop('checked', $(this).is(':checked')).change();
+                });
 
-            $('#@Model.Name').on('change', 'input[type=checkbox][class!=mastercheckbox][class=checkboxGroups]', function (e) {
-                var $check = $(this);
+                $('#@Model.Name').on('change', 'input[type=checkbox].checkboxGroups:not(.mastercheckbox)', function (e) {
+                    var $check = $(this);
                 var checked = jQuery.inArray($check.val(), selectedIds);
                 if ($check.is(':checked') == true) {
                     if (checked == -1) {
@@ -408,7 +408,7 @@
                                 $(classid + ' .checkboxGroups').prop('checked', $(this).is(':checked')).change();
                             });
 
-                            $(classid).on('change', 'input[type=checkbox][class!=mastercheckbox][class=checkboxGroups]', function (e) {
+                            $(classid).on('change', 'input[type=checkbox].checkboxGroups:not(.mastercheckbox)', function (e) {
                                 var $check = $(this);
                                 var checked = jQuery.inArray($check.val(), selectedIds);
                                 if ($check.is(':checked') == true) {

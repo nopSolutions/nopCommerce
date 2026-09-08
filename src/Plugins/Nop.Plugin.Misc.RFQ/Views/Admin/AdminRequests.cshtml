@@ -15,20 +15,22 @@
 }
 
 <form asp-controller="RfqAdmin" asp-action="AdminRequests" method="post">
-    <input asp-for="CustomerId" type="hidden" />
-    <div class="content-header clearfix">
-        <h1 class="float-left">
-            @T("Plugins.Misc.RFQ.RequestsQuote")
-        </h1>
-        <div class="float-right">
-            <button type="button" id="delete-selected" class="btn btn-danger">
-                <i class="far fa-trash-alt"></i>
-                @T("Plugins.Misc.RFQ.DeleteSelected")
-            </button>
+    <input asp-for="CustomerId" type="hidden" />    
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <h1>
+                @T("Plugins.Misc.RFQ.RequestsQuote")
+            </h1>
+            <div class="app-content-header-actions">
+                <button type="button" id="delete-selected" class="btn btn-danger">
+                    <i class="far fa-trash-alt"></i>
+                    @T("Plugins.Misc.RFQ.DeleteSelected")
+                </button>
+            </div>
         </div>
     </div>
 
-    <section class="content">
+    <section class="app-content">
         <div class="container-fluid">
             <div class="form-horizontal">
                 <div class="cards-group">

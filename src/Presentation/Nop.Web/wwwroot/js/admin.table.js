@@ -29,9 +29,8 @@ function clearMasterCheckbox(tableSelector) {
 
 
 function updateMasterCheckbox(tableSelector) {
-  var selector = 'mastercheckbox';
-  var numChkBoxes = $('input[type=checkbox][class!=' + selector + '][class=checkboxGroups]', $(tableSelector)).length;
-  var numChkBoxesChecked = $('input[type=checkbox][class!=' + selector + '][class= checkboxGroups]:checked', $(tableSelector)).length;
+  var numChkBoxes = $('input[type=checkbox].checkboxGroups:not(.mastercheckbox)', $(tableSelector)).length;
+  var numChkBoxesChecked = $('input[type=checkbox].checkboxGroups:not(.mastercheckbox):checked', $(tableSelector)).length;
 
   $('.mastercheckbox', $(tableSelector)).prop('checked', numChkBoxes == numChkBoxesChecked && numChkBoxes > 0);
 }
