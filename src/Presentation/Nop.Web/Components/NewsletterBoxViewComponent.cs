@@ -5,6 +5,7 @@ using Nop.Web.Framework.Components;
 
 namespace Nop.Web.Components;
 
+[ViewComponent(Name = "NewsletterBox")]
 public partial class NewsLetterBoxViewComponent : NopViewComponent
 {
     protected readonly CustomerSettings _customerSettings;
