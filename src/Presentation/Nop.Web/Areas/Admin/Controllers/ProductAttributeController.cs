@@ -294,6 +294,7 @@ public partial class ProductAttributeController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCT_ATTRIBUTES_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> PredefinedProductAttributeValueCreatePopup(int productAttributeId)
     {
         //try to get a product attribute with the specified id
@@ -336,6 +337,7 @@ public partial class ProductAttributeController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCT_ATTRIBUTES_VIEW)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> PredefinedProductAttributeValueEditPopup(int id)
     {
         //try to get a predefined product attribute value with the specified id

@@ -214,6 +214,7 @@ public partial class VendorController : BaseAdminController
     #region Vendors
 
     [CheckPermission([StandardPermission.Customers.CUSTOMERS_CREATE_EDIT_DELETE, StandardPermission.Customers.VENDORS_CREATE_EDIT_DELETE])]
+    [ValidateQueryParams("btnId", "customerIdInput", "customerInfoInput")]
     public virtual async Task<IActionResult> AddCustomerToVendorPopup()
     {
         //prepare model

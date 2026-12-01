@@ -1673,6 +1673,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams("btnId", "productIdsInput")]
     public virtual async Task<IActionResult> RequiredProductAddPopup()
     {
         //prepare model
@@ -1762,6 +1763,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> RelatedProductAddPopup(int productId)
     {
         //prepare model
@@ -1868,6 +1870,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> CrossSellProductAddPopup(int productId)
     {
         //prepare model
@@ -1974,6 +1977,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.FILTER_LEVEL_VALUE_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> FilterLevelValuesAddPopup(int productId)
     {
         //prepare model
@@ -2082,6 +2086,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> AssociatedProductAddPopup(int productId)
     {
         //prepare model
@@ -3114,6 +3119,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> TierPriceCreatePopup(int productId)
     {
         //try to get a product with the specified id
@@ -3162,6 +3168,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_VIEW)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> TierPriceEditPopup(int id)
     {
         //try to get a tier price with the specified id
@@ -3533,6 +3540,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ProductAttributeValueCreatePopup(int productAttributeMappingId)
     {
         //try to get a product attribute mapping with the specified id
@@ -3616,6 +3624,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_VIEW)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ProductAttributeValueEditPopup(int id)
     {
         //try to get a product attribute value with the specified id
@@ -3867,6 +3876,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ProductAttributeCombinationCreatePopup(int productId)
     {
         //try to get a product with the specified id
@@ -3946,6 +3956,7 @@ public partial class ProductController : BaseAdminController
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_VIEW)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ProductAttributeCombinationGeneratePopup(int productId)
     {
         //try to get a product with the specified id
@@ -4021,6 +4032,7 @@ public partial class ProductController : BaseAdminController
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_VIEW)]
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_VIEW)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ProductAttributeCombinationEditPopup(int id)
     {
         //try to get a combination with the specified id

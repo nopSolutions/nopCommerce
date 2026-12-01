@@ -292,6 +292,7 @@ public partial class PriceListController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRICE_LISTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ProductAddPopup(int priceListId)
     {
         //prepare model
@@ -377,6 +378,7 @@ public partial class PriceListController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRICE_LISTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> CustomerAddPopup(int priceListId)
     {
         //prepare model
