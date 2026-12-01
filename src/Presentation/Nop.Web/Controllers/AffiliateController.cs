@@ -104,9 +104,11 @@ public partial class AffiliateController : BasePublicController
                 {
                     AddressId = address.Id,
                     AssociatedCustomerId = customer.Id,
-                    CreatedOnUtc = DateTime.UtcNow,
-                    FriendlyUrlName = model.FriendlyUrlName
+                    CreatedOnUtc = DateTime.UtcNow
                 };
+
+                affiliate.FriendlyUrlName =
+                    await _affiliateService.ValidateFriendlyUrlNameAsync(affiliate, model.FriendlyUrlName);
 
                 await _affiliateService.InsertAffiliateAsync(affiliate);
 

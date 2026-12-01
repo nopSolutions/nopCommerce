@@ -173,6 +173,7 @@ public partial class AffiliateModelFactory : IAffiliateModelFactory
             affiliateId: affiliate.Id,
             createdFromUtc: limit == OrderHistoryPeriods.All ? null : DateTime.UtcNow.AddDays((int)limit * -1),
             createdToUtc: limit > 0 ? DateTime.UtcNow : null,
+            osIds: [(int)OrderStatus.Complete],
             pageIndex: pageIndex,
             pageSize: pageSize);
 

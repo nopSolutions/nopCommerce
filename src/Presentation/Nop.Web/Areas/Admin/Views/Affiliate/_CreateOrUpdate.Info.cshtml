@@ -39,7 +39,10 @@
                     <div class="col-md-9">
                         <input type="hidden" asp-for="AssociatedCustomerId" />
                         <div id="customer-info">
-                            <a asp-controller="Customer" asp-action="Edit" asp-route-id="@Model.AssociatedCustomerId">@Model.CustomerInfo</a>
+                            @if(Model.AssociatedCustomerId > 0)
+                            {
+                                <a asp-controller="Customer" asp-action="Edit" asp-route-id="@Model.AssociatedCustomerId">@Model.CustomerInfo</a>
+                            }
                         </div>
                         <button type="submit" onclick="javascript:OpenWindow('@(Url.Action("AddCustomerToAffiliatePopup", new { customerIdInput = Html.IdFor(model => model.AssociatedCustomerId), customerInfoInput = "customer-info", btnId = "btnRefreshCustomer"}))', 800, 850, true); return false;" class="btn btn-primary">
                             @T("Admin.Affiliates.Fields.AssociatedCustomerId.Choose")

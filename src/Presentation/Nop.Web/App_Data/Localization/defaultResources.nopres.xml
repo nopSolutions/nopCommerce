@@ -1683,8 +1683,14 @@
   <LocaleResource Name="Admin.Affiliates.Commission.CommissionStatus">
     <Value>Commission status</Value>
   </LocaleResource>
+  <LocaleResource Name="Admin.Affiliates.Commission.CommissionStatus.Hint">
+    <Value>The commission status.</Value>
+  </LocaleResource>
   <LocaleResource Name="Admin.Affiliates.Commission.CreateOn">
     <Value>Create on</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Affiliates.Commission.CreateOn.Hint">
+    <Value>The date when the commission was created.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Affiliates.Commission.CreateOrUpdate.AvailableOrders">
     <Value>List of available orders to add into the commission</Value>
@@ -1701,6 +1707,9 @@
   <LocaleResource Name="Admin.Affiliates.Commission.PaidOn">
     <Value>Paid on</Value>
   </LocaleResource>
+    <LocaleResource Name="Admin.Affiliates.Commission.PaidOn.Hint">
+        <Value>The date when the commission was paid.</Value>
+    </LocaleResource>
   <LocaleResource Name="Admin.Affiliates.Commission.RemoveOrderFromCommission">
     <Value>Remove order</Value>
   </LocaleResource>
@@ -1712,6 +1721,9 @@
   </LocaleResource>
   <LocaleResource Name="Admin.Affiliates.Commission.TotalCommissionAmount">
     <Value>Total commission amount</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Affiliates.Commission.TotalCommissionAmount.Hint">
+    <Value>The total amount of commission for the orders.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Affiliates.Commissions">
     <Value>Affiliate commissions</Value>
