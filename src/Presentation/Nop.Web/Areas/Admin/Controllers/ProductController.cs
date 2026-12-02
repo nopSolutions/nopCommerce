@@ -2337,6 +2337,11 @@ public partial class ProductController : BaseAdminController
 
         var videoUrl = model.VideoUrl.TrimStart('~');
 
+        //a vendor should have access only to his products
+        var currentVendor = await _workContext.GetCurrentVendorAsync();
+        if (currentVendor != null && product.VendorId != currentVendor.Id)
+            return RedirectToAction("List");
+
         try
         {
             await PingVideoUrlAsync(videoUrl);
@@ -2350,10 +2355,6 @@ public partial class ProductController : BaseAdminController
             });
         }
 
-        //a vendor should have access only to his products
-        var currentVendor = await _workContext.GetCurrentVendorAsync();
-        if (currentVendor != null && product.VendorId != currentVendor.Id)
-            return RedirectToAction("List");
         try
         {
             var video = new Video
