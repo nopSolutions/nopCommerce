@@ -175,4 +175,19 @@ public partial interface IAffiliateService
     /// <param name="commission">Commission to delete</param>
     /// <returns> A task that represents the asynchronous operation</returns>
     Task DeleteAffiliateCommissionAsync(AffiliateCommission commission);
+
+    /// <summary>
+    /// Gets the total commission for affiliated orders
+    /// </summary>
+    /// <param name="affiliateId">Affiliate identifier; 0 to load all orders</param>
+    /// <param name="createdFromUtc">Created date from (UTC); null to load all records</param>
+    /// <param name="createdToUtc">Created date to (UTC); null to load all records</param>
+    /// <param name="osIds">Order status identifiers; null to load all orders</param>
+    /// <returns>
+    /// A task that represents the asynchronous operation
+    /// The task result contains the orders
+    /// </returns>
+    Task<(decimal totalCommission, decimal paidCommision)> GetAffiliateCommissionsAsync(int affiliateId = 0,
+        DateTime? createdFromUtc = null, DateTime? createdToUtc = null,
+        List<int> osIds = null);
 }

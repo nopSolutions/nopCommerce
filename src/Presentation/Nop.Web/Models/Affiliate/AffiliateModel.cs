@@ -20,10 +20,7 @@ public record AffiliateModel : BaseNopModel
 
     [NopResourceDisplayName("Account.Affiliates.TotalOrders")]
     public int TotalOrders { get; set; }
-
-    [NopResourceDisplayName("Account.Affiliates.OrdersCount")]
-    public int OrdersCount { get; set; }
-
+    
     [NopResourceDisplayName("Account.Affiliates.TotalCommission")]
     public string TotalCommission { get; set; }
 

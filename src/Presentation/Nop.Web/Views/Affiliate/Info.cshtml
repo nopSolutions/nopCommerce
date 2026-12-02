@@ -41,6 +41,14 @@
                     <label asp-for="TotalOrders" asp-postfix=":"></label>
                     <label>@Model.TotalOrders</label>
                 </div>
+                <div>
+                    <label asp-for="TotalCommission" asp-postfix=":"></label>
+                    <label>@Model.TotalCommission</label>
+                </div>
+                <div>
+                    <label asp-for="PaidCommission" asp-postfix=":"></label>
+                    <label>@Model.PaidCommission</label>
+                </div>
                 <br/>
                 <br/>
                 
@@ -78,19 +86,6 @@
                         </div>
                     }
                 }
-                
-                <div>
-                    <label asp-for="OrdersCount" asp-postfix=":"></label>
-                    <label>@Model.OrdersCount</label>
-                </div>
-                <div>
-                    <label asp-for="TotalCommission" asp-postfix=":"></label>
-                    <label>@Model.TotalCommission</label>
-                </div>
-                <div>
-                    <label asp-for="PaidCommission" asp-postfix=":"></label>
-                    <label>@Model.PaidCommission</label>
-                </div>
             </div>
         </section>
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.AffiliatesInfoBottom, additionalData = Model })

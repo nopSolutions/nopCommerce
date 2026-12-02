@@ -392,5 +392,48 @@ public partial class AffiliateService : IAffiliateService
         await _affiliateCommissionRepository.DeleteAsync(commission);
     }
 
+    /// <summary>
+    /// Gets the total commission for affiliated orders
+    /// </summary>
+    /// <param name="affiliateId">Affiliate identifier; 0 to load all orders</param>
+    /// <param name="createdFromUtc">Created date from (UTC); null to load all records</param>
+    /// <param name="createdToUtc">Created date to (UTC); null to load all records</param>
+    /// <param name="osIds">Order status identifiers; null to load all orders</param>
+    /// <returns>
+    /// A task that represents the asynchronous operation
+    /// The task result contains the orders
+    /// </returns>
+    public virtual async Task<(decimal totalCommission, decimal paidCommision)>
+        GetAffiliateCommissionsAsync(int affiliateId = 0,
+            DateTime? createdFromUtc = null, DateTime? createdToUtc = null,
+            List<int> osIds = null)
+    {
+        var query = _orderRepository.Table;
+
+        if (affiliateId > 0)
+            query = query.Where(o => o.AffiliateId == affiliateId);
+
+        if (createdFromUtc.HasValue)
+            query = query.Where(o => createdFromUtc.Value <= o.CreatedOnUtc);
+
+        if (createdToUtc.HasValue)
+            query = query.Where(o => createdToUtc.Value >= o.CreatedOnUtc);
+
+        if (osIds != null && osIds.Any())
+            query = query.Where(o => osIds.Contains(o.OrderStatusId));
+
+        query = query.Where(o => !o.Deleted);
+
+        var commissionQuery = query.Join(_affiliateCommissionRepository.Table, o => o.AffiliateCommissionId,
+                commission => commission.Id,
+                (o, commission) =>
+                    new { commission.Id, commission.CommissionStatusId, commission.TotalCommissionAmount })
+            .Distinct();
+
+        var commissions = await commissionQuery.ToListAsync();
+
+        return (commissions.Sum(c=>c.TotalCommissionAmount), commissions.Where(c=>c.CommissionStatusId == (int)CommissionStatus.Paid).Sum(c=>c.TotalCommissionAmount));
+    }
+
     #endregion
 }

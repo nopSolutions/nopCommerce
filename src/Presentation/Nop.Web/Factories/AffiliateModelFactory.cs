@@ -179,7 +179,6 @@ public partial class AffiliateModelFactory : IAffiliateModelFactory
 
         var primaryStoreCurrency = await _currencyService.GetCurrencyByIdAsync(_currencySettings.PrimaryStoreCurrencyId);
         model.TotalOrders = orders.TotalCount;
-        model.OrdersCount = orders.Count;
 
         model.PagerModel = new PagerModel(_localizationService)
         {
@@ -229,22 +228,14 @@ public partial class AffiliateModelFactory : IAffiliateModelFactory
             model.Orders.Add(affiliateOrder);
         }
 
+        var (totalCommission, paidCommission) = await _affiliateService.GetAffiliateCommissionsAsync(affiliate.Id,
+            createdFromUtc: limit == OrderHistoryPeriods.All ? null : DateTime.UtcNow.AddDays((int)limit * -1),
+            createdToUtc: limit > 0 ? DateTime.UtcNow : null,
+            osIds: [(int)OrderStatus.Complete]);
+
         model.TotalCommission = await _priceFormatter
-            .FormatPriceAsync(orders.Sum(o => o.AffiliateCommissionAmount ?? 0M), true, primaryStoreCurrency);
-        var paidCommissions = 0M;
-
-        foreach (var order in orders.Where(o => o.AffiliateCommissionId.HasValue))
-        {
-            if (!commissions.TryGetValue(order.AffiliateCommissionId!.Value, out var commission))
-                continue;
-
-            if (commission.CommissionStatus != CommissionStatus.Paid)
-                continue;
-
-            paidCommissions += order.AffiliateCommissionAmount ?? 0M;
-        }
-
-        model.PaidCommission = await _priceFormatter.FormatPriceAsync(paidCommissions, true, primaryStoreCurrency);
+            .FormatPriceAsync(totalCommission, true, primaryStoreCurrency);
+        model.PaidCommission = await _priceFormatter.FormatPriceAsync(paidCommission, true, primaryStoreCurrency);
 
         return model;
     }
