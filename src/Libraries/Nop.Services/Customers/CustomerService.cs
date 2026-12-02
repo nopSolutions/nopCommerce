@@ -1464,14 +1464,15 @@ public partial class CustomerService : ICustomerService
     {
         ArgumentNullException.ThrowIfNull(customer);
 
+        if (string.IsNullOrEmpty(token))
+            return false;
+
         var cPrt = await _genericAttributeService.GetAttributeAsync<string>(customer, NopCustomerDefaults.PasswordRecoveryTokenAttribute);
+        
         if (string.IsNullOrEmpty(cPrt))
             return false;
 
-        if (!cPrt.Equals(token, StringComparison.InvariantCultureIgnoreCase))
-            return false;
-
-        return true;
+        return CommonHelper.FixedTimeEquals(cPrt, token);
     }
 
     /// <summary>

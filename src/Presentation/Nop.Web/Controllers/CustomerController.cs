@@ -684,7 +684,7 @@ public partial class CustomerController : BasePublicController
             return Json(new { success = false, message = await _localizationService.GetResourceAsync("PhoneVerification.OtpCode.Error.Expired") });
         }
 
-        if (context.Code != otpCode)
+        if (!CommonHelper.FixedTimeEquals(context.Code, otpCode))
         {
             context.FailedOtpCodeAttemptsCount++;
             await _genericAttributeService.SaveAttributeAsync(customer, NopCustomerDefaults.OtpContextAttribute, JsonConvert.SerializeObject(context));
@@ -1445,7 +1445,7 @@ public partial class CustomerController : BasePublicController
             return View(model);
         }
 
-        if (!cToken.Equals(token, StringComparison.InvariantCultureIgnoreCase))
+        if (!CommonHelper.FixedTimeEquals(cToken, token))
             return RedirectToRoute(NopRouteNames.General.HOMEPAGE);
 
         //activate user account
@@ -1752,7 +1752,7 @@ public partial class CustomerController : BasePublicController
             return View(model);
         }
 
-        if (!cToken.Equals(token, StringComparison.InvariantCultureIgnoreCase))
+        if (!CommonHelper.FixedTimeEquals(cToken, token))
             return RedirectToRoute(NopRouteNames.General.HOMEPAGE);
 
         if (string.IsNullOrEmpty(customer.EmailToRevalidate))

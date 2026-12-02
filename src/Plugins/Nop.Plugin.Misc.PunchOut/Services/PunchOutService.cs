@@ -124,34 +124,28 @@ public class PunchOutService
             ?? throw new NopException("Unknown PunchOut identity.");
 
         // client validation verification
-        var storedIdentityHash = sender?.SharedSecretHash;
         var incomingSecretHash = _punchOutIdentityService.CreateHashBySharedSecret(sharedSecret);
 
-        var incomingBytes = Encoding.UTF8.GetBytes(incomingSecretHash);
-        var expectedBytes = Encoding.UTF8.GetBytes(storedIdentityHash);
+        if (CommonHelper.FixedTimeEquals(incomingSecretHash, sender.SharedSecretHash)) 
+            return string.Empty;
 
-        if (!CryptographicOperations.FixedTimeEquals(incomingBytes, expectedBytes))
+        var errorXml = PunchOutXmlBuilder.BuildErrorResponse(new PunchOutErrorResponse
         {
-            var errorXml = PunchOutXmlBuilder.BuildErrorResponse(new PunchOutErrorResponse
-            {
-                StatusCode = "401",
-                StatusText = "Authentication Failed",
-                ErrorMessage = "Invalid shared secret"
-            });
+            StatusCode = "401",
+            StatusText = "Authentication Failed",
+            ErrorMessage = "Invalid shared secret"
+        });
 
-            await _punchOutLogService.LogAsync(new PunchOutLog
-            {
-                PayloadId = payloadId,
-                MessageTypeId = (int)PunchOutMessageType.SetupRequest,
-                DirectionId = (int)PunchOutDirection.Outbound,
-                RawXml = errorXml,
-                Error = "Invalid shared secret"
-            });
+        await _punchOutLogService.LogAsync(new PunchOutLog
+        {
+            PayloadId = payloadId,
+            MessageTypeId = (int)PunchOutMessageType.SetupRequest,
+            DirectionId = (int)PunchOutDirection.Outbound,
+            RawXml = errorXml,
+            Error = "Invalid shared secret"
+        });
 
-            return errorXml;
-        }
-
-        return string.Empty;
+        return errorXml;
     }
 
     /// <summary>
