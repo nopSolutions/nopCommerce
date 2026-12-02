@@ -892,9 +892,7 @@ public partial class CustomerController : BasePublicController
     [CheckAccessClosedStore(ignore: true)]
     public virtual async Task<IActionResult> PasswordRecoveryConfirm(string token, string email, Guid guid)
     {
-        //For backward compatibility with previous versions where email was used as a parameter in the URL
-        var customer = await _customerService.GetCustomerByEmailAsync(email)
-                       ?? await _customerService.GetCustomerByGuidAsync(guid);
+        var customer = await _customerService.GetCustomerByGuidAsync(guid);
 
         if (customer == null)
             return RedirectToRoute(NopRouteNames.General.HOMEPAGE);
@@ -934,9 +932,7 @@ public partial class CustomerController : BasePublicController
     [CheckAccessClosedStore(ignore: true)]
     public virtual async Task<IActionResult> PasswordRecoveryConfirmPOST(string token, string email, Guid guid, PasswordRecoveryConfirmModel model)
     {
-        //For backward compatibility with previous versions where email was used as a parameter in the URL
-        var customer = await _customerService.GetCustomerByEmailAsync(email)
-                       ?? await _customerService.GetCustomerByGuidAsync(guid);
+        var customer = await _customerService.GetCustomerByGuidAsync(guid);
 
         if (customer == null)
             return RedirectToRoute(NopRouteNames.General.HOMEPAGE);
@@ -1437,9 +1433,7 @@ public partial class CustomerController : BasePublicController
     [CheckAccessPublicStore(ignore: true)]
     public virtual async Task<IActionResult> AccountActivation(string token, string email, Guid guid)
     {
-        //For backward compatibility with previous versions where email was used as a parameter in the URL
-        var customer = await _customerService.GetCustomerByEmailAsync(email)
-                       ?? await _customerService.GetCustomerByGuidAsync(guid);
+        var customer = await _customerService.GetCustomerByGuidAsync(guid);
 
         if (customer == null)
             return RedirectToRoute(NopRouteNames.General.HOMEPAGE);
@@ -1746,9 +1740,7 @@ public partial class CustomerController : BasePublicController
     [CheckAccessPublicStore(ignore: true)]
     public virtual async Task<IActionResult> EmailRevalidation(string token, string email, Guid guid)
     {
-        //For backward compatibility with previous versions where email was used as a parameter in the URL
-        var customer = await _customerService.GetCustomerByEmailAsync(email)
-                       ?? await _customerService.GetCustomerByGuidAsync(guid);
+        var customer = await _customerService.GetCustomerByGuidAsync(guid);
 
         if (customer == null)
             return RedirectToRoute(NopRouteNames.General.HOMEPAGE);
