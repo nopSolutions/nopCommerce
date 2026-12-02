@@ -1,6 +1,8 @@
 ﻿using System.ComponentModel;
 using System.Globalization;
 using System.Net;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.RegularExpressions;
 using Nop.Core.Infrastructure;
 using Ganss.Xss;
@@ -113,6 +115,20 @@ public partial class CommonHelper
         for (var i = 0; i < length; i++)
             str = string.Concat(str, random.Next(10).ToString());
         return str;
+    }
+
+    /// <summary>
+    /// Determine the equality of two strings in an amount of time which depends on
+    /// the length of the string, but not the chars
+    /// </summary>
+    /// <param name="left">The first string</param>
+    /// <param name="right">The second string</param>
+    /// <returns>
+    /// True if <paramref name="left"/> and <paramref name="right"/> have the same values for <see cref="string.Length"/> and the same contents, false otherwise.
+    /// </returns>
+    public static bool FixedTimeEquals(string left, string right)
+    {
+        return CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(left), Encoding.UTF8.GetBytes(right));
     }
 
     /// <summary>
