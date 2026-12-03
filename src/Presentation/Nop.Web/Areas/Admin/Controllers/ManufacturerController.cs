@@ -485,6 +485,7 @@ public partial class ManufacturerController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.MANUFACTURER_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ProductAddPopup(int manufacturerId)
     {
         //prepare model
