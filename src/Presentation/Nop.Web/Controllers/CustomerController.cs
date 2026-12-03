@@ -272,8 +272,7 @@ public partial class CustomerController : BasePublicController
                     var ctrlAttributes = form[controlId];
                     if (!StringValues.IsNullOrEmpty(ctrlAttributes))
                     {
-                        var selectedAttributeId = int.Parse(ctrlAttributes);
-                        if (selectedAttributeId > 0)
+                        if (int.TryParse(ctrlAttributes, out var selectedAttributeId) && selectedAttributeId > 0)
                         {
                             attributesXml = _customerAttributeParser.AddAttribute(attributesXml,
                                 attribute, selectedAttributeId.ToString());
@@ -288,8 +287,7 @@ public partial class CustomerController : BasePublicController
                     {
                         foreach (var item in cblAttributes.ToString().Split(_separator, StringSplitOptions.RemoveEmptyEntries))
                         {
-                            var selectedAttributeId = int.Parse(item);
-                            if (selectedAttributeId > 0)
+                            if (int.TryParse(item, out var selectedAttributeId) && selectedAttributeId > 0)
                             {
                                 attributesXml = _customerAttributeParser.AddAttribute(attributesXml,
                                     attribute, selectedAttributeId.ToString());
@@ -687,7 +685,7 @@ public partial class CustomerController : BasePublicController
             return Json(new { success = false, message = await _localizationService.GetResourceAsync("PhoneVerification.OtpCode.Error.Expired") });
         }
 
-        if (context.Code != otpCode)
+        if (!CommonHelper.FixedTimeEquals(context.Code, otpCode))
         {
             context.FailedOtpCodeAttemptsCount++;
             await _genericAttributeService.SaveAttributeAsync(customer, NopCustomerDefaults.OtpContextAttribute, JsonConvert.SerializeObject(context));
@@ -892,9 +890,7 @@ public partial class CustomerController : BasePublicController
     [CheckAccessClosedStore(ignore: true)]
     public virtual async Task<IActionResult> PasswordRecoveryConfirm(string token, string email, Guid guid)
     {
-        //For backward compatibility with previous versions where email was used as a parameter in the URL
-        var customer = await _customerService.GetCustomerByEmailAsync(email)
-                       ?? await _customerService.GetCustomerByGuidAsync(guid);
+        var customer = await _customerService.GetCustomerByGuidAsync(guid);
 
         if (customer == null)
             return RedirectToRoute(NopRouteNames.General.HOMEPAGE);
@@ -934,9 +930,7 @@ public partial class CustomerController : BasePublicController
     [CheckAccessClosedStore(ignore: true)]
     public virtual async Task<IActionResult> PasswordRecoveryConfirmPOST(string token, string email, Guid guid, PasswordRecoveryConfirmModel model)
     {
-        //For backward compatibility with previous versions where email was used as a parameter in the URL
-        var customer = await _customerService.GetCustomerByEmailAsync(email)
-                       ?? await _customerService.GetCustomerByGuidAsync(guid);
+        var customer = await _customerService.GetCustomerByGuidAsync(guid);
 
         if (customer == null)
             return RedirectToRoute(NopRouteNames.General.HOMEPAGE);
@@ -1437,9 +1431,7 @@ public partial class CustomerController : BasePublicController
     [CheckAccessPublicStore(ignore: true)]
     public virtual async Task<IActionResult> AccountActivation(string token, string email, Guid guid)
     {
-        //For backward compatibility with previous versions where email was used as a parameter in the URL
-        var customer = await _customerService.GetCustomerByEmailAsync(email)
-                       ?? await _customerService.GetCustomerByGuidAsync(guid);
+        var customer = await _customerService.GetCustomerByGuidAsync(guid);
 
         if (customer == null)
             return RedirectToRoute(NopRouteNames.General.HOMEPAGE);
@@ -1452,7 +1444,7 @@ public partial class CustomerController : BasePublicController
             return View(model);
         }
 
-        if (!cToken.Equals(token, StringComparison.InvariantCultureIgnoreCase))
+        if (!CommonHelper.FixedTimeEquals(cToken, token))
             return RedirectToRoute(NopRouteNames.General.HOMEPAGE);
 
         //activate user account
@@ -1746,9 +1738,7 @@ public partial class CustomerController : BasePublicController
     [CheckAccessPublicStore(ignore: true)]
     public virtual async Task<IActionResult> EmailRevalidation(string token, string email, Guid guid)
     {
-        //For backward compatibility with previous versions where email was used as a parameter in the URL
-        var customer = await _customerService.GetCustomerByEmailAsync(email)
-                       ?? await _customerService.GetCustomerByGuidAsync(guid);
+        var customer = await _customerService.GetCustomerByGuidAsync(guid);
 
         if (customer == null)
             return RedirectToRoute(NopRouteNames.General.HOMEPAGE);
@@ -1761,7 +1751,7 @@ public partial class CustomerController : BasePublicController
             return View(model);
         }
 
-        if (!cToken.Equals(token, StringComparison.InvariantCultureIgnoreCase))
+        if (!CommonHelper.FixedTimeEquals(cToken, token))
             return RedirectToRoute(NopRouteNames.General.HOMEPAGE);
 
         if (string.IsNullOrEmpty(customer.EmailToRevalidate))

@@ -297,6 +297,7 @@ public partial class CountryController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_COUNTRIES)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> StateCreatePopup(int countryId)
     {
         //try to get a country with the specified id
@@ -344,6 +345,7 @@ public partial class CountryController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_COUNTRIES)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> StateEditPopup(int id)
     {
         //try to get a state with the specified id

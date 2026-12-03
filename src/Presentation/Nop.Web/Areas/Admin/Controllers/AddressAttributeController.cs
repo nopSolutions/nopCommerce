@@ -238,6 +238,7 @@ public partial class AddressAttributeController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_SETTINGS)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ValueCreatePopup(int addressAttributeId)
     {
         //try to get an address attribute with the specified id
@@ -286,6 +287,7 @@ public partial class AddressAttributeController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_SETTINGS)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ValueEditPopup(int id)
     {
         //try to get an address attribute value with the specified id

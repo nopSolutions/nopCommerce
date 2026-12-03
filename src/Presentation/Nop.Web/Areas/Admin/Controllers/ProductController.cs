@@ -419,8 +419,7 @@ public partial class ProductController : BaseAdminController
                     ctrlAttributes = form[controlId];
                     if (!string.IsNullOrEmpty(ctrlAttributes))
                     {
-                        var selectedAttributeId = int.Parse(ctrlAttributes);
-                        if (selectedAttributeId > 0)
+                        if (int.TryParse(ctrlAttributes, out var selectedAttributeId) && selectedAttributeId > 0)
                         {
                             attributesXml = _productAttributeParser.AddProductAttribute(attributesXml,
                                 attribute, selectedAttributeId.ToString());
@@ -435,8 +434,7 @@ public partial class ProductController : BaseAdminController
                         foreach (var item in cblAttributes.Split(_separator,
                                      StringSplitOptions.RemoveEmptyEntries))
                         {
-                            var selectedAttributeId = int.Parse(item);
-                            if (selectedAttributeId > 0)
+                            if (int.TryParse(item, out var selectedAttributeId) && selectedAttributeId > 0)
                             {
                                 attributesXml = _productAttributeParser.AddProductAttribute(attributesXml,
                                     attribute, selectedAttributeId.ToString());
@@ -669,12 +667,14 @@ public partial class ProductController : BaseAdminController
                         var ctrlAttributes = form[controlId];
                         if (!StringValues.IsNullOrEmpty(ctrlAttributes))
                         {
-                            var selectedAttributeId = int.Parse(ctrlAttributes);
-                            //for conditions we should empty values save even when nothing is selected
-                            //otherwise "attributesXml" will be empty
-                            //hence we won't be able to find a selected attribute
-                            attributesXml = _productAttributeParser.AddProductAttribute(null, attribute,
-                                selectedAttributeId > 0 ? selectedAttributeId.ToString() : string.Empty);
+                            if (int.TryParse(ctrlAttributes, out var selectedAttributeId))
+                            {
+                                //for conditions we should empty values save even when nothing is selected
+                                //otherwise "attributesXml" will be empty
+                                //hence we won't be able to find a selected attribute
+                                attributesXml = _productAttributeParser.AddProductAttribute(null, attribute,
+                                    selectedAttributeId > 0 ? selectedAttributeId.ToString() : string.Empty);
+                            }
                         }
                         else
                         {
@@ -694,8 +694,7 @@ public partial class ProductController : BaseAdminController
                             foreach (var item in cblAttributes.ToString()
                                          .Split(_separator, StringSplitOptions.RemoveEmptyEntries))
                             {
-                                var selectedAttributeId = int.Parse(item);
-                                if (selectedAttributeId <= 0)
+                                if (!int.TryParse(item, out var selectedAttributeId) || selectedAttributeId <= 0)
                                     continue;
 
                                 attributesXml = _productAttributeParser.AddProductAttribute(attributesXml,
@@ -940,11 +939,14 @@ public partial class ProductController : BaseAdminController
     protected virtual void SanitizeProductDescription(ProductModel model)
     {
         model.FullDescription = CommonHelper.EnsureOnlyAllowedHtml(model.FullDescription);
+        model.ShortDescription = CommonHelper.EnsureOnlyAllowedHtml(model.ShortDescription);
 
         foreach (var productLocalizedModel in model.Locales)
         {
             productLocalizedModel.FullDescription =
                 CommonHelper.EnsureOnlyAllowedHtml(productLocalizedModel.FullDescription);
+            productLocalizedModel.ShortDescription =
+                CommonHelper.EnsureOnlyAllowedHtml(productLocalizedModel.ShortDescription);
         }
     }
 
@@ -1670,6 +1672,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams("btnId", "productIdsInput")]
     public virtual async Task<IActionResult> RequiredProductAddPopup()
     {
         //prepare model
@@ -1759,6 +1762,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> RelatedProductAddPopup(int productId)
     {
         //prepare model
@@ -1865,6 +1869,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> CrossSellProductAddPopup(int productId)
     {
         //prepare model
@@ -1971,6 +1976,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.FILTER_LEVEL_VALUE_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> FilterLevelValuesAddPopup(int productId)
     {
         //prepare model
@@ -2079,6 +2085,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> AssociatedProductAddPopup(int productId)
     {
         //prepare model
@@ -2327,6 +2334,11 @@ public partial class ProductController : BaseAdminController
 
         var videoUrl = model.VideoUrl.TrimStart('~');
 
+        //a vendor should have access only to his products
+        var currentVendor = await _workContext.GetCurrentVendorAsync();
+        if (currentVendor != null && product.VendorId != currentVendor.Id)
+            return RedirectToAction("List");
+
         try
         {
             await PingVideoUrlAsync(videoUrl);
@@ -2340,10 +2352,6 @@ public partial class ProductController : BaseAdminController
             });
         }
 
-        //a vendor should have access only to his products
-        var currentVendor = await _workContext.GetCurrentVendorAsync();
-        if (currentVendor != null && product.VendorId != currentVendor.Id)
-            return RedirectToAction("List");
         try
         {
             var video = new Video
@@ -3111,6 +3119,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> TierPriceCreatePopup(int productId)
     {
         //try to get a product with the specified id
@@ -3159,6 +3168,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_VIEW)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> TierPriceEditPopup(int id)
     {
         //try to get a tier price with the specified id
@@ -3394,7 +3404,7 @@ public partial class ProductController : BaseAdminController
             ?? throw new ArgumentException("No product attribute mapping found with the specified id");
 
         //try to get a product with the specified id
-        var product = await _productService.GetProductByIdAsync(productAttributeMapping.ProductId)
+        var product = await _productService.GetProductByIdAsync(model.ProductId)
             ?? throw new ArgumentException("No product found with the specified id");
 
         //a vendor should have access only to his products
@@ -3530,6 +3540,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ProductAttributeValueCreatePopup(int productAttributeMappingId)
     {
         //try to get a product attribute mapping with the specified id
@@ -3613,6 +3624,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_VIEW)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ProductAttributeValueEditPopup(int id)
     {
         //try to get a product attribute value with the specified id
@@ -3650,7 +3662,7 @@ public partial class ProductController : BaseAdminController
             return RedirectToAction("List", "Product");
 
         //try to get a product attribute mapping with the specified id
-        var productAttributeMapping = await _productAttributeService.GetProductAttributeMappingByIdAsync(productAttributeValue.ProductAttributeMappingId);
+        var productAttributeMapping = await _productAttributeService.GetProductAttributeMappingByIdAsync(model.ProductAttributeMappingId);
         if (productAttributeMapping == null)
             return RedirectToAction("List", "Product");
 
@@ -3662,6 +3674,15 @@ public partial class ProductController : BaseAdminController
         var currentVendor = await _workContext.GetCurrentVendorAsync();
         if (currentVendor != null && product.VendorId != currentVendor.Id)
             return RedirectToAction("List", "Product");
+
+        if (productAttributeValue.AttributeValueType == AttributeValueType.AssociatedToProduct && currentVendor != null)
+        {
+            var associateProduct = await _productService.GetProductByIdAsync(model.AssociatedProductId);
+
+            //a vendor should have access only to his products
+            if (associateProduct != null && associateProduct.VendorId != currentVendor.Id)
+                return RedirectToAction("List", "Product");
+        }
 
         if (productAttributeMapping.AttributeControlType == AttributeControlType.ColorSquares)
         {
@@ -3864,6 +3885,7 @@ public partial class ProductController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ProductAttributeCombinationCreatePopup(int productId)
     {
         //try to get a product with the specified id
@@ -3943,6 +3965,7 @@ public partial class ProductController : BaseAdminController
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_CREATE_EDIT_DELETE)]
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_VIEW)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ProductAttributeCombinationGeneratePopup(int productId)
     {
         //try to get a product with the specified id
@@ -4018,6 +4041,7 @@ public partial class ProductController : BaseAdminController
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_VIEW)]
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_VIEW)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ProductAttributeCombinationEditPopup(int id)
     {
         //try to get a combination with the specified id

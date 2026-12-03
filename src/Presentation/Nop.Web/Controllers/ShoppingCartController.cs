@@ -194,8 +194,7 @@ public partial class ShoppingCartController : BasePublicController
                     var ctrlAttributes = form[controlId];
                     if (!StringValues.IsNullOrEmpty(ctrlAttributes))
                     {
-                        var selectedAttributeId = int.Parse(ctrlAttributes);
-                        if (selectedAttributeId > 0)
+                        if (int.TryParse(ctrlAttributes, out var selectedAttributeId) && selectedAttributeId > 0)
                         {
                             attributesXml = _checkoutAttributeParser.AddAttribute(attributesXml,
                                 attribute, selectedAttributeId.ToString());
@@ -211,8 +210,7 @@ public partial class ShoppingCartController : BasePublicController
                     {
                         foreach (var item in cblAttributes.ToString().Split(_separator, StringSplitOptions.RemoveEmptyEntries))
                         {
-                            var selectedAttributeId = int.Parse(item);
-                            if (selectedAttributeId > 0)
+                            if (int.TryParse(item, out var selectedAttributeId) && selectedAttributeId > 0)
                             {
                                 attributesXml = _checkoutAttributeParser.AddAttribute(attributesXml,
                                     attribute, selectedAttributeId.ToString());
@@ -1927,29 +1925,41 @@ public partial class ShoppingCartController : BasePublicController
             });
         }
 
+        var customWishlist = await _customWishlistService.GetCustomWishlistByIdAsync(wishlistId);
+        if (customWishlist == null || customWishlist.CustomerId != customer.Id)
+        {
+            return Json(new
+            {
+                success = false,
+                message = await _localizationService.GetResourceAsync("Wishlist.NotFound")
+            });
+        }
+
+        var product = await _productService.GetProductByIdAsync(productId);
+        if (product == null)
+            return Json(new { success = false });
+
         var store = await _storeContext.GetCurrentStoreAsync();
         var shoppingCarts = await _shoppingCartService.GetShoppingCartAsync(customer, ShoppingCartType.Wishlist, store.Id);
 
-        var product = await _productService.GetProductByIdAsync(productId);
-        if (product != null)
-        {
-            var shoppingCartItem = shoppingCarts
-                .Where(sci => sci.ProductId == product.Id
-                    && sci.ShoppingCartType == ShoppingCartType.Wishlist
-                    && sci.CustomWishlistId == null)
-                .OrderByDescending(sci => sci.UpdatedOnUtc)
-                .FirstOrDefault();
+        var shoppingCartItem = shoppingCarts
+            .Where(sci => sci.ProductId == product.Id
+                && sci.CustomerId == customer.Id
+                && sci.ShoppingCartType == ShoppingCartType.Wishlist
+                && sci.CustomWishlistId == null)
+            .OrderByDescending(sci => sci.UpdatedOnUtc)
+            .FirstOrDefault();
 
-            if (shoppingCartItem != null)
-                await MoveToCustomWishlist(shoppingCartItem.Id, wishlistId);
-        }
+        if (shoppingCartItem == null)
+            return Json(new { success = false });
+
+        await MoveToCustomWishlist(shoppingCartItem.Id, wishlistId);
         var redirectUrl = Url.RouteUrl(NopRouteNames.General.WISHLIST, new { list = wishlistId });
-        var customWishlist = await _customWishlistService.GetCustomWishlistByIdAsync(wishlistId);
 
         return Json(new
         {
             success = true,
-            message = string.Format(await _localizationService.GetResourceAsync("Products.ProductHasBeenAddedToTheCustomWishlist.Link"), redirectUrl, WebUtility.HtmlEncode(customWishlist?.Name) ?? "")
+            message = string.Format(await _localizationService.GetResourceAsync("Products.ProductHasBeenAddedToTheCustomWishlist.Link"), redirectUrl, WebUtility.HtmlEncode(customWishlist.Name) ?? "")
         });
     }
 
@@ -1961,7 +1971,6 @@ public partial class ShoppingCartController : BasePublicController
         if (customWishlistId > 0)
         {
             var wishlist = await _customWishlistService.GetCustomWishlistByIdAsync(customWishlistId);
-
             if (wishlist == null || wishlist.CustomerId != customer.Id)
             {
                 return Json(new
