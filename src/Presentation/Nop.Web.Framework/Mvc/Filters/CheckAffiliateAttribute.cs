@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using Nop.Core;
 using Nop.Core.Domain.Affiliates;
 using Nop.Core.Domain.Customers;
+using Nop.Core.Domain.Orders;
 using Nop.Data;
 using Nop.Services.Affiliates;
 using Nop.Services.Customers;
@@ -105,9 +106,9 @@ public sealed class CheckAffiliateAttribute : TypeFilterAttribute
                         break;
 
                     case AffiliateStorageStrategyType.OverwriteAfterOrder:
-                        //check for orders with existing affiliate; if there are not any yet, keep it
+                        //check for complete orders with existing affiliate; if there are not any yet, keep it
                         var orders = await _orderService
-                            .GetAffiliatedOrdersAsync(customerId: customer.Id, affiliateId: customer.AffiliateId, getOnlyTotalCount: true);
+                            .GetAffiliatedOrdersAsync(customer.Id, customer.AffiliateId, osIds: [(int)OrderStatus.Complete], getOnlyTotalCount: true);
 
                         //if there are any, overwrite it
                         if (orders.TotalCount > 0)

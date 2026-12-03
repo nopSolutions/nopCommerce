@@ -401,7 +401,7 @@ public partial class AffiliateService : IAffiliateService
     /// <param name="osIds">Order status identifiers; null to load all orders</param>
     /// <returns>
     /// A task that represents the asynchronous operation
-    /// The task result contains the orders
+    /// The task result contains the total commission amount; paid commission amount
     /// </returns>
     public virtual async Task<(decimal totalCommission, decimal paidCommision)>
         GetAffiliateCommissionsAsync(int affiliateId = 0,
@@ -432,7 +432,7 @@ public partial class AffiliateService : IAffiliateService
 
         var commissions = await commissionQuery.ToListAsync();
 
-        return (commissions.Sum(c=>c.TotalCommissionAmount), commissions.Where(c=>c.CommissionStatusId == (int)CommissionStatus.Paid).Sum(c=>c.TotalCommissionAmount));
+        return (commissions.Sum(c => c.TotalCommissionAmount), commissions.Where(c => c.CommissionStatusId == (int)CommissionStatus.Paid).Sum(c => c.TotalCommissionAmount));
     }
 
     #endregion

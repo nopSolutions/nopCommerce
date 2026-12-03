@@ -185,7 +185,7 @@ public partial interface IAffiliateService
     /// <param name="osIds">Order status identifiers; null to load all orders</param>
     /// <returns>
     /// A task that represents the asynchronous operation
-    /// The task result contains the orders
+    /// The task result contains the total commission amount; paid commission amount
     /// </returns>
     Task<(decimal totalCommission, decimal paidCommision)> GetAffiliateCommissionsAsync(int affiliateId = 0,
         DateTime? createdFromUtc = null, DateTime? createdToUtc = null,
