@@ -385,6 +385,7 @@ public partial class SpecificationAttributeController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.SPECIFICATION_ATTRIBUTES_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> OptionCreatePopup(int specificationAttributeId)
     {
         //try to get a specification attribute with the specified id
@@ -433,6 +434,7 @@ public partial class SpecificationAttributeController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.SPECIFICATION_ATTRIBUTES_VIEW)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> OptionEditPopup(int id)
     {
         //try to get a specification attribute option with the specified id

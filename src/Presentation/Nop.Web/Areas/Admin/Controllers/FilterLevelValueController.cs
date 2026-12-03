@@ -321,6 +321,7 @@ public partial class FilterLevelValueController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.FILTER_LEVEL_VALUE_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ProductAddPopup(int filterLevelValueId)
     {
         //prepare model

@@ -463,6 +463,7 @@ public partial class DiscountController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Promotions.DISCOUNTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ProductAddPopup(int discountId)
     {
         //prepare model
@@ -566,6 +567,7 @@ public partial class DiscountController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Promotions.DISCOUNTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> CategoryAddPopup(int discountId)
     {
         //prepare model
@@ -664,6 +666,7 @@ public partial class DiscountController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Promotions.DISCOUNTS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ManufacturerAddPopup(int discountId)
     {
         //prepare model

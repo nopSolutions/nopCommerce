@@ -414,6 +414,7 @@ public partial class PluginController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_PLUGINS)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> EditPopup(string systemName)
     {
         //try to get a plugin with the specified system name
