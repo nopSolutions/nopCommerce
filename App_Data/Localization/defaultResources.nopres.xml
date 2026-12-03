@@ -20485,10 +20485,10 @@
   <LocaleResource Name="Security.Permission.Reports.SalesSummary">
     <Value>Admin area. Reports. Sales summary</Value>
   </LocaleResource>
-  <LocaleResource Name="Security.Permission.security.AccessAdminPanel">
+  <LocaleResource Name="Security.Permission.Security.AccessAdminPanel">
     <Value>Access admin area</Value>
   </LocaleResource>
-  <LocaleResource Name="Security.Permission.security.EnableMultiFactorSuthentication">
+  <LocaleResource Name="Security.Permission.Security.EnableMultiFactorAuthentication">
     <Value>Security. Enable Multi-factor authentication</Value>
   </LocaleResource>
   <LocaleResource Name="Security.Permission.System.HtmlEditor.ManagePictures">
