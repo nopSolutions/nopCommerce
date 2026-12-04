@@ -23,6 +23,9 @@
   </LocaleResource>
   <LocaleResource Name="Account.Affiliates.Orders.CommissionStatus">
     <Value>Commission status</Value>
+  </LocaleResource>    
+  <LocaleResource Name="Account.Affiliates.Orders.CommissionStatus.Holding">
+    <Value>Holding</Value>
   </LocaleResource>
   <LocaleResource Name="Account.Affiliates.Orders.CreatedOn">
     <Value>Created on</Value>
@@ -6518,6 +6521,12 @@
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Affiliate.HoldingPeriodInDays.Hint">
     <Value>Set the holding period in days; use 0 to disable the holding period</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Affiliate.PayCommissionForDiscountedOrder">
+    <Value>Pay commission for discounted order</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Affiliate.PayCommissionForDiscountedOrder.Hint">
+    <Value>Check this option if affiliate commissions should be paid on discounted purchases</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Affiliate.UseDefaultCommissionIfNotSetOnCatalog">
     <Value>Use default commission if not set on catalog</Value>

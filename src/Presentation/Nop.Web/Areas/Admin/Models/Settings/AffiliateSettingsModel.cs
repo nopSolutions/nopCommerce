@@ -36,6 +36,10 @@ public partial record AffiliateSettingsModel : BaseNopModel, ISettingsModel
     public int HoldingPeriodInDays { get; set; }
     public bool HoldingPeriodInDays_OverrideForStore { get; set; }
 
+    [NopResourceDisplayName("Admin.Configuration.Settings.Affiliate.PayCommissionForDiscountedOrder")]
+    public bool PayCommissionForDiscountedOrder { get; set; }
+    public bool PayCommissionForDiscountedOrder_OverrideForStore { get; set; }
+
     [NopResourceDisplayName("Admin.Configuration.Settings.Affiliate.AffiliateStorageStrategy")]
     public int AffiliateStorageStrategy { get; set; }
     public bool AffiliateStorageStrategy_OverrideForStore { get; set; }

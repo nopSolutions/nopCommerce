@@ -24,6 +24,7 @@ public class SettingMigration : MigrationBase
         this.SetSettingIfNotExists<AffiliateSettings, decimal>(settings => settings.CommissionPercentage, 0M);
         this.SetSettingIfNotExists<AffiliateSettings, bool>(settings => settings.UsePercentage, true);
         this.SetSettingIfNotExists<AffiliateSettings, int>(settings => settings.HoldingPeriodInDays, 0);
+        this.SetSettingIfNotExists<AffiliateSettings, bool>(settings => settings.PayCommissionForDiscountedOrder, false);
         this.SetSettingIfNotExists<AffiliateSettings, AffiliateStorageStrategyType>(settings => settings.AffiliateStorageStrategy, AffiliateStorageStrategyType.NoOverwrites);
         this.SetSettingIfNotExists<AffiliateSettings, int>(settings => settings.CustomerAffiliatePageSize, 10);
         this.SetSettingIfNotExists<ProductEditorSettings, bool>(settings => settings.Affiliate, false);

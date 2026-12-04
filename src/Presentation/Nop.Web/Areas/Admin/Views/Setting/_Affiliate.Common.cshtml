@@ -75,6 +75,17 @@
     </div>
     <div class="form-group row">
         <div class="col-md-3">
+            <nop-override-store-checkbox asp-for="PayCommissionForDiscountedOrder_OverrideForStore" asp-input="PayCommissionForDiscountedOrder"
+                                         asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+            <nop-label asp-for="PayCommissionForDiscountedOrder" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="PayCommissionForDiscountedOrder" />
+            <span asp-validation-for="PayCommissionForDiscountedOrder"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
             <nop-override-store-checkbox asp-for="AffiliateStorageStrategy_OverrideForStore"
                                          asp-input="AffiliateStorageStrategy" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
             <nop-label asp-for="AffiliateStorageStrategy" />

@@ -2235,6 +2235,7 @@ public partial class InstallationService
             CommissionPercentage = 0M,
             UsePercentage = true,
             HoldingPeriodInDays = 0,
+            PayCommissionForDiscountedOrder = false,
             AffiliateStorageStrategy = AffiliateStorageStrategyType.NoOverwrites,
             CustomerAffiliatePageSize = 10
         });

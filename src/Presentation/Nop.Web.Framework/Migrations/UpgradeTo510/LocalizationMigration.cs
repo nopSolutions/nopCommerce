@@ -95,6 +95,7 @@ public class LocalizationMigration : MigrationBase
             ["Account.Affiliates.Orders.CreatedOn"] = "Created on",
             ["Account.Affiliates.Orders.AffiliateCommission"] = "Commission",
             ["Account.Affiliates.Orders.CommissionStatus"] = "Commission status",
+            ["Account.Affiliates.Orders.CommissionStatus.Holding"] = "Holding",
             ["Account.Affiliates.Orders.CommissionPaidOn"] = "Paid on",
             ["Account.Affiliates.TotalCommission"] = "Total commission",
             ["Account.Affiliates.PaidCommission"] = "Paid commission",
@@ -142,6 +143,8 @@ public class LocalizationMigration : MigrationBase
             ["Affiliate.ApplyAccount.FriendlyUrlName.Required"] = "Friendly URL name is required.",
             ["Admin.Affiliates.Fields.CreatedOn"] = "Creates on",
             ["Admin.Affiliates.Fields.CreatedOn.Hint"] = "The date and time when the affiliate was created.",
+            ["Admin.Configuration.Settings.Affiliate.PayCommissionForDiscountedOrder"] = "Pay commission for discounted order",
+            ["Admin.Configuration.Settings.Affiliate.PayCommissionForDiscountedOrder.Hint"] = "Check this option if affiliate commissions should be paid on discounted purchases",
         });
 
         #endregion

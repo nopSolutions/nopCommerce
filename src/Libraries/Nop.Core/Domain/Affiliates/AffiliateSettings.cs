@@ -48,4 +48,9 @@ public partial class AffiliateSettings : ISettings
     /// Gets or sets the page size for customer affiliates
     /// </summary>
     public int CustomerAffiliatePageSize { get; set; }
+
+    /// <summary>
+    /// Gets or sets the value which indicate should affiliate commissions be paid on discounted purchases
+    /// </summary>
+    public bool PayCommissionForDiscountedOrder { get; set; }
 }

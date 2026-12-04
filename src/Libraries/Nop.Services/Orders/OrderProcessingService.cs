@@ -1592,6 +1592,9 @@ public partial class OrderProcessingService : IOrderProcessingService
         if (order.AffiliateId <= 0)
             return null;
 
+        if (order.OrderSubTotalDiscountInclTax > 0 && !_affiliateSettings.PayCommissionForDiscountedOrder)
+            return null;
+
         var commission = 0M;
 
         var products = (await _productService.GetProductsByIdsAsync(orderItems.Select(oi => oi.ProductId).ToArray()))
@@ -1599,9 +1602,12 @@ public partial class OrderProcessingService : IOrderProcessingService
 
         foreach (var orderItem in orderItems)
         {
-            if (!products.TryGetValue(orderItem.ProductId, out var product))
+            if (orderItem.DiscountAmountInclTax > 0 && !_affiliateSettings.PayCommissionForDiscountedOrder)
                 continue;
 
+            if (!products.TryGetValue(orderItem.ProductId, out var product))
+                continue;
+            
             var itemCommission = 0M;
 
             if (product.SpecifyAffiliateCommission)

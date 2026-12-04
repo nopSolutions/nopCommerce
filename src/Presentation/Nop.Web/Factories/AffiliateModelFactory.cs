@@ -210,10 +210,20 @@ public partial class AffiliateModelFactory : IAffiliateModelFactory
 
             if (order.AffiliateCommissionId.HasValue && commissions.TryGetValue(order.AffiliateCommissionId.Value, out var commission))
             {
-                commissionStatus = await _localizationService.GetLocalizedEnumAsync(commission.CommissionStatus);
-                commissionPaidOn = commission.PaidOn.HasValue
-                    ? await _dateTimeHelper.ConvertToUserTimeAsync(commission.PaidOn.Value, DateTimeKind.Utc)
-                    : null;
+                if (!commission.PaidOn.HasValue && order.PaidDateUtc.HasValue && _affiliateSettings.HoldingPeriodInDays > 0)
+                {
+                    if (order.PaidDateUtc.Value.AddDays(_affiliateSettings.HoldingPeriodInDays) >= DateTime.UtcNow) 
+                        commissionStatus = await _localizationService.GetResourceAsync("Account.Affiliates.Orders.CommissionStatus.Holding");
+                    else
+                        commissionStatus = await _localizationService.GetLocalizedEnumAsync(commission.CommissionStatus);
+                }
+                else
+                {
+                    commissionStatus = await _localizationService.GetLocalizedEnumAsync(commission.CommissionStatus);
+                    commissionPaidOn = commission.PaidOn.HasValue
+                        ? await _dateTimeHelper.ConvertToUserTimeAsync(commission.PaidOn.Value, DateTimeKind.Utc)
+                        : null;
+                }
             }
 
             var affiliateOrder = new AffiliatedOrderModel
