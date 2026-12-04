@@ -17680,6 +17680,9 @@
   <LocaleResource Name="Affiliate.ApplyAccount.FriendlyUrlName.Required">
     <Value>Friendly URL name is required.</Value>
   </LocaleResource>
+  <LocaleResource Name="Affiliate.ApplyAccount.SelectAddress.Error">
+    <Value>Please select an address. If you don't have an address, please add one first.</Value>
+  </LocaleResource>
   <LocaleResource Name="Affiliate.ApplyAccount.Submitted">
     <Value>Your application has been submitted successfully. You will be notified via email once your application is reviewed.</Value>
   </LocaleResource>

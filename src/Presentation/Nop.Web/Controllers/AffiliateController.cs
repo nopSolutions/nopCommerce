@@ -121,6 +121,10 @@ public partial class AffiliateController : BasePublicController
 
                 return View(model);
             }
+            else
+            {
+                ModelState.AddModelError("", await _localizationService.GetResourceAsync("Affiliate.ApplyAccount.SelectAddress.Error"));
+            }
         }
 
         //if we got this far, something failed, redisplay form

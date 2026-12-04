@@ -60,6 +60,7 @@ public class LocalizationMigration : MigrationBase
             ["Affiliate.ApplyAccount.FriendlyUrlName"] = "Friendly URL name",
             ["Affiliate.ApplyAccount.FriendlyUrlName.Hint"] = "Enter a friendly name for your affiliate URL",
             ["Affiliate.ApplyAccount.ExistingAddresses"] = "Address",
+            ["Affiliate.ApplyAccount.SelectAddress.Error"] = "Please select an address. If you don't have an address, please add one first.",
             ["Affiliate.ApplyAccount.Submitted"] = "Your application has been submitted successfully. You will be notified via email once your application is reviewed.",
             ["Affiliate.ApplyAccount.Button"] = "Submit",
             ["Affiliate.ApplyAccount.Fields.FriendlyUrlName.Required"] = "Friendly URL name is required.",
