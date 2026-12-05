@@ -205,25 +205,17 @@ public partial class AffiliateModelFactory : IAffiliateModelFactory
             var commissionAmount = order.AffiliateCommissionAmount.HasValue && order.AffiliateCommissionAmount > 0M
                 ? await _priceFormatter.FormatPriceAsync(order.AffiliateCommissionAmount.Value, true, false)
                 : string.Empty;
-            var commissionStatus = string.Empty;
+            var commissionStatus = order.PaidDateUtc?.AddDays(_affiliateSettings.HoldingPeriodInDays) >= DateTime.UtcNow
+                ? await _localizationService.GetResourceAsync("Account.Affiliates.Orders.CommissionStatus.Holding")
+                : string.Empty;
             DateTime? commissionPaidOn = null;
 
             if (order.AffiliateCommissionId.HasValue && commissions.TryGetValue(order.AffiliateCommissionId.Value, out var commission))
             {
-                if (!commission.PaidOn.HasValue && order.PaidDateUtc.HasValue && _affiliateSettings.HoldingPeriodInDays > 0)
-                {
-                    if (order.PaidDateUtc.Value.AddDays(_affiliateSettings.HoldingPeriodInDays) >= DateTime.UtcNow) 
-                        commissionStatus = await _localizationService.GetResourceAsync("Account.Affiliates.Orders.CommissionStatus.Holding");
-                    else
-                        commissionStatus = await _localizationService.GetLocalizedEnumAsync(commission.CommissionStatus);
-                }
-                else
-                {
-                    commissionStatus = await _localizationService.GetLocalizedEnumAsync(commission.CommissionStatus);
-                    commissionPaidOn = commission.PaidOn.HasValue
-                        ? await _dateTimeHelper.ConvertToUserTimeAsync(commission.PaidOn.Value, DateTimeKind.Utc)
-                        : null;
-                }
+                commissionStatus = await _localizationService.GetLocalizedEnumAsync(commission.CommissionStatus);
+                commissionPaidOn = commission.PaidOn.HasValue
+                    ? await _dateTimeHelper.ConvertToUserTimeAsync(commission.PaidOn.Value, DateTimeKind.Utc)
+                    : null;
             }
 
             var affiliateOrder = new AffiliatedOrderModel

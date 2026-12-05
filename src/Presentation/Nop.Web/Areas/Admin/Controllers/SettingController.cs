@@ -229,6 +229,7 @@ public partial class SettingController : BaseAdminController
             await _settingService.SaveSettingOverridablePerStoreAsync(affiliateSettings, x => x.CommissionAmount, model.CommissionAmount_OverrideForStore, storeScope, false);
             await _settingService.SaveSettingOverridablePerStoreAsync(affiliateSettings, x => x.CommissionPercentage, model.CommissionPercentage_OverrideForStore, storeScope, false);
             await _settingService.SaveSettingOverridablePerStoreAsync(affiliateSettings, x => x.HoldingPeriodInDays, model.HoldingPeriodInDays_OverrideForStore, storeScope, false);
+            await _settingService.SaveSettingOverridablePerStoreAsync(affiliateSettings, x => x.PayCommissionForDiscountedOrder, model.PayCommissionForDiscountedOrder_OverrideForStore, storeScope, false);
             await _settingService.SaveSettingOverridablePerStoreAsync(affiliateSettings, x => x.AffiliateStorageStrategy, model.AffiliateStorageStrategy_OverrideForStore, storeScope, false);
             await _settingService.SaveSettingOverridablePerStoreAsync(affiliateSettings, x => x.CustomerAffiliatePageSize, model.CustomerAffiliatePageSize_OverrideForStore, storeScope, false);
 

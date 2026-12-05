@@ -946,6 +946,7 @@ public partial class SettingModelFactory : ISettingModelFactory
             model.CommissionAmount_OverrideForStore = await _settingService.SettingExistsAsync(affiliateSettings, x => x.CommissionAmount, storeId);
             model.CommissionPercentage_OverrideForStore = await _settingService.SettingExistsAsync(affiliateSettings, x => x.CommissionPercentage, storeId);
             model.HoldingPeriodInDays_OverrideForStore = await _settingService.SettingExistsAsync(affiliateSettings, x => x.HoldingPeriodInDays, storeId);
+            model.PayCommissionForDiscountedOrder_OverrideForStore = await _settingService.SettingExistsAsync(affiliateSettings, x => x.PayCommissionForDiscountedOrder, storeId);
             model.AffiliateStorageStrategy_OverrideForStore = await _settingService.SettingExistsAsync(affiliateSettings, x => x.AffiliateStorageStrategy, storeId);
             model.CustomerAffiliatePageSize_OverrideForStore = await _settingService.SettingExistsAsync(affiliateSettings, x => x.CustomerAffiliatePageSize, storeId);
         }

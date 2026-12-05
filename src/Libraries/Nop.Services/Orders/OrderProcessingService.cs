@@ -1592,8 +1592,11 @@ public partial class OrderProcessingService : IOrderProcessingService
         if (order.AffiliateId <= 0)
             return null;
 
-        if (order.OrderSubTotalDiscountInclTax > 0 && !_affiliateSettings.PayCommissionForDiscountedOrder)
-            return null;
+        if (!_affiliateSettings.PayCommissionForDiscountedOrder)
+        {
+            if (order.OrderSubTotalDiscountInclTax > decimal.Zero || order.OrderDiscount > decimal.Zero)
+                return null;
+        }
 
         var commission = 0M;
 
@@ -1602,12 +1605,12 @@ public partial class OrderProcessingService : IOrderProcessingService
 
         foreach (var orderItem in orderItems)
         {
-            if (orderItem.DiscountAmountInclTax > 0 && !_affiliateSettings.PayCommissionForDiscountedOrder)
+            if (orderItem.DiscountAmountInclTax > 0M && !_affiliateSettings.PayCommissionForDiscountedOrder)
                 continue;
 
             if (!products.TryGetValue(orderItem.ProductId, out var product))
                 continue;
-            
+
             var itemCommission = 0M;
 
             if (product.SpecifyAffiliateCommission)

@@ -50,7 +50,7 @@ public partial class AffiliateSettings : ISettings
     public int CustomerAffiliatePageSize { get; set; }
 
     /// <summary>
-    /// Gets or sets the value which indicate should affiliate commissions be paid on discounted purchases
+    /// Gets or sets a value indicating whether affiliate commissions should be paid on discounted purchases
     /// </summary>
     public bool PayCommissionForDiscountedOrder { get; set; }
 }

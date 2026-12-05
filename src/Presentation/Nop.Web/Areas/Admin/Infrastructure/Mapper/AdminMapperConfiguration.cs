@@ -268,6 +268,7 @@ public partial class AdminMapperConfiguration : BaseMapperProfile
             .ForMember(model => model.CommissionPercentage_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.CustomerAffiliatePageSize_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.HoldingPeriodInDays_OverrideForStore, options => options.Ignore())
+            .ForMember(model => model.PayCommissionForDiscountedOrder_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.UseDefaultCommissionIfNotSetOnCatalog_OverrideForStore,
                 options => options.Ignore())
             .ForMember(model => model.UsePercentage_OverrideForStore, options => options.Ignore());

@@ -1780,7 +1780,7 @@
     <Value>Choose customer</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Affiliates.Fields.AssociatedCustomerId.Hint">
-    <Value>Select the customer associated with this affiliate</Value>
+    <Value>Select the customer associated with this affiliate.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Affiliates.Fields.AssociatedCustomerId.Remove">
     <Value>Remove customer</Value>
@@ -3235,19 +3235,19 @@
     <Value>Commission amount</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Catalog.Products.AffiliateCommissionAmount.Hint">
-    <Value>Enter the affiliate commission amount</Value>
+    <Value>Enter the affiliate commission amount.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Catalog.Products.AffiliateCommissionPercentage">
     <Value>Commission percentage</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Catalog.Products.AffiliateCommissionPercentage.Hint">
-    <Value>Enter the affiliate commission percentage</Value>
+    <Value>Enter the affiliate commission percentage.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Catalog.Products.AffiliateUsePercentage">
     <Value>Use percentage</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Catalog.Products.AffiliateUsePercentage.Hint">
-    <Value>Check to use percentage instead of amount for affiliate commission</Value>
+    <Value>Check to use percentage instead of amount for affiliate commission.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Catalog.Products.AiFullDescription.Copied">
     <Value>Generated description has been copied into the clipboard.</Value>
@@ -4795,7 +4795,7 @@
     <Value>Specify affiliate commission</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Catalog.Products.SpecifyAffiliateCommission.Hint">
-    <Value>Check to specify affiliate commission for this product</Value>
+    <Value>Check to specify affiliate commission for this product.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Catalog.Products.StockQuantityHistory">
     <Value>Stock quantity history</Value>
@@ -6487,7 +6487,7 @@
     <Value>Affiliate storage strategy</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Affiliate.AffiliateStorageStrategy.Hint">
-    <Value>Select the affiliate storage strategy</Value>
+    <Value>Select the affiliate storage strategy.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Affiliate.AllowCustomersToApplyForAffiliateAccount">
     <Value>Allow customers to apply affiliate account</Value>
@@ -6502,13 +6502,13 @@
     <Value>Commission amount</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Affiliate.CommissionAmount.Hint">
-    <Value>Set the default commission amount</Value>
+    <Value>Set the default commission amount.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Affiliate.CommissionPercentage">
     <Value>Commission percentage</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Affiliate.CommissionPercentage.Hint">
-    <Value>Set the default commission percentage</Value>
+    <Value>Set the default commission percentage.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Affiliate.CustomerAffiliatePageSize">
     <Value>Page size</Value>
@@ -6520,25 +6520,25 @@
     <Value>Holding period in days</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Affiliate.HoldingPeriodInDays.Hint">
-    <Value>Set the holding period in days; use 0 to disable the holding period</Value>
+    <Value>Set the holding period in days; use 0 to disable the holding period.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Affiliate.PayCommissionForDiscountedOrder">
     <Value>Pay commission for discounted order</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Affiliate.PayCommissionForDiscountedOrder.Hint">
-    <Value>Check this option if affiliate commissions should be paid on discounted purchases</Value>
+    <Value>Check this option if affiliate commissions should be paid on discounted purchases.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Affiliate.UseDefaultCommissionIfNotSetOnCatalog">
     <Value>Use default commission if not set on catalog</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Affiliate.UseDefaultCommissionIfNotSetOnCatalog.Hint">
-    <Value>Check to use the default commission if not set on catalog</Value>
+    <Value>Check to use the default commission if not set on catalog.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Affiliate.UsePercentage">
     <Value>Use percentage</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Affiliate.UsePercentage.Hint">
-    <Value>Check to use percentage instead of amount for default commission</Value>
+    <Value>Check to use percentage instead of amount for default commission.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.AllSettings">
     <Value>All settings (advanced)</Value>
@@ -17683,7 +17683,7 @@
   <LocaleResource Name="Affiliate.ApplyAccount.FriendlyUrlName">
     <Value>Friendly URL name</Value>
   </LocaleResource>
-  <LocaleResource Name="Affiliate.ApplyAccount.FriendlyUrlName.Hint">
+  <LocaleResource Name="Affiliate.ApplyAccount.FriendlyUrlName.Placeholder">
     <Value>Enter a friendly name for your affiliate URL</Value>
   </LocaleResource>
   <LocaleResource Name="Affiliate.ApplyAccount.FriendlyUrlName.Required">
