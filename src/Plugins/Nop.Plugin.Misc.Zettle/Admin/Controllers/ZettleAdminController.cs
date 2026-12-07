@@ -392,6 +392,7 @@ public class ZettleAdminController : BasePluginAdminController
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_VIEW)]
     [CheckPermission(StandardPermission.Configuration.MANAGE_PLUGINS)]
+    [ValidateQueryParams]
     public async Task<IActionResult> ProductToSync()
     {
         var model = new AddProductToSyncSearchModel();

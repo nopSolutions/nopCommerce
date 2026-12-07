@@ -262,6 +262,7 @@ public class RfqAdminController : BasePluginAdminController
 
     [CheckPermission(RfqPermissionConfigManager.ADMIN_ACCESS_RFQ)]
     [CheckPermission(StandardPermission.Customers.CUSTOMERS_VIEW)]
+    [ValidateQueryParams("btnId", "productIdInput")]
     public async Task<IActionResult> SelectCustomerPopup()
     {
         //prepare model

@@ -80,6 +80,7 @@ public class PickupInStoreController : BasePluginAdminController
     }
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_SHIPPING_SETTINGS)]
+    [ValidateQueryParams]
     public async Task<IActionResult> Create()
     {
         var model = new StorePickupPointModel
@@ -146,6 +147,7 @@ public class PickupInStoreController : BasePluginAdminController
     }
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_SHIPPING_SETTINGS)]
+    [ValidateQueryParams]
     public async Task<IActionResult> Edit(int id)
     {
         var pickupPoint = await _storePickupPointService.GetStorePickupPointByIdAsync(id);

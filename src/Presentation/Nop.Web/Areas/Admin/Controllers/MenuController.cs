@@ -396,6 +396,7 @@ public partial class MenuController : BaseAdminController
     #region Products
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_VIEW)]
+    [ValidateQueryParams("btnId", "entityIdInput", "entityInfoBlock")]
     public virtual async Task<IActionResult> MenuItemSelectProductPopup(int menuItemId)
     {
         //prepare model

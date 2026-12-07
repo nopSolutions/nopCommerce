@@ -496,6 +496,7 @@ public partial class CategoryController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Catalog.CATEGORIES_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ProductAddPopup(int categoryId)
     {
         //prepare model

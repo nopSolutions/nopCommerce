@@ -141,6 +141,7 @@ public class ItemClassificationController : BaseAdminController
 
     [CheckPermission(StandardPermission.Catalog.PRODUCTS_VIEW)]
     [CheckPermission(StandardPermission.Configuration.MANAGE_TAX_SETTINGS)]
+    [ValidateQueryParams]
     public async Task<IActionResult> ProductToClassification()
     {
         var model = new AddProductToClassificationSearchModel();

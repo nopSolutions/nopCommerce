@@ -210,6 +210,7 @@ public partial class CustomerRoleController : BaseAdminController
 
     [CheckPermission(StandardPermission.Customers.CUSTOMER_ROLES_VIEW)]
     [CheckPermission(StandardPermission.Configuration.MANAGE_ACL)]
+    [ValidateQueryParams("btnId", "productIdInput", "productNameInput")]
     public virtual async Task<IActionResult> AssociateProductToCustomerRolePopup()
     {
         //prepare model

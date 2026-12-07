@@ -101,7 +101,7 @@ public partial class ReturnRequestController : BasePublicController
         var existedToken = await _genericAttributeService.GetAttributeAsync<string>(order, NopOrderDefaults.WithdrawalTokenAttribute);
         var existedTokenGeneratedDate = await _genericAttributeService.GetAttributeAsync<DateTime>(order, NopOrderDefaults.WithdrawalTokenDateGeneratedAttribute);
 
-        return string.Equals(token, existedToken, StringComparison.OrdinalIgnoreCase) && existedTokenGeneratedDate > DateTime.UtcNow.AddDays(-_returnRequestSettings.WithdrawalLinkDaysValid);
+        return CommonHelper.FixedTimeEquals(existedToken, token) && existedTokenGeneratedDate > DateTime.UtcNow.AddDays(-_returnRequestSettings.WithdrawalLinkDaysValid);
     }
 
     #endregion

@@ -1837,11 +1837,17 @@ public partial class ShoppingCartService : IShoppingCartService
         if (shoppingCartItemFrom == null)
             return;
 
+        var currentCustomer = await _workContext.GetCurrentCustomerAsync();
+        if (shoppingCartItemFrom.CustomerId != currentCustomer.Id || shoppingCartItemFrom.ShoppingCartType != ShoppingCartType.Wishlist)
+            return;
+
         var customer = await _customerService.GetCustomerByIdAsync(shoppingCartItemFrom.CustomerId);
         var product = await _productService.GetProductByIdAsync(shoppingCartItemFrom.ProductId);
         var cart = await GetShoppingCartAsync(customer, shoppingCartItemFrom.ShoppingCartType, shoppingCartItemFrom.StoreId, product.Id, customWishlistId: wishlistId);
 
-        var shoppingCartItemTo = await cart.FirstOrDefaultAwaitAsync(async sci => await ShoppingCartItemIsEqualAsync(sci, product, shoppingCartItemFrom.AttributesXml, shoppingCartItemFrom.CustomerEnteredPrice, shoppingCartItemFrom.RentalStartDateUtc, shoppingCartItemFrom.RentalEndDateUtc));
+        var shoppingCartItemTo = await cart.FirstOrDefaultAwaitAsync(async sci => 
+            await ShoppingCartItemIsEqualAsync(sci, product, shoppingCartItemFrom.AttributesXml, shoppingCartItemFrom.CustomerEnteredPrice, 
+                shoppingCartItemFrom.RentalStartDateUtc, shoppingCartItemFrom.RentalEndDateUtc));
 
         if (shoppingCartItemTo != null)
         {

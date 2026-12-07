@@ -183,11 +183,13 @@
 
                     <script>
                         function renderColumnCustomerInfo(data, type, row, meta) {
+                            var textRenderer = $.fn.dataTable.render.text().display;
+
                             if (row.CustomerId) {
-                                return `<a href="@Url.Content("~/Admin/Customer/Edit/")${row.CustomerId}">${row.CustomerInfo}</a>`;
+                                return `<a href="@Url.Content("~/Admin/Customer/Edit/")${row.CustomerId}">${textRenderer(row.CustomerInfo)}</a>`;
                             }
                             else {
-                                return `<span>${row.CustomerInfo}</span>`;
+                                return `<span>${textRenderer(row.CustomerInfo)}</span>`;
                             }
                         } 
 
