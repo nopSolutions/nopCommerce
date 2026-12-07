@@ -175,6 +175,7 @@ public partial class ShoppingCartModelFactory : IShoppingCartModelFactory
                     .GetShoppingCartAsync(customer, shoppingCartTypes,
                         storeId: searchModel.StoreId,
                         productId: searchModel.ProductId,
+                        customWishlistId: 0,
                         createdFromUtc: searchModel.StartDate,
                         createdToUtc: searchModel.EndDate))
                     .Sum(item => item.Quantity);
