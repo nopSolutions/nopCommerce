@@ -1109,7 +1109,19 @@ public partial class ImportManager : IImportManager
             return string.Empty;
 
         if (!Uri.IsWellFormedUriString(urlString, UriKind.Absolute))
-            return urlString;
+        {
+            var fullPath = _fileProvider.GetFullPath(urlString);
+
+            if (!_fileProvider.FileExists(fullPath))
+                return string.Empty;
+
+            var imageContentType = _pictureService.GetPictureContentTypeByFileExtension(urlString);
+            
+            if (imageContentType == null) 
+                return string.Empty;
+
+            return fullPath;
+        }
 
         if (!_catalogSettings.ExportImportAllowDownloadImages)
             return string.Empty;
@@ -1120,6 +1132,11 @@ public partial class ImportManager : IImportManager
 
         var fileName = _fileProvider.GetFileName(urlString);
         if (string.IsNullOrEmpty(fileName))
+            return string.Empty;
+
+        var contentType = _pictureService.GetPictureContentTypeByFileExtension(urlString);
+
+        if (contentType == null)
             return string.Empty;
 
         var filePath = _fileProvider.Combine(tempDirectory, fileName);
