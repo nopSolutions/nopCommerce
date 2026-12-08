@@ -3666,6 +3666,9 @@
   <LocaleResource Name="Admin.Catalog.Products.Fields.PriceLists.Hint">
     <Value>Choose price lists for this product.</Value>
   </LocaleResource>
+  <LocaleResource Name="Admin.Catalog.Products.Fields.PriceLists.NoPriceList">
+    <Value>No price lists available. Create at least one price list before mapping.</Value>
+  </LocaleResource>
   <LocaleResource Name="Admin.Catalog.Products.Fields.ProductAvailabilityRange">
     <Value>Product availability range</Value>
   </LocaleResource>
@@ -7340,6 +7343,9 @@
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.CustomerUser.BlockTitle.Password">
     <Value>Password and security</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.CustomerUser.BlockTitle.PrivateMessage">
+    <Value>Private messages</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.CustomerUser.BlockTitle.Profile">
     <Value>Profile</Value>
