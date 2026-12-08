@@ -279,9 +279,23 @@ public partial class DiscountController : BaseAdminController
         if (discount == null)
             return Json(requirements);
 
+        //a vendor should have access only to his discounts
+        var currentVendor = await _workContext.GetCurrentVendorAsync();
+        if (currentVendor != null && discount.VendorId != currentVendor.Id)
+            return Json(requirements);
+
         var discountRequirement = await _discountService.GetDiscountRequirementByIdAsync(discountRequirementId);
         if (discountRequirement != null)
         {
+            if (currentVendor != null)
+            {
+                var requirementDiscount = await _discountService.GetDiscountByIdAsync(discountRequirement.DiscountId);
+
+                //a vendor should have access only to his discount requirement
+                if (requirementDiscount.VendorId != currentVendor.Id)
+                    return Json(requirements);
+            }
+
             //delete
             if (deleteRequirement)
             {
@@ -319,7 +333,20 @@ public partial class DiscountController : BaseAdminController
 
                 //set parent identifier if specified
                 if (parentId.HasValue)
-                    discountRequirement.ParentId = parentId.Value;
+                {
+                    if (currentVendor != null)
+                    {
+                        var parentRequirement = await _discountService.GetDiscountRequirementByIdAsync(parentId.Value);
+                        
+                        //a vendor should have access only to his discount
+                        if (parentRequirement.DiscountId == discount.Id)
+                            discountRequirement.ParentId = parentId.Value;
+                    }
+                    else
+                    {
+                        discountRequirement.ParentId = parentId.Value;
+                    }
+                }
                 else
                 {
                     //or default group identifier
@@ -360,6 +387,11 @@ public partial class DiscountController : BaseAdminController
     public virtual async Task<IActionResult> AddNewGroup(int discountId, string name)
     {
         var discount = await _discountService.GetDiscountByIdAsync(discountId) ?? throw new ArgumentException("Discount could not be loaded");
+
+        //a vendor should have access only to his discounts
+        var currentVendor = await _workContext.GetCurrentVendorAsync();
+        if (currentVendor != null && discount.VendorId != currentVendor.Id)
+            return Content("This is not your discount");
 
         var defaultGroup = (await _discountService.GetAllDiscountRequirementsAsync(discount.Id, true)).FirstOrDefault(requirement => requirement.IsGroup);
         if (defaultGroup == null)
