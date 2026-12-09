@@ -83,12 +83,6 @@
                         @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.HeaderToggleAfter })
                     </ul>
                     
-                    <div class="sidebar-brand d-md-none">
-                        <a href="@Url.Content("~/Admin")" class="brand-link navbar-dark">
-                            <img src="~/css/admin/images/logo.png" alt="logo.png" class="brand-image logo">
-                        </a>
-                    </div>
-                    
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
@@ -168,7 +162,7 @@
                 <!-- Brand Logo -->
                 <div class="sidebar-brand">
                     <a href="@Url.Content("~/Admin")" class="brand-link">
-                        <img src="~/css/admin/images/logo.png" alt="logo.png" class="brand-image opacity-75">
+                        <img src="~/css/admin/images/logo.png" alt="logo.png" class="brand-image">
                     </a>
                 </div>
                 <div class="sidebar-wrapper">

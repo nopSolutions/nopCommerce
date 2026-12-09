@@ -966,37 +966,42 @@ i.false-icon {
 
 /* SIDE BAR */
 
-.sidebar {
-  overflow: hidden;
+.app-sidebar .sidebar-wrapper {
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
 }
 
 .sidebar-menu {
   padding-bottom: 40px;
+  white-space: normal;
 }
 
-.brand-link .brand-image-xl {
+.app-sidebar {
+  white-space: normal;
+}
+
+.sidebar-brand .brand-link .brand-image {
   max-height: 45px;
+  margin-inline-end: 0;
 }
 
-.layout-fixed .brand-link {
+.sidebar-brand .brand-link {
   width: auto;
 }
 
-.sidebar-menu .nav-link p {
-  white-space: normal;
-}
-
-.sidebar-menu, .app-sidebar {
-  white-space: normal;
-}
-
-.sidebar-menu .nav-treeview .nav-item > .nav-link p .nav-arrow {
-  margin-left: 0.75rem;
+.sidebar-menu .nav-item > .nav-link {
+  margin-bottom: 0;
 }
 
 .sidebar-menu .nav-link {
-  font-size: 0.9rem;
+  font-size: 1rem;
+  font-weight: 400;
 }
+
+  .sidebar-menu .nav-link p {
+    white-space: normal;
+    /*    padding-inline-end: 1.5rem;*/
+  }
 
 .nav-treeview > .nav-item.current-active-item > .nav-link {
   color: #fff;
