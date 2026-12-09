@@ -988,17 +988,41 @@ i.false-icon {
 
 .sidebar-menu .nav-item > .nav-link {
   margin-bottom: 0;
+  padding-block: .45rem;
+  padding-inline-end: .5rem;
 }
 
 .sidebar-menu .nav-link {
-  font-size: 1rem;
-  font-weight: 400;
+  display: flex;
+  align-items: center;
+  font-size: .91rem;
 }
 
-  .sidebar-menu .nav-link p {
-    white-space: normal;
-    /*    padding-inline-end: 1.5rem;*/
-  }
+.sidebar-menu .nav-link p {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding-inline-end: 1.25rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.sidebar-menu .nav-arrow {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  padding: 0;
+  transform: translateY(-50%);
+}
+
+.sidebar-menu .nav-link > .nav-arrow,
+.sidebar-menu .nav-link > .nav-badge,
+.sidebar-menu .nav-link > p > .nav-arrow,
+.sidebar-menu .nav-link > p > .nav-badge {
+  right: 0rem !important;
+  left: auto !important;
+}
 
 .nav-treeview > .nav-item.current-active-item > .nav-link {
   color: #fff;
