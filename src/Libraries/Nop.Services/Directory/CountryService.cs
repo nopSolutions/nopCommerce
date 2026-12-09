@@ -83,15 +83,19 @@ public partial class CountryService : ICountryService
                 return query.OrderBy(c => c.DisplayOrder).ThenBy(c => c.Name);
             });
 
-            if (languageId > 0)
-            {
-                //we should sort countries by localized names when they have the same display order
-                countries = await countries
-                    .ToAsyncEnumerable()
-                    .OrderBy(c => c.DisplayOrder)
-                    .ThenBy(async (c, _) => await _localizationService.GetLocalizedAsync(c, x => x.Name, languageId))
-                    .ToListAsync();
-            }
+            if (languageId <= 0) 
+                return countries;
+            
+            var localizedNames = new Dictionary<int, string>();
+            
+            foreach (var country in countries)
+                localizedNames[country.Id] = await _localizationService.GetLocalizedAsync(country, x => x.Name, languageId);
+
+            //we should sort countries by localized names when they have the same display order
+            countries = countries
+                .OrderBy(c => c.DisplayOrder)
+                .ThenBy(c => localizedNames.TryGetValue(c.Id, out var name) ? name : c.Name)
+                .ToList();
 
             return countries;
         });
