@@ -301,9 +301,8 @@ i.false-icon {
 .app-content-header h1 {
   color: var(--bs-body-color);
   margin: 0;
-  font-size: 1.75rem; /* Bootstrap fs-3 */
-  font-weight: 500;
-  line-height: 1.2;
+  font-size: 1.8rem;
+  font-weight: 400;
 }
 
 /* Content header actions */
