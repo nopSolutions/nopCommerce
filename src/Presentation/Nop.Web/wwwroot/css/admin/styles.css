@@ -973,6 +973,10 @@ i.false-icon {
   white-space: normal;
 }
 
+.sidebar-menu .nav-treeview {
+  padding-inline-start: 5px;
+}
+
 .app-sidebar {
   white-space: normal;
 }
@@ -988,8 +992,9 @@ i.false-icon {
 
 .sidebar-menu .nav-item > .nav-link {
   margin-bottom: 0;
+  padding-left: 0;
   padding-block: .45rem;
-  padding-inline-end: .5rem;
+  padding-inline-end: 0;
 }
 
 .sidebar-menu .nav-link {
