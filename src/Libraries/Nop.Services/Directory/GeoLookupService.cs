@@ -78,9 +78,7 @@ public partial class GeoLookupService : IGeoLookupService
         try
         {
             var reader = GetDatabaseReader();
-            var omni = reader.Country(ipAddress);
-
-            return omni;
+            return reader.TryCountry(ipAddress, out var omni) ? omni : null;
         }
         catch (GeoIP2Exception)
         {
