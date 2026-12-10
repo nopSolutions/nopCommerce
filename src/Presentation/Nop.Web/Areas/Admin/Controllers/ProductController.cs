@@ -3404,11 +3404,22 @@ public partial class ProductController : BaseAdminController
             ?? throw new ArgumentException("No product attribute mapping found with the specified id");
 
         //try to get a product with the specified id
+        var savedProduct = await _productService.GetProductByIdAsync(productAttributeMapping.ProductId)
+                      ?? throw new ArgumentException("No product found with the specified id");
+
+        //a vendor should have access only to his products
+        var currentVendor = await _workContext.GetCurrentVendorAsync();
+        if (currentVendor != null && savedProduct.VendorId != currentVendor.Id)
+        {
+            _notificationService.ErrorNotification(await _localizationService.GetResourceAsync("This is not your product"));
+            return RedirectToAction("List");
+        }
+
+        //try to get a product with the specified id
         var product = await _productService.GetProductByIdAsync(model.ProductId)
             ?? throw new ArgumentException("No product found with the specified id");
 
         //a vendor should have access only to his products
-        var currentVendor = await _workContext.GetCurrentVendorAsync();
         if (currentVendor != null && product.VendorId != currentVendor.Id)
         {
             _notificationService.ErrorNotification(await _localizationService.GetResourceAsync("This is not your product"));
@@ -3662,6 +3673,20 @@ public partial class ProductController : BaseAdminController
             return RedirectToAction("List", "Product");
 
         //try to get a product attribute mapping with the specified id
+        var storedProductAttributeMapping = await _productAttributeService.GetProductAttributeMappingByIdAsync(productAttributeValue.ProductAttributeMappingId);
+        if (storedProductAttributeMapping == null)
+            return RedirectToAction("List", "Product");
+
+        //try to get a product with the specified id
+        var storedProduct = await _productService.GetProductByIdAsync(storedProductAttributeMapping.ProductId)
+                      ?? throw new ArgumentException("No product found with the specified id");
+
+        //a vendor should have access only to his products
+        var currentVendor = await _workContext.GetCurrentVendorAsync();
+        if (currentVendor != null && storedProduct.VendorId != currentVendor.Id)
+            return RedirectToAction("List", "Product");
+
+        //try to get a product attribute mapping with the specified id
         var productAttributeMapping = await _productAttributeService.GetProductAttributeMappingByIdAsync(model.ProductAttributeMappingId);
         if (productAttributeMapping == null)
             return RedirectToAction("List", "Product");
@@ -3671,7 +3696,6 @@ public partial class ProductController : BaseAdminController
             ?? throw new ArgumentException("No product found with the specified id");
 
         //a vendor should have access only to his products
-        var currentVendor = await _workContext.GetCurrentVendorAsync();
         if (currentVendor != null && product.VendorId != currentVendor.Id)
             return RedirectToAction("List", "Product");
 
