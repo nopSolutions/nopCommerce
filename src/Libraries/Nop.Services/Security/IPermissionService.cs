@@ -1,5 +1,7 @@
-﻿using Nop.Core.Domain.Customers;
+﻿using Nop.Core;
+using Nop.Core.Domain.Customers;
 using Nop.Core.Domain.Security;
+using Nop.Core.Domain.Stores;
 
 namespace Nop.Services.Security;
 
@@ -146,4 +148,15 @@ public partial interface IPermissionService
     /// <param name="permissions">Permissions</param>
     /// <returns>A task that represents the asynchronous operation</returns>
     Task InsertPermissionMappingAsync(int customerRoleId, params string[] permissions);
+
+    /// <summary>
+    /// Checks if the entity is available in the current store and for the current customer
+    /// </summary>
+    /// <param name="entity">Entity to check</param>
+    /// <param name="additionalChecks">Additional checks</param>
+    /// <returns>
+    /// A task that represents the asynchronous operation
+    /// The task result contains true - available; otherwise, false
+    /// </returns>
+    Task<bool> IsContentAvailableAsync<TEntity>(TEntity entity, Func<TEntity, bool> additionalChecks = null) where TEntity : BaseEntity, IStoreMappingSupported, IAclSupported;
 }

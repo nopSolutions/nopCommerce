@@ -36,7 +36,11 @@ public class LocalizationMigration : MigrationBase
 
         this.AddOrUpdateLocaleResource(new Dictionary<string, string>
         {
-            
+            //#7741
+            ["Admin.IPreviewSupportedModel.Fields.PreviewToken"] = "Preview token",
+            ["Admin.IPreviewSupportedModel.Fields.PreviewToken.Hint"] = "The token to grant permission for eny customer to preview this item. Leave empty to switch off preview permission.",
+            ["Admin.IPreviewSupportedModel.Fields.PreviewToken.Generate"] = "Generate new",
+            ["Admin.IPreviewSupportedModel.Fields.PreviewToken.SaveBeforeUse"] = "The changes will take effect only after saving",
         });
 
         #endregion

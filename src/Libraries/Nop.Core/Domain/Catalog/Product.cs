@@ -10,7 +10,7 @@ namespace Nop.Core.Domain.Catalog;
 /// <summary>
 /// Represents a product
 /// </summary>
-public partial class Product : BaseEntity, ILocalizedEntity, ISlugSupported, IAclSupported, IStoreMappingSupported, IDiscountSupported<DiscountProductMapping>, ISoftDeletedEntity, IMetaTagsSupported
+public partial class Product : BaseEntity, ILocalizedEntity, ISlugSupported, IAclSupported, IStoreMappingSupported, IDiscountSupported<DiscountProductMapping>, ISoftDeletedEntity, IMetaTagsSupported, IPreviewSupported
 {
     /// <summary>
     /// Gets or sets the product type identifier
@@ -531,6 +531,11 @@ public partial class Product : BaseEntity, ILocalizedEntity, ISlugSupported, IAc
     /// Gets or sets the minimum age to purchase
     /// </summary>
     public int MinimumAgeToPurchase { get; set; }
+
+    /// <summary>
+    /// Gets or sets the preview token
+    /// </summary>
+    public string PreviewToken { get; set; }
 
     /// <summary>
     /// Gets or sets the product type

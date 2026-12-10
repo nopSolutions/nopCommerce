@@ -7,6 +7,7 @@ using Nop.Core;
 using Nop.Core.Caching;
 using Nop.Core.Configuration;
 using Nop.Core.Domain.Catalog;
+using Nop.Core.Domain.Common;
 using Nop.Core.Domain.Customers;
 using Nop.Core.Domain.Directory;
 using Nop.Core.Domain.Orders;
@@ -33,6 +34,7 @@ using Nop.Services.Messages;
 using Nop.Services.Orders;
 using Nop.Services.Payments;
 using Nop.Services.Plugins;
+using Nop.Services.Security;
 using Nop.Services.Seo;
 using Nop.Services.Shipping;
 using Nop.Services.Shipping.Pickup;
@@ -1377,11 +1379,17 @@ public partial class CommonModelFactory : ICommonModelFactory
             if (!Uri.TryCreate(store.Url, UriKind.Absolute, out var url))
                 continue;
 
+            var targetUrl = await _nopUrlHelper
+                .RouteGenericUrlAsync(entity, url.Scheme, url.IsDefaultPort ? url.Host : $"{url.Host}:{url.Port}", null,
+                    null, false);
+
+            if (entity is IPreviewSupported previewSupported && !string.IsNullOrEmpty(previewSupported.PreviewToken)) 
+                targetUrl += $"?{NopSecurityDefaults.PreviewTokenQueryParamName}={previewSupported.PreviewToken}";
+
             models.Add(new()
             {
                 StoreName = store.Name,
-                Url = await _nopUrlHelper
-                    .RouteGenericUrlAsync(entity, url.Scheme, url.IsDefaultPort ? url.Host : $"{url.Host}:{url.Port}", null, null, false)
+                Url = targetUrl
             });
         }
 

@@ -309,6 +309,7 @@
             <span asp-validation-for="Published"></span>
         </div>
     </div>
+    @await Component.InvokeAsync(typeof(PreviewTokenViewComponent), Model)
     <div class="form-group row @(Model.ProductEditorSettingsModel.ProductTags ? null : "advanced-setting")">
         <div class="col-md-3">
             <nop-label asp-for="SelectedProductTags" />

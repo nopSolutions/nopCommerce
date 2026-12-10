@@ -13570,6 +13570,18 @@
   <LocaleResource Name="Admin.IAclSupportedModel.Fields.AclCustomerRoles.Hint">
     <Value>Choose one or several customer roles i.e. administrators, vendors, guests, who will be able to use or see this item. If you don't need this option just leave this field empty.</Value>
   </LocaleResource>
+  <LocaleResource Name="Admin.IPreviewSupportedModel.Fields.PreviewToken">
+    <Value>Preview token</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.IPreviewSupportedModel.Fields.PreviewToken.Generate">
+    <Value>Generate new</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.IPreviewSupportedModel.Fields.PreviewToken.Hint">
+    <Value>The token to grant permission for eny customer to preview this item. Leave empty to switch off preview permission.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.IPreviewSupportedModel.Fields.PreviewToken.SaveBeforeUse">
+    <Value>The changes will take effect only after saving</Value>
+  </LocaleResource>
   <LocaleResource Name="Admin.Menu.Search">
     <Value>Search</Value>
   </LocaleResource>

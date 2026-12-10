@@ -7,6 +7,15 @@ namespace Nop.Services.Security;
 /// </summary>
 public static partial class NopSecurityDefaults
 {
+    #region Common
+
+    /// <summary>
+    /// Gets a preview token query parameter name
+    /// </summary>
+    public static string PreviewTokenQueryParamName => "preview_token";
+
+    #endregion
+
     #region reCAPTCHA
 
     /// <summary>

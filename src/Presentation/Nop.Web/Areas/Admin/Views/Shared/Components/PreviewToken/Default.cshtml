@@ -1,0 +1,52 @@
+@model IPreviewSupportedModel
+
+@{
+    var additionalCssClass = Model.IsAdvancedSetting ? "advanced-setting" : "";
+}
+
+<div class="form-group row @additionalCssClass">
+    <div class="col-md-3">
+        <nop-label asp-for="PreviewToken" />
+    </div>
+    <div class="col-md-9">
+        <div class="row input-group input-group-short">
+            <nop-editor asp-for="PreviewToken" />
+            <span class="input-group-append">
+                <button type="button" id="generate-new-token" class="btn btn-info">
+                    @T("Admin.IPreviewSupportedModel.Fields.PreviewToken.Generate")
+                </button>
+            </span>
+        </div>
+        <div class="row">
+            <span id="save_hint">@T("Admin.IPreviewSupportedModel.Fields.PreviewToken.SaveBeforeUse")</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('#save_hint').hide(); 
+        $('#@Html.IdFor(model => model.PreviewToken)').change(function () {
+            $('#save_hint').show();
+        });
+
+        $('#generate-new-token').click(function () { 
+            var postData = {};
+            addAntiForgeryToken(postData);
+            $.ajax({
+                cache: false,
+                type: "POST",
+                url: "@Html.Raw(Url.Action("GeneratePreviewToken", "Common"))",
+                data: postData,
+                success: function (data, textStatus, jqXHR) {
+                    if (data.Result) {                                                
+                        $("#@Html.IdFor(model => model.PreviewToken)").val(data.Result);
+                        $('#save_hint').show();
+                    } else {
+                        display_nop_error(data);
+                    }
+                }
+            });
+        });
+    })
+</script>

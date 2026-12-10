@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Text;
+using Microsoft.AspNetCore.Mvc;
 using Nop.Core;
 using Nop.Core.Caching;
 using Nop.Core.Domain.Common;
@@ -507,6 +508,14 @@ public partial class CommonController : BaseAdminController
             return Json(new { Result = string.Empty });
 
         return Json(new { Result = string.Format(await _localizationService.GetResourceAsync("Admin.System.Warnings.URL.Reserved"), validatedSeName) });
+    }
+
+    [HttpPost]
+    public virtual IActionResult GeneratePreviewToken()
+    {
+        var token = HashHelper.CreateHash(Encoding.UTF8.GetBytes(CommonHelper.GenerateRandomDigitCode(10)), "SHA1");
+
+        return Json(new { Result = token });
     }
 
     #endregion

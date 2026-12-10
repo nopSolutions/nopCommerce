@@ -1,11 +1,16 @@
-﻿using Nop.Core;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Primitives;
+using Nop.Core;
 using Nop.Core.Caching;
+using Nop.Core.Domain.Common;
 using Nop.Core.Domain.Customers;
 using Nop.Core.Domain.Security;
+using Nop.Core.Domain.Stores;
 using Nop.Core.Infrastructure;
 using Nop.Data;
 using Nop.Services.Customers;
 using Nop.Services.Localization;
+using Nop.Services.Stores;
 
 namespace Nop.Services.Security;
 
@@ -16,34 +21,44 @@ public partial class PermissionService : IPermissionService
 {
     #region Fields
 
+    protected readonly IAclService _aclService;
     protected readonly ICustomerService _customerService;
+    protected readonly IHttpContextAccessor _httpContextAccessor;
     protected readonly ILocalizationService _localizationService;
     protected readonly IRepository<CustomerRole> _customerRoleRepository;
     protected readonly IRepository<PermissionRecord> _permissionRecordRepository;
     protected readonly IRepository<PermissionRecordCustomerRoleMapping> _permissionRecordCustomerRoleMappingRepository;
     protected readonly IStaticCacheManager _staticCacheManager;
+    protected readonly IStoreMappingService _storeMappingService;
     protected readonly ITypeFinder _typeFinder;
     protected readonly IWorkContext _workContext;
+    
 
     #endregion
 
     #region Ctor
 
-    public PermissionService(ICustomerService customerService,
+    public PermissionService(IAclService aclService,
+        ICustomerService customerService,
+        IHttpContextAccessor httpContextAccessor,
         ILocalizationService localizationService,
         IRepository<CustomerRole> customerRoleRepository,
         IRepository<PermissionRecord> permissionRecordRepository,
         IRepository<PermissionRecordCustomerRoleMapping> permissionRecordCustomerRoleMappingRepository,
         IStaticCacheManager staticCacheManager,
+        IStoreMappingService storeMappingService,
         ITypeFinder typeFinder,
         IWorkContext workContext)
     {
+        _aclService = aclService;
         _customerService = customerService;
+        _httpContextAccessor = httpContextAccessor;
         _localizationService = localizationService;
         _customerRoleRepository = customerRoleRepository;
         _permissionRecordRepository = permissionRecordRepository;
         _permissionRecordCustomerRoleMappingRepository = permissionRecordCustomerRoleMappingRepository;
         _staticCacheManager = staticCacheManager;
+        _storeMappingService = storeMappingService;
         _typeFinder = typeFinder;
         _workContext = workContext;
     }
@@ -434,6 +449,49 @@ public partial class PermissionService : IPermissionService
                     PermissionRecordId = permission.Id
                 });
         }
+    }
+
+    /// <summary>
+    /// Checks if the entity is available in the current store and for the current customer
+    /// </summary>
+    /// <param name="entity">Entity to check</param>
+    /// <param name="additionalChecks">Additional checks</param>
+    /// <returns>
+    /// A task that represents the asynchronous operation
+    /// The task result contains true - available; otherwise, false
+    /// </returns>
+    public virtual async Task<bool> IsContentAvailableAsync<TEntity>(TEntity entity, Func<TEntity, bool> additionalChecks = null)
+        where TEntity : BaseEntity, IStoreMappingSupported, IAclSupported
+    {
+        var available =
+            //ACL (access control list) 
+            await _aclService.AuthorizeAsync(entity) &&
+            //Store mapping
+            await _storeMappingService.AuthorizeAsync(entity) &&
+            //additional checks
+            (additionalChecks?.Invoke(entity) ?? true);
+
+        if (available)
+            return true;
+
+        //check whether the current user has a "Manage products" permission (usually a store owner)
+        //we should allow him (her) to use "Preview" functionality
+        var hasAdminAccess = await AuthorizeAsync(StandardPermission.Security.ACCESS_ADMIN_PANEL) && await AuthorizeAsync(StandardPermission.Catalog.PRODUCTS_VIEW);
+
+        if (hasAdminAccess)
+            return true;
+
+        //if entity is preview supported, check the access token
+        if (entity is not IPreviewSupported previewSupported)
+            return false;
+
+        if (string.IsNullOrEmpty(previewSupported.PreviewToken))
+            return false;
+
+        if (_httpContextAccessor.HttpContext == null || !_httpContextAccessor.HttpContext.Request.Query.TryGetValue(NopSecurityDefaults.PreviewTokenQueryParamName, out var token) || string.IsNullOrEmpty(token))
+            return false;
+
+        return CommonHelper.FixedTimeEquals(previewSupported.PreviewToken, token);
     }
 
     #endregion

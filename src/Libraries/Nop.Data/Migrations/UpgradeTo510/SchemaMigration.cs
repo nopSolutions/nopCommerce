@@ -8,7 +8,7 @@ using Nop.Data.Extensions;
 
 namespace Nop.Data.Migrations.UpgradeTo510;
 
-[NopSchemaMigration("2026-11-11 00:00:00", "SchemaMigration for 5.10.0")]
+[NopSchemaMigration("2026-12-09 00:00:00", "SchemaMigration for 5.10.0")]
 public class SchemaMigration : ForwardOnlyMigration
 {
     /// <summary>
@@ -26,5 +26,8 @@ public class SchemaMigration : ForwardOnlyMigration
         this.AddOrAlterForeignKeyColumnFor<SearchTerm, Customer>(record => record.CustomerId)
             .OnDelete(Rule.SetNull)
             .Nullable();
+
+        //#7741
+        this.AddOrAlterColumnFor<Product>(p => p.PreviewToken).AsString().Nullable();
     }
 }

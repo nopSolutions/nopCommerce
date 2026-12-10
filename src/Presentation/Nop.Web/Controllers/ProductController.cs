@@ -129,23 +129,11 @@ public partial class ProductController : BasePublicController
     public virtual async Task<IActionResult> ProductDetails(int productId, int updatecartitemid = 0, int? customwishlistid = null)
     {
         var product = await _productService.GetProductByIdAsync(productId);
-        if (product == null || product.Deleted)
+        if (product == null || product.Deleted ||
+            !await _permissionService.IsContentAvailableAsync(product, p => (p.Published || _catalogSettings.AllowViewUnpublishedProductPage) && _productService.ProductIsAvailable(p)))
+        {
             return InvokeHttp404();
-
-        var notAvailable =
-            //published?
-            (!product.Published && !_catalogSettings.AllowViewUnpublishedProductPage) ||
-            //ACL (access control list) 
-            !await _aclService.AuthorizeAsync(product) ||
-            //Store mapping
-            !await _storeMappingService.AuthorizeAsync(product) ||
-            //availability dates
-            !_productService.ProductIsAvailable(product);
-        //Check whether the current user has a "Manage products" permission (usually a store owner)
-        //We should allows him (her) to use "Preview" functionality
-        var hasAdminAccess = await _permissionService.AuthorizeAsync(StandardPermission.Security.ACCESS_ADMIN_PANEL) && await _permissionService.AuthorizeAsync(StandardPermission.Catalog.PRODUCTS_VIEW);
-        if (notAvailable && !hasAdminAccess)
-            return InvokeHttp404();
+        }
 
         //visible individually?
         if (!product.VisibleIndividually)

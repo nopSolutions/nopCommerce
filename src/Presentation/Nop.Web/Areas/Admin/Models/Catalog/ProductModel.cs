@@ -12,7 +12,7 @@ namespace Nop.Web.Areas.Admin.Models.Catalog;
 /// Represents a product model
 /// </summary>
 public partial record ProductModel : BaseNopEntityModel,
-    IAclSupportedModel, IDiscountSupportedModel, ITranslationSupportedModel, ILocalizedModel<ProductLocalizedModel>, IStoreMappingSupportedModel, IMetaTagsSupportedModel
+    IAclSupportedModel, IDiscountSupportedModel, ITranslationSupportedModel, ILocalizedModel<ProductLocalizedModel>, IStoreMappingSupportedModel, IMetaTagsSupportedModel, IPreviewSupportedModel
 {
     #region Ctor
 
@@ -471,6 +471,8 @@ public partial record ProductModel : BaseNopEntityModel,
     public bool HasAvailableSpecificationAttributes { get; set; }
 
     public bool PreTranslationAvailable { get; set; }
+
+    public string PreviewToken { get; set; }
 
     //copy product
     public CopyProductModel CopyProductModel { get; set; }
