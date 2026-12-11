@@ -1006,7 +1006,7 @@ i.false-icon {
   border-color: #337ab7;
 }
 
-.pagination > li > a {
+.pagination > li > button {
   background: #fafafa;
   color: #666;
 }
