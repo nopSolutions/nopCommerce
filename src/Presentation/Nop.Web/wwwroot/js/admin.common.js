@@ -152,36 +152,33 @@ function saveUserPreferences(url, name, value) {
 };
 
 function warningValidation(validationUrl, warningElementName, passedParameters) {
-    addAntiForgeryToken(passedParameters);
-    var element = $('[data-valmsg-for="' + warningElementName + '"]');
+  addAntiForgeryToken(passedParameters);
 
-    var messageElement = element.siblings('.field-validation-custom');
-    if (messageElement.length == 0) {
-        messageElement = $(document.createElement("span"));
-        messageElement.addClass('field-validation-custom');
-        element.after(messageElement);
+  var element = $('[name="' + warningElementName + '"]').filter(':not([type="hidden"])').first();
+
+  var messageElement = element.siblings('.field-validation-custom');
+  if (messageElement.length === 0) {
+    messageElement = $('<span>').addClass('field-validation-custom');
+    element.after(messageElement);
+  }
+
+  $.ajax({
+    cache: false,
+    url: validationUrl,
+    type: "POST",
+    dataType: "json",
+    data: passedParameters,
+    success: function (data) {
+      if (data.Result) {
+        messageElement.addClass("warning").html(data.Result);
+      } else {
+        messageElement.removeClass("warning").html('');
+      }
+    },
+    error: function () {
+      messageElement.removeClass("warning").html('');
     }
-
-    $.ajax({
-        cache: false,
-        url: validationUrl,
-        type: "POST",
-        dataType: "json",
-        data: passedParameters,
-        success: function (data, textStatus, jqXHR) {
-            if (data.Result) {
-                messageElement.addClass("warning");
-                messageElement.html(data.Result);
-            } else {
-                messageElement.removeClass("warning");
-                messageElement.html('');
-            }
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            messageElement.removeClass("warning");
-            messageElement.html('');
-        }
-    });
+  });
 };
 
 function toggleNestedSetting(parentSettingName, parentFormGroupId) {
