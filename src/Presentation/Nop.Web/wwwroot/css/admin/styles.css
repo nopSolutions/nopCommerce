@@ -392,6 +392,8 @@ i.false-icon {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-start;
+  margin-inline-start: auto;
   gap: 3px;
 }
 
