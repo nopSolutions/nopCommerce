@@ -21,7 +21,7 @@
 
 <script>
     $(function () {
-      var minResults = @Html.Raw(JavaScriptEncoder.Default.Encode(T("Admin.Common.Wait").Text == "" ? "0" : (ViewData["MinimumItemsForSearch"]?.ToString() ?? "0")));
+        var minResults = @Html.Raw(JavaScriptEncoder.Default.Encode(T("Common.Wait").Text == "" ? "0" : (ViewData["MinimumItemsForSearch"]?.ToString() ?? "0")));
 
       $("#@Html.IdForModel()").select2({
         minimumResultsForSearch: parseInt(minResults) || Infinity,
