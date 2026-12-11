@@ -1000,6 +1000,13 @@ i.false-icon {
   opacity: 1 !important;
 }
 
+.select2-container .select2-selection--single {
+  min-height: 38px !important;
+  height: auto !important;
+  display: flex !important;
+  align-items: center;
+}
+
 /* GRID FOOTER */
 .page-item.active .page-link {
   background-color: #337ab7;
