@@ -375,7 +375,7 @@ public partial class ShoppingCartController : BasePublicController
                 }
 
                 //display notification message and update appropriate blocks
-                var shoppingCarts = await _shoppingCartService.GetShoppingCartAsync(customer, ShoppingCartType.Wishlist, store.Id);
+                var shoppingCarts = await _shoppingCartService.GetShoppingCartAsync(customer, ShoppingCartType.Wishlist, store.Id, customWishlistId: 0);
 
                 var updateTopWishlistSectionHtml = string.Format(
                     await _localizationService.GetResourceAsync("Wishlist.HeaderQuantity"),
@@ -717,7 +717,7 @@ public partial class ShoppingCartController : BasePublicController
                 }
 
                 //display notification message and update appropriate blocks
-                var shoppingCarts = await _shoppingCartService.GetShoppingCartAsync(customer, ShoppingCartType.Wishlist, store.Id);
+                var shoppingCarts = await _shoppingCartService.GetShoppingCartAsync(customer, ShoppingCartType.Wishlist, store.Id, customWishlistId: 0);
 
                 var updatetopwishlistsectionhtml = string.Format(await _localizationService.GetResourceAsync("Wishlist.HeaderQuantity"),
                     shoppingCarts.Sum(item => item.Quantity));
