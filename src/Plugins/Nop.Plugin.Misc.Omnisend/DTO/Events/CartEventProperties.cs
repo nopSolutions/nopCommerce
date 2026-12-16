@@ -2,7 +2,7 @@
 
 namespace Nop.Plugin.Misc.Omnisend.DTO.Events;
 
-public class CartEventProperties
+public abstract class CartEventProperties
 {
     [JsonProperty("abandonedCheckoutURL")] public string AbandonedCheckoutUrl { get; set; }
     [JsonProperty("cartID")] public string CartId { get; set; }

@@ -149,7 +149,7 @@ public class OmnisendService
             var endpoint = batchResponse.Endpoint;
 
             if (!endpoint.Equals(OmnisendDefaults.ProductsEndpoint, StringComparison.InvariantCultureIgnoreCase) &&
-                !endpoint.Equals(OmnisendDefaults.CategoriesEndpoint, StringComparison.InvariantCultureIgnoreCase))
+                !endpoint.Equals(OmnisendDefaults.CategoriesBatchEndpoint, StringComparison.InvariantCultureIgnoreCase))
                 return (true, newBatchId);
 
             if (batchResponse.ErrorsCount == 0)

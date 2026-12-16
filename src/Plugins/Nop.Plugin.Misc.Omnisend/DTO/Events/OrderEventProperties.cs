@@ -2,7 +2,7 @@
 
 namespace Nop.Plugin.Misc.Omnisend.DTO.Events;
 
-public class OrderEventProperties
+public abstract class OrderEventProperties
 {
     [JsonProperty("billingAddress")] public AddressItem BillingAddress { get; set; }
     [JsonProperty("createdAt")] public string CreatedAt { get; set; }

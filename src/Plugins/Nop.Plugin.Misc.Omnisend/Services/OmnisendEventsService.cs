@@ -215,16 +215,14 @@ public class OmnisendEventsService
 
         var property = new AddedProductToCartProperty
         {
-            Properties = new CartEventProperties
-            {
-                AbandonedCheckoutUrl = _omnisendCustomerService.GetAbandonedCheckoutUrl(cartId),
-                CartId = cartId,
-                Currency = await _omnisendHelper.GetPrimaryStoreCurrencyCodeAsync(),
-                LineItems =
+            AbandonedCheckoutUrl = _omnisendCustomerService.GetAbandonedCheckoutUrl(cartId),
+            CartId = cartId,
+            Currency = await _omnisendHelper.GetPrimaryStoreCurrencyCodeAsync(),
+            LineItems =
                     await cart.SelectAwait(async sci => await ShoppingCartItemToProductItemAsync(sci))
                         .ToListAsync(),
-                Value = (float)Math.Round((await GetShoppingCartItemPriceAsync(shoppingCartItem)).price, 2)
-            },
+            Value = (float)Math.Round((await GetShoppingCartItemPriceAsync(shoppingCartItem)).price, 2),
+
             AddedItem = await ShoppingCartItemToProductItemAsync(shoppingCartItem)
         };
 
@@ -241,15 +239,12 @@ public class OmnisendEventsService
 
         var property = new StartedCheckoutProperty
         {
-            Properties = new CartEventProperties
-            {
-                AbandonedCheckoutUrl = _omnisendCustomerService.GetAbandonedCheckoutUrl(cartId),
-                CartId = cartId,
-                Currency = await _omnisendHelper.GetPrimaryStoreCurrencyCodeAsync(),
-                LineItems = await cart.SelectAwait(async sci => await ShoppingCartItemToProductItemAsync(sci))
+            AbandonedCheckoutUrl = _omnisendCustomerService.GetAbandonedCheckoutUrl(cartId),
+            CartId = cartId,
+            Currency = await _omnisendHelper.GetPrimaryStoreCurrencyCodeAsync(),
+            LineItems = await cart.SelectAwait(async sci => await ShoppingCartItemToProductItemAsync(sci))
                     .ToListAsync(),
-                Value = (float)cartSum
-            }
+            Value = (float)cartSum
         };
 
         return property;
@@ -258,7 +253,7 @@ public class OmnisendEventsService
     private async Task<PlacedOrderProperty> PreparePlacedOrderPropertyAsync(Order order)
     {
         var property = new PlacedOrderProperty();
-        await FillOrderEventBaseAsync(property.Properties, order);
+        await FillOrderEventBaseAsync(property, order);
 
         return property;
     }
@@ -266,7 +261,7 @@ public class OmnisendEventsService
     private async Task<PaidForOrderProperty> PreparePlacedPaidPropertyAsync(Order order)
     {
         var property = new PaidForOrderProperty();
-        await FillOrderEventBaseAsync(property.Properties, order);
+        await FillOrderEventBaseAsync(property, order);
 
         return property;
     }
@@ -274,7 +269,7 @@ public class OmnisendEventsService
     private async Task<OrderCanceledProperty> PrepareOrderCanceledPropertyAsync(Order order)
     {
         var property = new OrderCanceledProperty();
-        await FillOrderEventBaseAsync(property.Properties, order);
+        await FillOrderEventBaseAsync(property, order);
         property.CancelReason = null;
 
         return property;
@@ -283,7 +278,7 @@ public class OmnisendEventsService
     private async Task<OrderFulfilledProperty> PrepareOrderFulfilledPropertyAsync(Order order)
     {
         var property = new OrderFulfilledProperty();
-        await FillOrderEventBaseAsync(property.Properties, order);
+        await FillOrderEventBaseAsync(property, order);
 
         return property;
     }
@@ -291,7 +286,7 @@ public class OmnisendEventsService
     private async Task<OrderRefundedProperty> PrepareOrderRefundedPropertyAsync(Order order)
     {
         var property = new OrderRefundedProperty();
-        await FillOrderEventBaseAsync(property.Properties, order);
+        await FillOrderEventBaseAsync(property, order);
         property.TotalRefundedAmount = (float)order.RefundedAmount;
 
         return property;

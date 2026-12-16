@@ -176,26 +176,6 @@ public class OmnisendDefaults
     public static string ContactsApiUrl => BaseApiUrl + $"/{ContactsEndpoint}";
 
     /// <summary>
-    /// Get an orders endpoint
-    /// </summary>
-    public static string OrdersEndpoint => "orders";
-
-    /// <summary>
-    /// Get an orders API URL
-    /// </summary>
-    public static string OrdersApiUrl => BaseApiUrl + $"/{OrdersEndpoint}";
-
-    /// <summary>
-    /// Get a carts endpoint
-    /// </summary>
-    public static string CartsEndpoint => "carts";
-
-    /// <summary>
-    /// Get a carts API URL
-    /// </summary>
-    public static string CartsApiUrl => BaseApiUrl + $"/{CartsEndpoint}";
-
-    /// <summary>
     /// Get a products endpoint
     /// </summary>
     public static string ProductsEndpoint => "products";
@@ -218,7 +198,7 @@ public class OmnisendDefaults
     /// <summary>
     /// Get a customer-events endpoint
     /// </summary>
-    public static string CustomerEventsEndpoint => "customer-events";
+    public static string CustomerEventsEndpoint => "events";
 
     /// <summary>
     /// Get a customer-events API URL
