@@ -73,6 +73,7 @@ public partial class ImportManager : IImportManager
     protected readonly INewsLetterSubscriptionTypeService _newsLetterSubscriptionTypeService;
     protected readonly INopFileProvider _fileProvider;
     protected readonly IOrderService _orderService;
+    protected readonly IPermissionService _permissionService;
     protected readonly IPictureService _pictureService;
     protected readonly IPriceListService _priceListService;
     protected readonly IProductAttributeService _productAttributeService;
@@ -123,6 +124,7 @@ public partial class ImportManager : IImportManager
         INewsLetterSubscriptionTypeService newsLetterSubscriptionTypeService,
         INopFileProvider fileProvider,
         IOrderService orderService,
+        IPermissionService permissionService,
         IPictureService pictureService,
         IPriceListService priceListService,
         IProductAttributeService productAttributeService,
@@ -168,6 +170,7 @@ public partial class ImportManager : IImportManager
         _newsLetterSubscriptionService = newsLetterSubscriptionService;
         _newsLetterSubscriptionTypeService = newsLetterSubscriptionTypeService;
         _orderService = orderService;
+        _permissionService = permissionService;
         _pictureService = pictureService;
         _priceListService = priceListService;
         _productAttributeService = productAttributeService;
@@ -1972,7 +1975,7 @@ public partial class ImportManager : IImportManager
         var states = await _stateProvinceService.GetStateProvincesAsync();
 
         var isCurrentCustomerAdmin = await _customerService.IsAdminAsync(await _workContext.GetCurrentCustomerAsync());
-        var isManageAclGranted = await EngineContext.Current.Resolve<IPermissionService>().AuthorizeAsync(StandardPermission.Configuration.MANAGE_ACL);
+        var isManageAclGranted = await _permissionService.AuthorizeAsync(StandardPermission.Configuration.MANAGE_ACL);
 
         while (true)
         {
