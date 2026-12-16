@@ -33,6 +33,7 @@ using Nop.Services.Media;
 using Nop.Services.Messages;
 using Nop.Services.Orders;
 using Nop.Services.PriceLists;
+using Nop.Services.Security;
 using Nop.Services.Seo;
 using Nop.Services.Shipping;
 using Nop.Services.Shipping.Date;
@@ -1970,6 +1971,9 @@ public partial class ImportManager : IImportManager
         var countries = await _countryService.GetAllCountriesAsync();
         var states = await _stateProvinceService.GetStateProvincesAsync();
 
+        var isCurrentCustomerAdmin = await _customerService.IsAdminAsync(await _workContext.GetCurrentCustomerAsync());
+        var isManageAclGranted = await EngineContext.Current.Resolve<IPermissionService>().AuthorizeAsync(StandardPermission.Configuration.MANAGE_ACL);
+
         while (true)
         {
             var allColumnsAreEmpty = manager.GetDefaultProperties
@@ -1984,6 +1988,14 @@ public partial class ImportManager : IImportManager
             var customerGuid = manager.GetDefaultProperty("CustomerGuid").GuidValue;
             var customer = await _customerService.GetCustomerByGuidAsync(customerGuid) ??
                            await _customerService.GetCustomerByEmailAsync(manager.GetDefaultProperty("Email").StringValue);
+
+            //ensure that the current customer cannot change data of "Administrators" if he's not an admin himself
+            if (customer != null && await _customerService.IsAdminAsync(customer) && !isCurrentCustomerAdmin)
+            {
+                iRow++;
+
+                continue;
+            }
 
             int? avatarPictureId = null;
             string password = null;
@@ -2143,23 +2155,26 @@ public partial class ImportManager : IImportManager
             else
                 await _customerService.UpdateCustomerAsync(customer);
 
-            var customerRoles = await _customerService.GetCustomerRolesAsync(customer);
-
-            foreach (var roleId in rolesToSave)
+            if (isManageAclGranted)
             {
-                var role = allRoles.FirstOrDefault(r => r.Id == roleId);
+                var customerRoles = await _customerService.GetCustomerRolesAsync(customer);
 
-                if (role == null || customerRoles.Any(cr => cr.Id == roleId))
-                    continue;
+                foreach (var roleId in rolesToSave)
+                {
+                    var role = allRoles.FirstOrDefault(r => r.Id == roleId);
 
-                await _customerService.AddCustomerRoleMappingAsync(
-                    new CustomerCustomerRoleMapping { CustomerId = customer.Id, CustomerRoleId = roleId });
-            }
+                    if (role == null || customerRoles.Any(cr => cr.Id == roleId))
+                        continue;
 
-            if (!isNew && rolesToSave.Any())
-            {
-                foreach (var customerRole in customerRoles.Where(cr => !rolesToSave.Contains(cr.Id)).ToList())
-                    await _customerService.RemoveCustomerRoleMappingAsync(customer, customerRole);
+                    await _customerService.AddCustomerRoleMappingAsync(
+                        new CustomerCustomerRoleMapping { CustomerId = customer.Id, CustomerRoleId = roleId });
+                }
+
+                if (!isNew && rolesToSave.Any())
+                {
+                    foreach (var customerRole in customerRoles.Where(cr => !rolesToSave.Contains(cr.Id)).ToList())
+                        await _customerService.RemoveCustomerRoleMappingAsync(customer, customerRole);
+                }
             }
 
             if (avatarPictureId.HasValue)
