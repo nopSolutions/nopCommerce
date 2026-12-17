@@ -1,0 +1,12 @@
+@{
+    Layout = "";
+}
+<link rel="stylesheet" href="~/Plugins/ExternalAuth.Google/Content/googlestyles.css" />
+<div class="google-login-block">
+    <div class="buttons">
+        <a asp-controller="GoogleAuthentication" asp-action="Login" asp-route-returnurl="@Context.Request.Query["ReturnUrl"]" class="google-btn">
+            <img src="~/Plugins/ExternalAuth.Google/Content/google-g.svg" alt="" width="18" height="18" />
+            <span>@T("Plugins.ExternalAuth.Google.SignIn")</span>
+        </a>
+    </div>
+</div>

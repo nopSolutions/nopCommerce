@@ -1,0 +1,11 @@
+{
+  "Group": "ExternalAuth methods",
+  "FriendlyName": "Google authentication",
+  "SystemName": "ExternalAuth.Google",
+  "Version": "5.10.0",
+  "SupportedVersions": [ "5.10" ],
+  "Author": "Antares Technologies",
+  "DisplayOrder": 4,
+  "FileName": "Nop.Plugin.ExternalAuth.Google.dll",
+  "Description": "This plugin enables Google authentication (login using Google account)"
+}
