@@ -8430,3 +8430,210 @@ a.skip:hover {
 .timer-container .phone-info {
   margin-bottom: 8px;
 }
+
+
+/********** ANTARES BANNER **********/
+
+
+
+.antares-banner {
+  margin: 0 0 50px;
+}
+
+.antares-banner-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #10181c;
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.antares-banner-media {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -2;
+  background: url('../images/antares-banner.jpg') center 40% / cover no-repeat;
+  transition: transform 0.6s ease;
+}
+
+.antares-banner-link:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(16, 24, 28, 0.82) 0%, rgba(16, 24, 28, 0.94) 100%);
+}
+
+.antares-banner-link:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  background-color: #7bd51d;
+}
+
+.antares-banner-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 580px;
+  padding: 30px 20px 30px 28px;
+}
+
+.antares-banner-eyebrow {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #7bd51d;
+}
+
+.antares-banner-title {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.antares-banner-text {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #c9d3d8;
+}
+
+.antares-banner-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0 0 24px;
+  font-size: 13px;
+  color: #aab6bc;
+}
+
+.antares-banner-stats strong {
+  margin-right: 4px;
+  font-size: 18px;
+  color: #fff;
+}
+
+.antares-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid #7bd51d;
+  border-radius: 30px;
+  padding: 11px 24px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #7bd51d;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.antares-banner-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.antares-banner-hover {
+  display: none;
+}
+
+.antares-banner-link:hover .antares-banner-media,
+.antares-banner-link:focus-visible .antares-banner-media {
+  transform: scale(1.06);
+}
+
+.antares-banner-link:hover .antares-banner-cta,
+.antares-banner-link:focus-visible .antares-banner-cta {
+  background-color: #7bd51d;
+  color: #10181c;
+}
+
+.antares-banner-link:hover .antares-banner-arrow,
+.antares-banner-link:focus-visible .antares-banner-arrow {
+  transform: translateX(4px);
+}
+
+.antares-banner-link:focus-visible {
+  outline: 3px solid #7bd51d;
+  outline-offset: 3px;
+}
+
+@media all and (min-width: 769px) {
+  .antares-banner-link {
+    min-height: 320px;
+  }
+
+  .antares-banner-link:before {
+    background: linear-gradient(90deg, rgba(16, 24, 28, 0.96) 0%, rgba(16, 24, 28, 0.9) 40%, rgba(16, 24, 28, 0.45) 70%, rgba(16, 24, 28, 0.1) 100%);
+  }
+
+  .antares-banner-content {
+    padding: 42px 30px 42px 45px;
+  }
+
+  .antares-banner-title {
+    font-size: 28px;
+  }
+}
+
+@media all and (min-width: 1001px) {
+  .antares-banner-hover {
+    position: absolute;
+    right: 30px;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    border-radius: 4px;
+    padding: 14px 20px;
+    background-color: rgba(123, 213, 29, 0.95);
+    color: #10181c;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .antares-banner-hover-label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .antares-banner-hover-url {
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .antares-banner-link:hover .antares-banner-hover,
+  .antares-banner-link:focus-visible .antares-banner-hover {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .antares-banner-media,
+  .antares-banner-cta,
+  .antares-banner-arrow,
+  .antares-banner-hover {
+    transition: none;
+  }
+}
+
+
