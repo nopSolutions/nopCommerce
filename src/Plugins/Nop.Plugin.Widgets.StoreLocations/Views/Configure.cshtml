@@ -1,0 +1,91 @@
+@model StoreLocationSearchModel
+@{
+    Layout = "_ConfigurePlugin";
+}
+
+<form asp-controller="StoreLocations" asp-action="Configure" method="post" id="store-locations-form">
+    <div class="cards-group">
+        <div class="card card-default">
+            <div class="card-body">
+                <p>@T("Plugins.Widgets.StoreLocations.Instructions")</p>
+                @await Html.PartialAsync("Table", new DataTablesModel
+                {
+                    Name = "store-locations-grid",
+                    UrlRead = new DataUrl("List", "StoreLocations", null),
+                    UrlDelete = new DataUrl("Delete", "StoreLocations", null),
+                    Length = Model.PageSize,
+                    LengthMenu = Model.AvailablePageSizes,
+                    ColumnCollection = new List<ColumnProperty>
+                    {
+                        new ColumnProperty(nameof(StoreLocationModel.Name))
+                        {
+                            Title = T("Plugins.Widgets.StoreLocations.Fields.Name").Text
+                        },
+                        new ColumnProperty(nameof(StoreLocationModel.Address))
+                        {
+                            Title = T("Plugins.Widgets.StoreLocations.Fields.Address").Text
+                        },
+                        new ColumnProperty(nameof(StoreLocationModel.Phone))
+                        {
+                            Title = T("Plugins.Widgets.StoreLocations.Fields.Phone").Text
+                        },
+                        new ColumnProperty(nameof(StoreLocationModel.Published))
+                        {
+                            Title = T("Plugins.Widgets.StoreLocations.Fields.Published").Text,
+                            ClassName = NopColumnClassDefaults.CenterAll,
+                            Width = "100",
+                            Render = new RenderBoolean()
+                        },
+                        new ColumnProperty(nameof(StoreLocationModel.DisplayOrder))
+                        {
+                            Title = T("Plugins.Widgets.StoreLocations.Fields.DisplayOrder").Text,
+                            ClassName = NopColumnClassDefaults.CenterAll,
+                            Width = "100"
+                        },
+                        new ColumnProperty(nameof(StoreLocationModel.StoreName))
+                        {
+                            Title = T("Plugins.Widgets.StoreLocations.Fields.Store").Text
+                        },
+                        new ColumnProperty(nameof(StoreLocationModel.Id))
+                        {
+                            Title = T("Admin.Common.Edit").Text,
+                            ClassName = NopColumnClassDefaults.Button,
+                            Width = "100",
+                            Render = new RenderCustom("renderColumnEdit")
+                        },
+                        new ColumnProperty(nameof(StoreLocationModel.Id))
+                        {
+                            Title = T("Admin.Common.Delete").Text,
+                            ClassName = NopColumnClassDefaults.Button,
+                            Render = new RenderButtonRemove(T("Admin.Common.Delete").Text),
+                            Width = "100"
+                        }
+                    }
+                })
+            </div>
+
+            <script>
+                function renderColumnEdit(data, type, row, meta) {
+                    return '<button onclick=\"javascript:OpenWindow(\'@Url.Content("~/Admin/StoreLocations/Edit/")' + data + '?btnId=btnRefresh&formId=store-locations-form\', 900, 900, true); return false;\" class="btn btn-default"><i class="fas fa-pencil"></i>@T("Admin.Common.Edit").Text</button>';
+                }
+            </script>
+
+            <div class="card-footer">
+                <button type="submit" id="btnAddNewLocation" name="save" class="btn btn-primary" onclick="javascript:OpenWindow('@(Url.Action("Create", "StoreLocations", new { btnId = "btnRefresh", formId = "store-locations-form" }))', 900, 900, true); return false;">@T("Plugins.Widgets.StoreLocations.AddNew")</button>
+
+                <button id="btnRefresh" type="submit" name="save" class="btn btn-default" style="display: none"></button>
+            </div>
+            <script>
+                $(function() {
+                    $('#btnRefresh').click(function () {
+                        //refresh grid
+                        updateTable('#store-locations-grid');
+
+                        //return false to don't reload a page
+                        return false;
+                    });
+                });
+            </script>
+        </div>
+    </div>
+</form>

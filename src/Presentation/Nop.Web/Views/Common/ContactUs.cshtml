@@ -8,6 +8,8 @@
     NopHtml.AppendPageCssClassParts("html-contact-page");
 }
 <div class="page contact-page">
+    @*Antares: zone above the page title, used by the store locations map (Widgets.StoreLocations)*@
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "contactus_before_title", additionalData = Model })
     <div class="page-title">
         <h1>@T("PageTitle.ContactUs")</h1>
     </div>

@@ -1,0 +1,11 @@
+{
+  "Group": "Widgets",
+  "FriendlyName": "Store locations map",
+  "SystemName": "Widgets.StoreLocations",
+  "Version": "5.10.0",
+  "SupportedVersions": [ "5.10" ],
+  "Author": "Antares Technologies",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.Widgets.StoreLocations.dll",
+  "Description": "Shows a map with the store's locations (offices / stock) on the Contact us page"
+}

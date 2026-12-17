@@ -1,0 +1,135 @@
+/* Store locations map on the Contact us page.
+   --ant-* variables come from the Antares themes; the fallbacks fit DefaultClean. */
+
+.store-locations {
+  margin: 0 0 50px;
+}
+
+.store-locations-header {
+  margin: 0 0 25px;
+  text-align: center;
+}
+
+.store-locations-title {
+  margin: 0 0 8px;
+  font-size: 30px;
+  font-weight: var(--ant-section-weight, normal);
+  text-transform: var(--ant-section-transform, none);
+  color: var(--ant-heading, #444);
+}
+
+.store-locations-subtitle {
+  margin: 0;
+  color: var(--ant-muted, #777);
+}
+
+.store-locations-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* on phones the map goes first, the list of locations below it */
+.store-locations-map {
+  order: -1;
+  position: relative;
+  z-index: 0; /* keep Leaflet panes under the site header and menus */
+  height: 340px;
+  border: 1px solid var(--ant-border, #ddd);
+  border-radius: var(--ant-radius, 4px);
+}
+
+.store-locations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.store-location {
+  border: 1px solid var(--ant-border, #ddd);
+  border-left: 4px solid var(--ant-border, #ddd);
+  border-radius: var(--ant-radius, 4px);
+  background-color: var(--ant-card, #fff);
+  padding: 14px 16px;
+  text-align: left;
+  line-height: 1.5;
+  color: var(--ant-muted, #777);
+  cursor: pointer;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.store-location:hover,
+.store-location:focus,
+.store-location.active {
+  border-left-color: var(--ant-link, #4ab2f1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+  outline: none;
+}
+
+.store-location-name {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--ant-heading, #444);
+}
+
+.store-location-description {
+  margin: 4px 0 0;
+}
+
+.store-location-hours,
+.store-location-phone,
+.store-location-email {
+  font-size: 14px;
+}
+
+.store-location a {
+  color: var(--ant-link, #4ab2f1);
+}
+
+.store-location-directions {
+  display: inline-block;
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.store-location-directions:hover {
+  text-decoration: underline;
+}
+
+.store-location-popup strong {
+  display: block;
+  margin: 0 0 2px;
+}
+
+.store-location-popup a {
+  display: inline-block;
+  margin: 6px 0 0;
+}
+
+@media all and (min-width: 769px) {
+  .store-locations-body {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .store-locations-list {
+    flex: 0 0 32%;
+    max-height: 440px;
+    overflow-y: auto;
+  }
+
+  .store-locations-map {
+    order: 0;
+    flex: 1;
+    height: auto;
+    min-height: 440px;
+  }
+}
