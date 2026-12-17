@@ -1,11 +1,11 @@
-# Despliegue de QA (tienda-qa.antaresautomation.com) usando la imagen oficial de Docker Hub.
+# Despliegue de QA (tienda-qa.antaresautomation.com) usando la imagen publicada con dev/release.(ps1|sh).
 # Requiere las redes externas "database-antares-net" y "reverse-proxy-net" (Traefik).
-# Uso: NOP_VERSION=4.80.x docker compose -f docker/docker-compose.qa.yml up -d
+# Uso: TIENDA_VERSION=1.0.0 docker compose -f docker/docker-compose.qa.yml up -d   (ver dev/DEPLOY.md)
 name: nopcommerce-qa
 
 services:
   nopcommerce:
-    image: nopcommerceteam/nopcommerce:${NOP_VERSION}   # ej: 4.80.x — ver Docker Hub
+    image: registry.antaresautomation.com/antares-tienda:${TIENDA_VERSION:-latest}
     container_name: nopcommerce
     restart: unless-stopped
     environment:
