@@ -13,6 +13,11 @@
 
     //register URL with return URL (if specified)
     var registerUrl = Url.RouteUrl(NopRouteNames.Standard.REGISTER, new { returnUrl = this.Context.Request.Query["returnUrl"] }, webHelper.GetCurrentRequestProtocol());
+
+    //render external methods up front to know whether there are any (Antares customization)
+    var externalMethodsWriter = new StringWriter();
+    (await Component.InvokeAsync(typeof(ExternalMethodsViewComponent), "ExternalAuthentication")).WriteTo(externalMethodsWriter, HtmlEncoder.Default);
+    var externalMethods = externalMethodsWriter.ToString();
 }
 <div class="page login-page">
     <div class="page-title">
@@ -21,6 +26,14 @@
     @await Html.PartialAsync("_ExternalAuthentication.Errors")
     <div class="page-body">
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.LoginTop, additionalData = Model })
+        @*Antares: external methods (Google) first, as the main way to log in, then the classic forms*@
+        @if (!string.IsNullOrWhiteSpace(externalMethods))
+        {
+            <div class="external-authentication external-authentication-top">
+                @Html.Raw(externalMethods)
+                <div class="external-authentication-separator">@T("Account.Login.ExternalAuth.OrContinueWithEmail")</div>
+            </div>
+        }
         <div class="customer-blocks">
             @if (Model.RegistrationType == UserRegistrationType.Disabled)
             {
@@ -127,9 +140,6 @@
                     </div>
                 </form>
             </div>
-        </div>
-        <div class="external-authentication">
-            @await Component.InvokeAsync(typeof(ExternalMethodsViewComponent), "ExternalAuthentication")
         </div>
         @await Component.InvokeAsync(typeof(TopicBlockViewComponent), new { systemName = "LoginRegistrationInfo" })
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.LoginBottom, additionalData = Model })

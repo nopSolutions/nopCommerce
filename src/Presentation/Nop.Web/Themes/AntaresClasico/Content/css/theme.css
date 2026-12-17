@@ -1,0 +1,71 @@
+/*
+ * Antares Clásico — white base, green and gray as brand colors,
+ * light uppercase titles like the Brand book pages.
+ */
+
+:root {
+  --ant-bg: #fff;
+  --ant-card: #fff;
+  --ant-surface: #f1f1ef;
+  --ant-surface-2: #f1f1ef;
+  --ant-border: #cfcfcf;
+  --ant-input-bg: #fff;
+  --ant-picture-bg: #f1f1ef;
+
+  --ant-text: #616262;
+  --ant-heading: #000;
+  --ant-muted: #616262;
+  --ant-link: #000;
+  --ant-link-hover: #616262;
+
+  --ant-action-bg: #7bd51d;
+  --ant-action-fg: #000;
+  --ant-action-hover-bg: #000;
+  --ant-action-hover-fg: #7bd51d;
+
+  --ant-header-bg: #fff;
+  --ant-header-line: #cfcfcf;
+  --ant-topbar-fg: #616262;
+
+  --ant-menu-bg: #fff;
+  --ant-menu-line: #cfcfcf;
+  --ant-menu-fg: #000;
+  --ant-menu-hover: #616262;
+  --ant-menu-weight: 500;
+  --ant-menu-transform: none;
+  --ant-menu-spacing: 0;
+
+  --ant-section-weight: 300;
+  --ant-section-transform: uppercase;
+  --ant-section-color: #000;
+  --ant-title-bar: #7bd51d;
+
+  --ant-footer-bg: #616262;
+  --ant-footer-fg: #f1f1ef;
+  --ant-footer-title: #fff;
+  --ant-footer-line: rgba(255, 255, 255, .18);
+
+  --ant-radius: 12px;
+  --ant-radius-sm: 8px;
+  --ant-radius-btn: 8px;
+  --ant-shadow: 0 10px 30px rgba(0, 0, 0, .10), 0 2px 6px rgba(0, 0, 0, .05);
+}
+
+/* green line under the menu and on hovered entries, like the Brand book highlights */
+@media all and (min-width: 1001px) {
+  .header-menu {
+    border-bottom: 3px solid var(--ant-green);
+  }
+
+  .menu > .menu__item > .menu__link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--ant-green);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+  }
+}
+
+.product-grid .title,
+.topic-block-title h2 {
+  letter-spacing: 1px;
+}

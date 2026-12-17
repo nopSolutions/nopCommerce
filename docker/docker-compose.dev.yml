@@ -1,0 +1,56 @@
+# Entorno de desarrollo local: nopCommerce compilado desde el repo + MySQL 8.0.
+# Se levanta con dev/dev-start.ps1 (Windows) o dev/dev-start.sh (Linux/Mac).
+# Variables opcionales en .env (raíz del repo): APP_PORT, DB_PORT, DB_ROOT_PASSWORD, DB_NAME, DB_USER, DB_PASSWORD.
+name: nopcommerce-dev
+
+services:
+    web:
+        build:
+            context: ..
+            dockerfile: docker/Dockerfile
+        image: nopcommerce-dev:local
+        container_name: nopcommerce-dev-web
+        restart: unless-stopped
+        environment:
+            - TZ=America/Argentina/Buenos_Aires
+            - ASPNETCORE_ENVIRONMENT=Development
+        ports:
+            - "${APP_PORT:-8080}:80"
+        volumes:
+            - nop_appdata:/app/App_Data          # appsettings.json (conexión a DB), claves, plugins instalados
+            - nop_images:/app/wwwroot/images     # fotos de productos
+        depends_on:
+            db:
+                condition: service_healthy
+        healthcheck:
+            # same Host as the browser: nopCommerce caches absolute URLs (e.g. the logo) built from the first request
+            test: ["CMD-SHELL", "wget -q -O /dev/null --header 'Host: localhost:${APP_PORT:-8080}' http://localhost/ || exit 1"]
+            interval: 10s
+            timeout: 10s
+            retries: 30
+            start_period: 30s
+
+    db:
+        image: mysql:8.0
+        container_name: nopcommerce-dev-db
+        restart: unless-stopped
+        environment:
+            MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-nopcommerce_root_dev}
+            MYSQL_DATABASE: ${DB_NAME:-nopcommerce}
+            MYSQL_USER: ${DB_USER:-nopcommerce}
+            MYSQL_PASSWORD: ${DB_PASSWORD:-nopcommerce_dev}
+            TZ: America/Argentina/Buenos_Aires
+        ports:
+            - "127.0.0.1:${DB_PORT:-3306}:3306"  # solo local, para clientes SQL / scripts de temp/
+        volumes:
+            - db_data:/var/lib/mysql
+        healthcheck:
+            test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+            interval: 5s
+            timeout: 5s
+            retries: 30
+
+volumes:
+    nop_appdata:
+    nop_images:
+    db_data:

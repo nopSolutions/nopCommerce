@@ -33,6 +33,9 @@
   <LocaleResource Name="Account.AssociatedExternalAuth.ExternalIdentifier">
     <Value>External identifier</Value>
   </LocaleResource>
+  <LocaleResource Name="Account.Login.ExternalAuth.OrContinueWithEmail">
+    <Value>Or continue with your email</Value>
+  </LocaleResource>
   <LocaleResource Name="Account.AssociatedExternalAuth.Or">
     <Value>- or -</Value>
   </LocaleResource>
@@ -8276,6 +8279,12 @@
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.GeneralCommon.InvoiceFooterTextColumn2.Hint">
     <Value>Enter the text that will appear at the bottom of generated invoices (right column).</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.GeneralCommon.LinkedInLink">
+    <Value>LinkedIn URL</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.GeneralCommon.LinkedInLink.Hint">
+    <Value>Specify your LinkedIn page URL. Leave empty if you have no such page.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.GeneralCommon.LoadAllLocaleRecordsOnStartup">
     <Value>Load all locale resources on startup</Value>
@@ -18624,6 +18633,9 @@
   </LocaleResource>
   <LocaleResource Name="Footer.FollowUs.Instagram">
     <Value>Instagram</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.FollowUs.LinkedIn">
+    <Value>LinkedIn</Value>
   </LocaleResource>
   <LocaleResource Name="Footer.FollowUs.Pinterest">
     <Value>Pinterest</Value>

@@ -76,6 +76,10 @@ public partial record StoreInformationSettingsModel : BaseNopModel, ISettingsMod
     public string TumblrLink { get; set; }
     public bool TumblrLink_OverrideForStore { get; set; }
 
+    [NopResourceDisplayName("Admin.Configuration.Settings.GeneralCommon.LinkedInLink")]
+    public string LinkedInLink { get; set; }
+    public bool LinkedInLink_OverrideForStore { get; set; }
+
     [NopResourceDisplayName("Admin.Configuration.Settings.GeneralCommon.SubjectFieldOnContactUsForm")]
     public bool SubjectFieldOnContactUsForm { get; set; }
     public bool SubjectFieldOnContactUsForm_OverrideForStore { get; set; }

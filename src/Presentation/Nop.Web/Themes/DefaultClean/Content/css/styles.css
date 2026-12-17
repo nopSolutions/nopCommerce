@@ -578,51 +578,146 @@ label, label + * {
 
 .bar-notification-container {
   position: fixed;
-  top: 0;
-  left: 0;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
   z-index: 1000;
-  width: 100%;
-  line-height: 16px;
-  color: #fff;
-  opacity: 0.95;
-}
-
-.bar-notification.success {
-  background-color: #4bb07a;
-}
-
-.bar-notification.error {
-  background-color: var(--error-red-color);
-}
-
-.bar-notification.warning {
-  background-color: #f39c12;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
 }
 
 .bar-notification {
   position: relative;
   display: none;
-  padding: 15px 25px 15px 10px;
+  border-left: 4px solid #4bb07a;
+  border-radius: 10px;
+  padding: 14px 44px 14px 58px;
+  background-color: #fff;
+  box-shadow: 0 10px 30px rgba(16, 24, 28, 0.18), 0 2px 6px rgba(16, 24, 28, 0.08);
+  font-size: 14px;
+  line-height: 1.45;
+  color: #333;
+  text-align: left;
+  pointer-events: auto;
+  animation: bar-notification-in 0.35s ease-out;
+}
+
+.bar-notification:before {
+  content: "\2713";
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border-radius: 50%;
+  background-color: #4bb07a;
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 28px;
+  color: #fff;
+  text-align: center;
+}
+
+.bar-notification.success {
+  border-left-color: #4bb07a;
+}
+
+.bar-notification.success:before {
+  background-color: #4bb07a;
+}
+
+.bar-notification.error {
+  border-left-color: var(--error-red-color);
+}
+
+.bar-notification.error:before {
+  content: "!";
+  background-color: var(--error-red-color);
+}
+
+.bar-notification.warning {
+  border-left-color: #f39c12;
+}
+
+.bar-notification.warning:before {
+  content: "!";
+  background-color: #f39c12;
 }
 
 .bar-notification .content {
-  margin: 0 10px 0 0;
+  margin: 0;
+}
+
+.bar-notification .content + .content {
+  margin-top: 6px;
 }
 
 .bar-notification .content a {
-  color: #fff;
+  font-weight: bold;
+  color: #2f8a57;
   text-decoration: underline;
+}
+
+.bar-notification.error .content a,
+.bar-notification.warning .content a {
+  color: inherit;
 }
 
 .bar-notification .close {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 32px;
-  height: 32px;
-  margin: 7px;
-  background: #fff url('../images/close.png') center no-repeat;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
   cursor: pointer;
+}
+
+.bar-notification .close:before {
+  content: "\00d7";
+  display: block;
+  font-size: 22px;
+  line-height: 28px;
+  color: #999;
+  text-align: center;
+}
+
+.bar-notification .close:hover {
+  background-color: #f2f2f2;
+}
+
+.bar-notification .close:hover:before {
+  color: #333;
+}
+
+@keyframes bar-notification-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media all and (min-width: 769px) {
+  .bar-notification-container {
+    right: 24px;
+    bottom: 24px;
+    left: auto;
+    width: 400px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-notification {
+    animation: none;
+  }
 }
 
 .popup-notification {
@@ -1153,7 +1248,7 @@ label, label + * {
   display: block;
   width: 38px;
   height: 38px;
-  background: url('../images/social-sprite.png') no-repeat;
+  background: url('../images/social-sprite.png?v=2') no-repeat; /* v=2: LinkedIn icon added, bust the 1-year browser cache */
   font-size: 0;
 }
 
@@ -1191,6 +1286,10 @@ label, label + * {
 
 .follow-us .social .tumblr a {
   background-position: -304px 0;
+}
+
+.follow-us .social .linkedin a {
+  background-position: -342px 0;
 }
 
 .newsletter-email {
@@ -1257,12 +1356,12 @@ label, label + * {
 
 .footer-powered-by {
   margin: 10px 0 0;
-  font-size: 16px;
+  font-size: 12px;
 }
 
 .footer-powered-by a {
-  font-weight: bold;
-  color: var(--accent-blue-color);
+  font-weight: normal;
+  color: inherit;
 }
 
 .footer-powered-by a:hover,
@@ -8425,4 +8524,574 @@ a.skip:hover {
 .timer-container .timer-text,
 .timer-container .phone-info {
   margin-bottom: 8px;
+}
+
+
+/********** ANTARES BANNER **********/
+
+
+
+.antares-banner {
+  margin: 0 0 50px;
+}
+
+.antares-banner-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #10181c;
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.antares-banner-media {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -2;
+  background: url('../images/antares-banner.jpg') center 40% / cover no-repeat;
+  transition: transform 0.6s ease;
+}
+
+.antares-banner-link:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(16, 24, 28, 0.82) 0%, rgba(16, 24, 28, 0.94) 100%);
+}
+
+.antares-banner-link:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  background-color: #7bd51d;
+}
+
+.antares-banner-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 580px;
+  padding: 30px 20px 30px 28px;
+}
+
+.antares-banner-eyebrow {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #7bd51d;
+}
+
+.antares-banner-title {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.antares-banner-text {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #c9d3d8;
+}
+
+.antares-banner-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0 0 24px;
+  font-size: 13px;
+  color: #aab6bc;
+}
+
+.antares-banner-stats strong {
+  margin-right: 4px;
+  font-size: 18px;
+  color: #fff;
+}
+
+.antares-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid #7bd51d;
+  border-radius: 30px;
+  padding: 11px 24px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #7bd51d;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.antares-banner-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.antares-banner-hover {
+  display: none;
+}
+
+.antares-banner-link:hover .antares-banner-media,
+.antares-banner-link:focus-visible .antares-banner-media {
+  transform: scale(1.06);
+}
+
+.antares-banner-link:hover .antares-banner-cta,
+.antares-banner-link:focus-visible .antares-banner-cta {
+  background-color: #7bd51d;
+  color: #10181c;
+}
+
+.antares-banner-link:hover .antares-banner-arrow,
+.antares-banner-link:focus-visible .antares-banner-arrow {
+  transform: translateX(4px);
+}
+
+.antares-banner-link:focus-visible {
+  outline: 3px solid #7bd51d;
+  outline-offset: 3px;
+}
+
+@media all and (min-width: 769px) {
+  .antares-banner-link {
+    min-height: 320px;
+  }
+
+  .antares-banner-link:before {
+    background: linear-gradient(90deg, rgba(16, 24, 28, 0.96) 0%, rgba(16, 24, 28, 0.9) 40%, rgba(16, 24, 28, 0.45) 70%, rgba(16, 24, 28, 0.1) 100%);
+  }
+
+  .antares-banner-content {
+    padding: 42px 30px 42px 45px;
+  }
+
+  .antares-banner-title {
+    font-size: 28px;
+  }
+}
+
+@media all and (min-width: 1001px) {
+  .antares-banner-hover {
+    position: absolute;
+    right: 30px;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    border-radius: 4px;
+    padding: 14px 20px;
+    background-color: rgba(123, 213, 29, 0.95);
+    color: #10181c;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .antares-banner-hover-label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .antares-banner-hover-url {
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .antares-banner-link:hover .antares-banner-hover,
+  .antares-banner-link:focus-visible .antares-banner-hover {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .antares-banner-media,
+  .antares-banner-cta,
+  .antares-banner-arrow,
+  .antares-banner-hover {
+    transition: none;
+  }
+}
+
+
+/********** ANTARES MODERN SKIN **********/
+
+/* Brand layer on top of DefaultClean: Antares green + graphite, rounded corners, softer surfaces.
+   Kept at the end of the file so it can be tuned or removed as a block. */
+
+:root {
+  --accent-blue-color: #3d8b0c;
+  --accent-blue-active-color: #2f6f08;
+  --dark-gray-color: #1f2a30;
+  --antares-green: #7bd51d;
+  --antares-dark: #10181c;
+  --antares-surface: #f4f6f7;
+  --antares-border: #e3e8eb;
+  --antares-radius: 10px;
+  --antares-shadow: 0 10px 30px rgba(16, 24, 28, 0.12), 0 2px 6px rgba(16, 24, 28, 0.06);
+}
+
+body,
+input,
+select,
+textarea,
+button {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  color: #3a4348;
+}
+
+/* buttons */
+
+button,
+.button-1,
+.button-2 {
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button-1,
+.button-2 {
+  font-weight: 600;
+}
+
+/* header */
+
+.header-links a:hover,
+.header-links a:focus {
+  color: var(--accent-blue-color);
+}
+
+.header-links .ico-cart {
+  border-radius: 0 0 8px 8px;
+}
+
+.search-box input.search-box-text {
+  border: 1px solid var(--antares-border);
+  border-radius: 24px 0 0 24px;
+  padding: 0 18px;
+}
+
+.search-box input.search-box-text:focus {
+  border-color: var(--antares-green);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(123, 213, 29, 0.2);
+}
+
+.search-box .search-box-button {
+  border-radius: 0 24px 24px 0;
+  background-color: var(--antares-dark);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.search-box .search-box-button:hover,
+.search-box .search-box-button:focus {
+  background-color: var(--antares-green);
+  color: var(--antares-dark);
+}
+
+.menu__link:hover,
+.menu__item:hover > .menu__item-toggle {
+  color: var(--accent-blue-color);
+}
+
+/* page structure */
+
+.breadcrumb {
+  border-radius: 8px;
+  background-color: var(--antares-surface);
+  padding: 8px 15px;
+}
+
+.breadcrumb strong {
+  color: var(--antares-dark);
+}
+
+.page-title h1 {
+  font-weight: 600;
+  color: var(--antares-dark);
+}
+
+.product-grid .title,
+.topic-block-title h2,
+.news-list-homepage .title,
+.home-page-polls .title {
+  position: relative;
+  border-bottom: none;
+  font-weight: 600;
+  color: var(--antares-dark);
+}
+
+.product-grid .title:after,
+.news-list-homepage .title:after,
+.home-page-polls .title:after,
+.topic-block-title:after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin: 12px auto 0;
+  border-radius: 3px;
+  background-color: var(--antares-green);
+}
+
+.topic-block-title {
+  border-bottom: none;
+}
+
+/* product cards */
+
+.item-box .picture {
+  overflow: hidden;
+  border-radius: var(--antares-radius);
+  background-color: var(--antares-surface);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.item-box:hover .picture {
+  box-shadow: var(--antares-shadow);
+  transform: translateY(-4px);
+}
+
+.item-box:hover .picture a img {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.item-box .details {
+  padding: 0 4px;
+}
+
+.item-box .product-title {
+  font-weight: 600;
+  color: var(--antares-dark);
+}
+
+.item-box .product-title a:hover,
+.item-box .product-title a:focus {
+  color: var(--accent-blue-color);
+}
+
+.item-box .actual-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--antares-dark);
+}
+
+.item-box .product-box-add-to-cart-button {
+  border-radius: 6px 0 0 6px;
+  background-color: var(--antares-dark);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.item-box .product-box-add-to-cart-button:hover,
+.item-box .product-box-add-to-cart-button:focus {
+  background-color: var(--antares-green);
+  color: var(--antares-dark);
+}
+
+.item-box .add-to-compare-list-button,
+.item-box .add-to-wishlist-button {
+  border-radius: 0;
+  background-color: var(--antares-surface);
+}
+
+.item-box .add-to-wishlist-button {
+  border-radius: 0 6px 6px 0;
+}
+
+.item-box .add-to-compare-list-button:hover,
+.item-box .add-to-wishlist-button:hover {
+  background-color: var(--antares-border);
+}
+
+.home-page-category-grid .item-box .picture,
+.sub-category-grid .item-box .picture {
+  border-radius: var(--antares-radius);
+}
+
+.home-page-category-grid .title a,
+.sub-category-grid .title a {
+  font-weight: 600;
+  color: var(--antares-dark);
+}
+
+/* sidebar */
+
+.block .title {
+  border-bottom: none;
+  border-radius: 8px;
+  background-color: var(--antares-surface);
+  font-weight: 600;
+  color: var(--antares-dark);
+}
+
+.block .list .active > a,
+.block .list a:hover {
+  color: var(--accent-blue-color);
+}
+
+/* forms */
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+  border-radius: 6px;
+}
+
+/* news on home page */
+
+.news-list-homepage .news-head {
+  border-radius: 8px 8px 0 0;
+}
+
+.news-list-homepage .news-date {
+  border-radius: 6px;
+  background-color: var(--antares-surface);
+}
+
+/* footer */
+
+.footer {
+  background-color: var(--antares-dark);
+  color: #aab6bc;
+}
+
+.footer-upper {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.footer-menu__title,
+.footer-block .title,
+.footer .newsletter .title,
+.follow-us .title {
+  color: #fff;
+}
+
+.footer a,
+.footer-menu__link {
+  color: #aab6bc;
+}
+
+.footer a:hover,
+.footer a:focus,
+.footer-menu__link:hover,
+.footer-menu__link:focus {
+  color: var(--antares-green);
+}
+
+.follow-us .social ul {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.newsletter-email input[type="email"] {
+  border: none;
+  border-radius: 6px 0 0 6px;
+}
+
+.newsletter-subscribe-button {
+  border-radius: 0 6px 6px 0;
+  background-color: var(--antares-green);
+  font-weight: 600;
+  color: var(--antares-dark);
+}
+
+.newsletter-subscribe-button:hover,
+.newsletter-subscribe-button:focus {
+  background-color: #8ee03a;
+}
+
+.footer-lower,
+.footer-disclaimer,
+.footer-powered-by {
+  color: #7f8c92;
+}
+
+/* plugins (their stylesheets load after the theme, so these rules carry a "body" prefix) */
+
+body .news-list-homepage .title,
+body .home-page-polls .title {
+  position: relative;
+  border-bottom: none;
+  font-weight: 600;
+  color: var(--antares-dark);
+}
+
+body .news-list-homepage .title strong,
+body .home-page-polls .title strong {
+  font-weight: 600;
+}
+
+body .news-items .buttons .read-more,
+body .news-item-page .new-comment .button-1,
+body .poll .buttons button {
+  border-radius: 6px;
+  background-color: var(--antares-dark);
+  font-weight: 600;
+  color: #fff;
+}
+
+body .news-items .buttons .read-more:hover,
+body .news-items .buttons .read-more:focus,
+body .news-item-page .new-comment .button-1:hover,
+body .poll .buttons button:hover,
+body .poll .buttons button:focus {
+  background-color: var(--antares-green);
+  color: var(--antares-dark);
+}
+
+body .news-title:hover,
+body .news-title:focus,
+body .news-list-homepage .view-all a:hover,
+body .news-list-homepage .view-all a:focus {
+  color: var(--accent-blue-color);
+}
+
+body .poll strong {
+  border-radius: 8px;
+  background-color: var(--antares-surface);
+}
+
+.home-page .swiper.nop-slider {
+  margin-bottom: 24px;
+  border-radius: var(--antares-radius);
+}
+
+/* product page */
+
+.product-details-page .gallery .picture {
+  overflow: hidden;
+  border-radius: var(--antares-radius);
+}
+
+.product-details-page .product-name h1 {
+  font-weight: 600;
+  color: var(--antares-dark);
 }

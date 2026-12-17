@@ -1,0 +1,235 @@
+@model StoreLocationModel
+
+<div asp-validation-summary="All"></div>
+<input asp-for="Id" type="hidden" />
+
+@if (ViewBag.RefreshPage == true)
+{
+    <script>
+        try {window.opener.document.forms['@(Context.Request.Query["formId"])'].@(Context.Request.Query["btnId"]).click();}
+        catch (e){}
+        window.close();
+    </script>
+}
+
+<link rel="stylesheet" href="~/Plugins/Widgets.StoreLocations/Content/leaflet/leaflet.css" />
+<script src="~/Plugins/Widgets.StoreLocations/Content/leaflet/leaflet.js"></script>
+<style>
+    #store-location-map { height: 380px; border: 1px solid #ced4da; border-radius: 4px; }
+    #store-location-search-error { display: none; margin-top: 6px; }
+</style>
+
+<div class="cards-group">
+    <div class="card card-default card-popup">
+        <div class="card-body">
+            <div class="form-group row">
+                <div class="col-sm-3">
+                    <nop-label asp-for="Name" />
+                </div>
+                <div class="col-sm-9">
+                    <nop-editor asp-for="Name" asp-required="true" />
+                    <span asp-validation-for="Name"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-3">
+                    <nop-label asp-for="Address" />
+                </div>
+                <div class="col-sm-9">
+                    <div class="input-group">
+                        <nop-editor asp-for="Address" />
+                        <div class="input-group-append">
+                            <button type="button" id="store-location-search" class="btn btn-info">
+                                <i class="fas fa-magnifying-glass"></i>
+                                @T("Plugins.Widgets.StoreLocations.Map.Search")
+                            </button>
+                        </div>
+                    </div>
+                    <div id="store-location-search-error" class="text-danger">@T("Plugins.Widgets.StoreLocations.Map.NotFound")</div>
+                    <span asp-validation-for="Address"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-3"></div>
+                <div class="col-sm-9">
+                    <p class="text-muted">@T("Plugins.Widgets.StoreLocations.Map.Hint")</p>
+                    <div id="store-location-map"></div>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-3">
+                    <nop-label asp-for="Latitude" />
+                </div>
+                <div class="col-sm-9">
+                    <nop-editor asp-for="Latitude" asp-required="true" />
+                    <span asp-validation-for="Latitude"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-3">
+                    <nop-label asp-for="Longitude" />
+                </div>
+                <div class="col-sm-9">
+                    <nop-editor asp-for="Longitude" asp-required="true" />
+                    <span asp-validation-for="Longitude"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-3">
+                    <nop-label asp-for="Phone" />
+                </div>
+                <div class="col-sm-9">
+                    <nop-editor asp-for="Phone" />
+                    <span asp-validation-for="Phone"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-3">
+                    <nop-label asp-for="Email" />
+                </div>
+                <div class="col-sm-9">
+                    <nop-editor asp-for="Email" />
+                    <span asp-validation-for="Email"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-3">
+                    <nop-label asp-for="OpeningHours" />
+                </div>
+                <div class="col-sm-9">
+                    <nop-editor asp-for="OpeningHours" />
+                    <span asp-validation-for="OpeningHours"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-3">
+                    <nop-label asp-for="Description" />
+                </div>
+                <div class="col-sm-9">
+                    <nop-textarea asp-for="Description" />
+                    <span asp-validation-for="Description"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-3">
+                    <nop-label asp-for="Published" />
+                </div>
+                <div class="col-sm-9">
+                    <nop-editor asp-for="Published" />
+                    <span asp-validation-for="Published"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-3">
+                    <nop-label asp-for="DisplayOrder" />
+                </div>
+                <div class="col-sm-9">
+                    <nop-editor asp-for="DisplayOrder" />
+                    <span asp-validation-for="DisplayOrder"></span>
+                </div>
+            </div>
+            <div class="form-group row" @(Model.AvailableStores.SelectionIsNotPossible() ? Html.Raw("style=\"display:none\"") : null)>
+                <div class="col-sm-3">
+                    <nop-label asp-for="StoreId" />
+                </div>
+                <div class="col-sm-9">
+                    <nop-select asp-for="StoreId" asp-items="Model.AvailableStores" />
+                    <span asp-validation-for="StoreId"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        var latInput = $('#@Html.IdFor(model => model.Latitude)');
+        var lngInput = $('#@Html.IdFor(model => model.Longitude)');
+        var addressInput = $('#@Html.IdFor(model => model.Address)');
+
+        //Buenos Aires by default, until a location is set
+        var map = L.map('store-location-map').setView([-34.6037, -58.3816], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'
+        }).addTo(map);
+
+        var marker = null;
+
+        function setMarker(lat, lng, updateInputs) {
+            if (marker) {
+                marker.setLatLng([lat, lng]);
+            } else {
+                marker = L.marker([lat, lng], { draggable: true }).addTo(map);
+                marker.on('dragend', function () {
+                    var position = marker.getLatLng();
+                    setInputs(position.lat, position.lng);
+                });
+            }
+            if (updateInputs)
+                setInputs(lat, lng);
+        }
+
+        function setInputs(lat, lng) {
+            latInput.val(Number(lat).toFixed(6));
+            lngInput.val(Number(lng).toFixed(6));
+        }
+
+        function readInputs() {
+            var lat = parseFloat(String(latInput.val()).replace(',', '.'));
+            var lng = parseFloat(String(lngInput.val()).replace(',', '.'));
+            return isNaN(lat) || isNaN(lng) ? null : [lat, lng];
+        }
+
+        var initial = readInputs();
+        if (initial) {
+            setMarker(initial[0], initial[1], false);
+            map.setView(initial, 16);
+        }
+
+        map.on('click', function (e) {
+            setMarker(e.latlng.lat, e.latlng.lng, true);
+        });
+
+        latInput.add(lngInput).on('change', function () {
+            var position = readInputs();
+            if (position) {
+                setMarker(position[0], position[1], false);
+                map.panTo(position);
+            }
+        });
+
+        function searchAddress() {
+            var query = $.trim(addressInput.val());
+            $('#store-location-search-error').hide();
+            if (!query)
+                return;
+
+            //OpenStreetMap geocoder; light use from the admin area is within its usage policy
+            $.getJSON('https://nominatim.openstreetmap.org/search', { format: 'json', limit: 1, q: query })
+                .done(function (results) {
+                    if (!results || !results.length) {
+                        $('#store-location-search-error').show();
+                        return;
+                    }
+                    var lat = parseFloat(results[0].lat), lng = parseFloat(results[0].lon);
+                    setMarker(lat, lng, true);
+                    map.setView([lat, lng], 17);
+                })
+                .fail(function () {
+                    $('#store-location-search-error').show();
+                });
+        }
+
+        $('#store-location-search').on('click', searchAddress);
+        addressInput.on('keydown', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                searchAddress();
+            }
+        });
+
+        //the popup can open before its final size is known
+        setTimeout(function () { map.invalidateSize(); }, 200);
+    });
+</script>

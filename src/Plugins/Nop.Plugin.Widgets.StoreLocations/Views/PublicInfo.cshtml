@@ -1,0 +1,138 @@
+@model PublicInfoModel
+@using System.Text.Json
+@{
+    Layout = "";
+
+    var locations = Model.Locations.Select(location => new
+    {
+        id = location.Id,
+        name = location.Name,
+        address = location.Address,
+        lat = location.Latitude,
+        lng = location.Longitude
+    });
+}
+
+<link rel="stylesheet" href="~/Plugins/Widgets.StoreLocations/Content/leaflet/leaflet.css" />
+<link rel="stylesheet" href="~/Plugins/Widgets.StoreLocations/Content/styles.css" />
+<script src="~/Plugins/Widgets.StoreLocations/Content/leaflet/leaflet.js" asp-location="Footer"></script>
+
+<section class="store-locations">
+    <div class="store-locations-header">
+        <h2 class="store-locations-title">@T("Plugins.Widgets.StoreLocations.Title")</h2>
+        <p class="store-locations-subtitle">@T("Plugins.Widgets.StoreLocations.Subtitle")</p>
+    </div>
+    <div class="store-locations-body">
+        <ul class="store-locations-list">
+            @foreach (var location in Model.Locations)
+            {
+                var directionsUrl = string.Format(CultureInfo.InvariantCulture, "https://www.google.com/maps/dir/?api=1&destination={0},{1}", location.Latitude, location.Longitude);
+                <li class="store-location" data-location-id="@location.Id" tabindex="0">
+                    <div class="store-location-name">@location.Name</div>
+                    @if (!string.IsNullOrEmpty(location.Address))
+                    {
+                        <div class="store-location-address">@location.Address</div>
+                    }
+                    @if (!string.IsNullOrEmpty(location.Description))
+                    {
+                        <div class="store-location-description">@location.Description</div>
+                    }
+                    @if (!string.IsNullOrEmpty(location.OpeningHours))
+                    {
+                        <div class="store-location-hours">@location.OpeningHours</div>
+                    }
+                    @if (!string.IsNullOrEmpty(location.Phone))
+                    {
+                        <div class="store-location-phone"><a href="tel:@location.Phone">@location.Phone</a></div>
+                    }
+                    @if (!string.IsNullOrEmpty(location.Email))
+                    {
+                        <div class="store-location-email"><a href="mailto:@location.Email">@location.Email</a></div>
+                    }
+                    <a class="store-location-directions" href="@directionsUrl" target="_blank" rel="noopener">@T("Plugins.Widgets.StoreLocations.Directions")</a>
+                </li>
+            }
+        </ul>
+        <div id="store-locations-map" class="store-locations-map" role="region" aria-label="@T("Plugins.Widgets.StoreLocations.Title")"></div>
+    </div>
+</section>
+
+<script asp-location="Footer">
+    $(function () {
+        if (typeof L === 'undefined')
+            return;
+
+        var locations = @Html.Raw(JsonSerializer.Serialize(locations));
+        var directionsText = '@JavaScriptEncoder.Default.Encode(T("Plugins.Widgets.StoreLocations.Directions").Text)';
+
+        var map = L.map('store-locations-map', { scrollWheelZoom: false, zoomSnap: 0.25 });
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'
+        }).addTo(map);
+
+        //build the popup from DOM nodes, so names and addresses are never parsed as HTML
+        function popupContent(location) {
+            var content = document.createElement('div');
+            content.className = 'store-location-popup';
+
+            var name = document.createElement('strong');
+            name.textContent = location.name;
+            content.appendChild(name);
+
+            if (location.address) {
+                var address = document.createElement('div');
+                address.textContent = location.address;
+                content.appendChild(address);
+            }
+
+            var directions = document.createElement('a');
+            directions.href = 'https://www.google.com/maps/dir/?api=1&destination=' + location.lat + ',' + location.lng;
+            directions.target = '_blank';
+            directions.rel = 'noopener';
+            directions.textContent = directionsText;
+            content.appendChild(directions);
+
+            return content;
+        }
+
+        var markers = {};
+        var bounds = [];
+        locations.forEach(function (location) {
+            var marker = L.marker([location.lat, location.lng], { title: location.name })
+                .addTo(map)
+                .bindPopup(popupContent(location));
+            markers[location.id] = marker;
+            bounds.push([location.lat, location.lng]);
+        });
+
+        if (bounds.length === 1)
+            map.setView(bounds[0], 15);
+        else
+            map.fitBounds(bounds, { paddingTopLeft: [60, 60], paddingBottomRight: [40, 30] });
+
+        function focusLocation(item) {
+            var marker = markers[$(item).data('location-id')];
+            if (!marker)
+                return;
+
+            $('.store-locations-list .store-location').removeClass('active');
+            $(item).addClass('active');
+            map.setView(marker.getLatLng(), Math.max(map.getZoom(), 15));
+            marker.openPopup();
+        }
+
+        $('.store-locations-list .store-location')
+            .on('click', function (e) {
+                if ($(e.target).closest('a').length)
+                    return;
+                focusLocation(this);
+            })
+            .on('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    focusLocation(this);
+                }
+            });
+    });
+</script>

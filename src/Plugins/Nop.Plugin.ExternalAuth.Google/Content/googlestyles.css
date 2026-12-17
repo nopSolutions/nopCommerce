@@ -1,0 +1,96 @@
+/* Login page only. Login.cshtml renders the external methods first, right under the page
+   title, as the main way to log in, followed by a full-width "Or continue with your email"
+   separator and then the classic "New customer" / "Returning customer" columns.
+   --ant-* variables come from the Antares themes; the fallbacks fit DefaultClean. */
+
+.login-page .external-authentication {
+  overflow: visible;
+  margin: 10px 0 40px;
+  text-align: center;
+}
+
+/* nopCommerce's own "- or -" title goes above the buttons; the separator below replaces it */
+.login-page .external-authentication .title {
+  display: none;
+}
+
+.login-page .external-authentication .google-btn {
+  height: 50px;
+  font-size: 16px;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, .15);
+}
+
+/* full-width line with the text in the middle */
+.login-page .external-authentication-separator {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 36px 0 0;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ant-muted, #777);
+}
+
+.login-page .external-authentication-separator::before,
+.login-page .external-authentication-separator::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--ant-border, #ddd);
+}
+
+/* Google button: white, Google "G" on the left, as Google's branding asks */
+
+.google-login-block,
+.google-login-block .buttons {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  text-align: center;
+}
+
+.google-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 360px;
+  height: 46px;
+  margin: 0 auto;
+  border: 1px solid #dadce0;
+  border-radius: var(--ant-radius-btn, 4px);
+  background-color: #fff;
+  padding: 0 48px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #3c4043;
+  text-decoration: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.google-btn img {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+}
+
+.google-btn:hover,
+.google-btn:focus {
+  border-color: #4285f4;
+  box-shadow: 0 2px 8px rgba(66, 133, 244, .25);
+  color: #202124;
+}
+
+.google-btn:focus-visible {
+  outline: 2px solid #4285f4;
+  outline-offset: 2px;
+}

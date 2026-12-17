@@ -141,6 +141,7 @@ public class CommonModelFactoryTests : BaseNopTest
         model.SnapchatLink.Should().Be(_storeInformationSettings.SnapchatLink);
         model.PinterestLink.Should().Be(_storeInformationSettings.PinterestLink);
         model.TumblrLink.Should().Be(_storeInformationSettings.TumblrLink);
+        model.LinkedInLink.Should().Be(_storeInformationSettings.LinkedInLink);
         model.WorkingLanguageId.Should().Be(1);
     }
 

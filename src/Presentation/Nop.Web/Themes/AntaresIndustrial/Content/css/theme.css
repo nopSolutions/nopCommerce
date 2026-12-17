@@ -1,0 +1,127 @@
+/*
+ * Antares Industrial — neutral #f1f1ef background, graphite top bar and black
+ * menu bar, squared shapes and uppercase labels: a technical, plant-floor look.
+ */
+
+:root {
+  --ant-bg: #f1f1ef;
+  --ant-card: #fff;
+  --ant-surface: #fff;
+  --ant-surface-2: #e6e6e4;
+  --ant-border: #cfcfcf;
+  --ant-input-bg: #fff;
+  --ant-picture-bg: #fff;
+
+  --ant-text: #616262;
+  --ant-heading: #000;
+  --ant-muted: #616262;
+  --ant-link: #000;
+  --ant-link-hover: #616262;
+
+  --ant-action-bg: #7bd51d;
+  --ant-action-fg: #000;
+  --ant-action-hover-bg: #000;
+  --ant-action-hover-fg: #7bd51d;
+
+  --ant-header-bg: transparent;
+  --ant-header-line: transparent;
+  --ant-topbar-fg: #f1f1ef;
+
+  --ant-menu-bg: #000;
+  --ant-menu-line: #2a2a2a;
+  --ant-menu-fg: #f1f1ef;
+  --ant-menu-hover: #7bd51d;
+  --ant-menu-weight: 600;
+  --ant-menu-transform: uppercase;
+  --ant-menu-spacing: 1.5px;
+
+  --ant-section-weight: 700;
+  --ant-section-transform: uppercase;
+  --ant-section-color: #000;
+  --ant-title-bar: #7bd51d;
+
+  --ant-footer-bg: #000;
+  --ant-footer-fg: #cfcfcf;
+  --ant-footer-title: #7bd51d;
+  --ant-footer-line: #2a2a2a;
+
+  --ant-radius: 4px;
+  --ant-radius-sm: 2px;
+  --ant-radius-btn: 2px;
+  --ant-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+}
+
+/* full-width bars, although the header itself is 95 % wide */
+.header-upper {
+  background-color: var(--ant-graphite);
+  box-shadow: 0 0 0 100vmax var(--ant-graphite);
+  clip-path: inset(0 -100vmax);
+}
+
+.header-links span,
+.header-links a {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@media all and (min-width: 1001px) {
+  .header-menu {
+    max-width: none;
+    border: 0;
+    box-shadow: 0 0 0 100vmax var(--ant-menu-bg);
+    clip-path: inset(0 -100vmax);
+  }
+
+  .menu {
+    font-size: 14px;
+  }
+
+  .menu > .menu__item > .menu__link {
+    border-bottom: 3px solid transparent;
+    padding-block: 8px;
+  }
+
+  .menu > .menu__item > .menu__link:hover {
+    border-bottom-color: var(--ant-green);
+  }
+}
+
+.product-grid .title,
+.topic-block-title h2 {
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.product-grid .title:after,
+.topic-block-title:after {
+  width: 72px;
+  border-radius: 0;
+}
+
+.item-box .picture {
+  border: 1px solid var(--ant-border);
+  border-top: 3px solid var(--ant-border);
+}
+
+.item-box:hover .picture {
+  border-top-color: var(--ant-green);
+  transform: none;
+}
+
+.item-box .product-title {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.button-1,
+.button-2,
+.item-box .product-box-add-to-cart-button {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-upper {
+  border-top: 4px solid var(--ant-green);
+}

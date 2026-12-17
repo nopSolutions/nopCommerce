@@ -77,4 +77,9 @@ public partial class StoreInformationSettings : ISettings
     /// Gets or sets a value of Tumblr account URL of the site
     /// </summary>
     public string TumblrLink { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value of LinkedIn page URL of the site
+    /// </summary>
+    public string LinkedInLink { get; set; }
 }
