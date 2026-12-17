@@ -1,0 +1,109 @@
+/*
+ * Antares Digital — white base with the secondary palette (cyan, violet,
+ * magenta) used only for highlights, as the Brand book allows (< 20 %).
+ * Rounded cards and pill buttons.
+ */
+
+:root {
+  --ant-bg: #fff;
+  --ant-card: #fff;
+  --ant-surface: #f1f1ef;
+  --ant-surface-2: #f1f1ef;
+  --ant-border: #cfcfcf;
+  --ant-input-bg: #fff;
+  --ant-picture-bg: #f1f1ef;
+
+  --ant-text: #616262;
+  --ant-heading: #000;
+  --ant-muted: #616262;
+  --ant-link: #3a0ca3;
+  --ant-link-hover: #f72585;
+
+  --ant-action-bg: #7bd51d;
+  --ant-action-fg: #000;
+  --ant-action-hover-bg: #3a0ca3;
+  --ant-action-hover-fg: #fff;
+
+  --ant-header-bg: #fff;
+  --ant-header-line: #f1f1ef;
+  --ant-topbar-fg: #616262;
+
+  --ant-menu-bg: #fff;
+  --ant-menu-line: transparent;
+  --ant-menu-fg: #000;
+  --ant-menu-hover: #3a0ca3;
+  --ant-menu-weight: 600;
+  --ant-menu-transform: none;
+  --ant-menu-spacing: 0;
+
+  --ant-section-weight: 700;
+  --ant-section-transform: none;
+  --ant-section-color: #000;
+  --ant-title-bar: linear-gradient(90deg, #7bd51d, #51c9ef 55%, #3a0ca3);
+
+  --ant-footer-bg: #000;
+  --ant-footer-fg: #cfcfcf;
+  --ant-footer-title: #51c9ef;
+  --ant-footer-line: #222;
+
+  --ant-radius: 18px;
+  --ant-radius-sm: 12px;
+  --ant-radius-btn: 999px;
+  --ant-shadow: 0 14px 40px rgba(58, 12, 163, .14), 0 2px 8px rgba(0, 0, 0, .05);
+}
+
+/* brand gradient strip at the top of the page and above the footer */
+.master-wrapper-page,
+.footer {
+  border-top: 5px solid transparent;
+  border-image: linear-gradient(90deg, #7bd51d, #51c9ef, #3a0ca3, #f72585) 1;
+}
+
+@media all and (min-width: 1001px) {
+  .header-menu {
+    border-top: 0;
+    border-bottom: 1px solid var(--ant-surface);
+  }
+
+  .menu > .menu__item {
+    padding-inline: 6px;
+  }
+
+  .menu > .menu__item > .menu__link {
+    border-radius: 999px;
+    padding: 8px 18px;
+  }
+
+  .menu > .menu__item > .menu__link:hover {
+    background-color: var(--ant-surface);
+  }
+}
+
+.product-grid .title,
+.topic-block-title h2 {
+  letter-spacing: -.5px;
+}
+
+.product-grid .title:after,
+.topic-block-title:after {
+  width: 96px;
+}
+
+.item-box .actual-price {
+  color: var(--ant-violet);
+}
+
+.item-box .product-box-add-to-cart-button {
+  border-radius: var(--ant-radius-btn);
+}
+
+.item-box .add-to-compare-list-button,
+.item-box .add-to-wishlist-button {
+  border-radius: 999px;
+}
+
+.search-box .search-box-button:hover,
+.search-box .search-box-button:focus {
+  background-color: var(--ant-violet);
+  color: #fff;
+}

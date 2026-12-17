@@ -1,0 +1,33 @@
+﻿@using Nop.Core.Domain.Catalog
+@using Nop.Services.Themes
+
+@inject CatalogSettings catalogSettings
+@inject IThemeContext themeContext
+
+@{
+    Layout ="";
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+    var supportRtl = await Html.ShouldUseRtlThemeAsync();
+
+    //AppendCssFileParts adds each file before the previous ones, so the theme layers go first here
+    //to load after the DefaultClean base styles: DefaultClean -> dark -> antares-core -> theme
+    NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/theme.css");
+    NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/antares-core.css");
+    NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/dark.css");
+
+    //base styles, shared with DefaultClean
+    NopHtml.AppendCssFileParts($"~/Themes/DefaultClean/Content/css/styles{(supportRtl ? ".rtl" : "")}.css");
+
+    //add swiper css file
+    if (catalogSettings.DisplayAllPicturesOnCatalogPages)
+    {
+        NopHtml.AppendCssFileParts("~/lib_npm/swiper/swiper-bundle.min.css");
+    }
+
+    //add jQuery UI css file
+    NopHtml.AppendCssFileParts("~/lib_npm/jquery-ui-dist/jquery-ui.min.css");
+}
+@*Brand book 2025 fonts: Montserrat (titles) and IBM Plex Sans (text)*@
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" />

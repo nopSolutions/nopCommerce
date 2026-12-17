@@ -1,0 +1,322 @@
+/*
+ * Antares Noche — DefaultClean's hard-coded light colors remapped to the dark tokens.
+ * Generated from DefaultClean/Content/css/styles.css.
+ */
+
+body,
+.inputs input[type="text"],
+.inputs input[type="email"],
+.inputs input[type="tel"],
+.inputs input[type="password"],
+.inputs select,
+.inputs textarea,
+.inputs .option-list li,
+.cart td,
+.data-table td,
+.ui-dialog,
+.eu-cookie-bar-notification,
+.ui-autocomplete,
+.menu__item,
+.menu__grid-view,
+.menu__list-view,
+.footer-menu__list,
+.item-box .picture,
+.ui-datepicker,
+.tooltip-container,
+.compare-products-table td,
+.login-page .returning-wrapper .buttons,
+.order-filters__input,
+.checkout-attributes .option-list > li,
+.estimate-shipping-popup,
+.estimate-shipping-radio + label,
+.estimate-shipping-radio:checked + label:after,
+.shipping-options-header,
+.csharpcode,
+.swiper-slide,
+a.skip:active,
+a.skip:focus,
+a.skip:hover,
+.phone-verification-page .buttons {
+  background-color: var(--ant-card);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+textarea,
+select,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="password"]:focus,
+textarea:focus,
+select:focus,
+.inputs .option-list li,
+.cart th,
+.data-table th,
+.cart td,
+.data-table td,
+.ui-dialog,
+.eu-cookie-bar-notification,
+.ui-autocomplete,
+.manufacturer-grid .picture,
+.vendor-grid .picture,
+.pager li a,
+.pager li span,
+.tier-prices table td,
+.product-specs-box td,
+.product-filter-level-values-box td,
+.ui-datepicker-calendar th,
+.ui-datepicker-calendar td,
+.tooltip-container,
+.tooltip-container .tooltip-body img,
+.tooltip .tooltiptext,
+.compare-products-table td,
+.order-filters__input,
+.avatar-page .image img,
+.order-progress a:before,
+.checkout-attributes .option-list > li,
+.estimate-shipping-radio + label,
+.estimate-shipping-radio:checked + label,
+.comment-info .username,
+.comment-info .avatar,
+.profile-info-box .avatar,
+.private-message-send-page .toolbar .button,
+.ui-tabs-nav li a,
+.csharpcode {
+  border-color: var(--ant-border);
+}
+
+.page-title,
+.ui-dialog-titlebar,
+.header-upper,
+.header-selectors-wrapper,
+.footer-upper,
+.follow-us .social ul,
+.block .title,
+.block .listbox,
+.product-selectors,
+.product-grid .title,
+.product-essential,
+.overview .product-name,
+.product-variant-line,
+.tooltip-container:before,
+.tooltip-container:after,
+.tooltip-container .tooltip-header,
+.topic-block-title,
+.cart-footer .total-info,
+.estimate-shipping-row-item.shipping-header-item,
+.order-details-page .page-title h1,
+.ui-tabs-nav {
+  border-bottom-color: var(--ant-border);
+}
+
+.form-fields,
+.ui-autocomplete li,
+.product-selectors,
+.product-review-item .review-item-head,
+.product-review-item .reply,
+.login-page .new-wrapper .text,
+.external-authentication .buttons,
+.address-list-page .info,
+.order-list-page .info,
+.address-edit-page .edit-address,
+.return-request-list-page .details,
+.cart-footer,
+.enter-address .edit-address,
+.sitemap-page .entity-body,
+.comment-list .comment,
+.private-message-view-page .message-body {
+  border-top-color: var(--ant-border);
+}
+
+.form-fields,
+.cart th,
+.data-table th,
+.noscript,
+.ui-dialog-titlebar,
+#topcartlink,
+.footer,
+.menu > .menu__item,
+.breadcrumb,
+.pager li a,
+.pager li span,
+.overview .discontinued-product,
+.tier-prices .item-price,
+.ui-datepicker-calendar th,
+.tooltip-container .tooltip-header,
+.product-review-item .review-item-head,
+.button-2.custom-wishlist-button:hover,
+.login-page .new-wrapper .text,
+.address-list-page .info,
+.order-list-page .info,
+.address-edit-page .edit-address,
+.return-request-list-page .details,
+.avatar-page .page-body,
+.order-progress,
+.shopping-cart-page .common-buttons,
+.cart-footer .totals,
+.checkout-page .address-item ul,
+.enter-address .edit-address,
+.order-review-data > div,
+.order-details-area > div,
+.shipment-details-area > div,
+.opc .step-title,
+.order-details-page .total-info,
+.sitemap-page .entity-body,
+.post-date,
+.comment-info .username,
+.ui-tabs-nav li.ui-state-active a,
+.private-message-view-page .message-body,
+.csharpcode .alt {
+  background-color: var(--ant-surface);
+}
+
+.ui-dialog-content {
+  background-color: var(--ant-card) !important;
+}
+
+.ui-autocomplete a:hover,
+.ui-autocomplete a:focus,
+.ui-autocomplete a.ui-state-focus {
+  background-color: var(--ant-surface) !important;
+}
+
+.menu__item .menu__item .menu__link::before,
+.menu__group .menu__link::before,
+.block .list a:before,
+.item-box .add-to-compare-list-button,
+.item-box .add-to-wishlist-button,
+.item-box .add-to-compare-list-button:hover,
+.item-box .add-to-compare-list-button:focus,
+.item-box .add-to-wishlist-button:hover,
+.item-box .add-to-wishlist-button:focus,
+.pager li a:hover,
+.pager li a:focus,
+.overview .button-2,
+.variant-overview .button-2,
+.overview .button-2:hover,
+.overview .button-2:focus,
+.variant-overview .button-2:hover,
+.variant-overview .button-2:focus,
+.sitemap-page .entity li:before,
+.csharpcode .asp,
+.login-page .mode-button,
+.login-page .mode-button:hover {
+  background-color: var(--ant-surface-2);
+}
+
+.item-box .old-price,
+.overview .discontinued-product h4,
+.overview .old-product-price,
+.variant-overview .old-product-price,
+.overview .non-discounted-price,
+.variant-overview .non-discounted-price,
+.wishlist-content .tax-shipping-info a,
+.shopping-cart-page .checkout-attributes a,
+.shopping-cart-page .tax-shipping-info a,
+.estimate-shipping-radio:checked + label,
+.new-comment .result,
+.csharpcode .preproc {
+  color: var(--ant-muted);
+}
+
+.item-box .add-to-compare-list-button,
+.item-box .add-to-wishlist-button {
+  border-left-color: var(--ant-border) !important;
+}
+
+.product-filter-level-values-box .title,
+.product-filter-level-values-box .sub-title,
+.csharpcode .str {
+  color: var(--ant-text);
+}
+
+.tooltip-container,
+.button-2.custom-wishlist-button,
+.csharpcode,
+.csharpcode .kwrd,
+.csharpcode .op {
+  color: var(--ant-heading);
+}
+
+.opc .step-title .number {
+  border-right-color: var(--ant-border);
+}
+
+.comment-info .avatar img {
+  border-color: var(--ant-border) !important;
+}
+
+@media all and (max-width: 1000px) {
+  .cart tr,
+  .order-details-page .data-table tr {
+    border-color: var(--ant-border);
+  }
+  .cart td.remove-from-cart,
+  .cart td.product,
+  .order-details-page .data-table td.product,
+  .order-details-page .data-table td.tracking-number {
+    border-bottom-color: var(--ant-border);
+  }
+  .cart td.remove-from-cart,
+  .sublist .sublist li {
+    background-color: var(--ant-surface);
+  }
+  .cart td.product-picture {
+    border-top-color: var(--ant-border);
+  }
+  .sublist .sublist .sublist li {
+    background-color: var(--ant-card);
+  }
+}
+
+@media all and (min-width: 769px) {
+  .shipping-method .method-name,
+  .payment-method .payment-logo,
+  .comment-time {
+    background-color: var(--ant-surface);
+  }
+  .comment-list .comment:last-child {
+    border-bottom-color: var(--ant-border);
+  }
+  .comment-content {
+    border-left-color: var(--ant-border);
+  }
+}
+
+@media all and (min-width: 1001px) {
+  .flyout-cart,
+  .menu > .menu__item,
+  .menu__grid-view,
+  .menu__list-view {
+    background-color: var(--ant-card);
+  }
+  .mini-shopping-cart .items,
+  .header-menu {
+    border-top-color: var(--ant-border);
+  }
+  .mini-shopping-cart .items,
+  .header-menu,
+  .block .title {
+    border-bottom-color: var(--ant-border);
+  }
+  .menu > .menu__item:not(:last-child) {
+    border-right-color: var(--ant-border);
+  }
+  .menu__group-title {
+    color: var(--ant-heading);
+  }
+  .menu__list-view .menu__link:hover,
+  .product-filter .filter-title {
+    background-color: var(--ant-surface);
+  }
+  .menu__item .menu__item .menu__link::before,
+  .menu__group .menu__link::before {
+    background-color: var(--ant-surface-2);
+  }
+  .footer-menu__list {
+    background-color: transparent;
+  }
+}

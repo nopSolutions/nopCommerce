@@ -1,0 +1,107 @@
+/*
+ * Antares Noche — black base (Brand book: black covers 40-80 % of the surface),
+ * green as the only accent, with a soft green glow like the brand imagery.
+ */
+
+:root {
+  --ant-bg: #000;
+  --ant-card: #111313;
+  --ant-surface: #161919;
+  --ant-surface-2: #1f2323;
+  --ant-border: #2e3333;
+  --ant-input-bg: #111313;
+  --ant-picture-bg: #f1f1ef;
+
+  --ant-text: #cfcfcf;
+  --ant-heading: #f1f1ef;
+  --ant-muted: #959595;
+  --ant-link: #7bd51d;
+  --ant-link-hover: #fff;
+
+  --ant-action-bg: #7bd51d;
+  --ant-action-fg: #000;
+  --ant-action-hover-bg: #f1f1ef;
+  --ant-action-hover-fg: #000;
+
+  --ant-header-bg: transparent;
+  --ant-header-line: #1f2323;
+  --ant-topbar-fg: #cfcfcf;
+
+  --ant-menu-bg: transparent;
+  --ant-menu-line: #1f2323;
+  --ant-menu-fg: #f1f1ef;
+  --ant-menu-hover: #7bd51d;
+  --ant-menu-weight: 500;
+  --ant-menu-transform: none;
+  --ant-menu-spacing: 0;
+
+  --ant-section-weight: 600;
+  --ant-section-transform: none;
+  --ant-section-color: #f1f1ef;
+  --ant-title-bar: #7bd51d;
+
+  --ant-footer-bg: #0a0b0b;
+  --ant-footer-fg: #959595;
+  --ant-footer-title: #f1f1ef;
+  --ant-footer-line: #1f2323;
+
+  --ant-radius: 12px;
+  --ant-radius-sm: 8px;
+  --ant-radius-btn: 8px;
+  --ant-shadow: 0 0 0 1px rgba(123, 213, 29, .45), 0 14px 36px rgba(123, 213, 29, .14);
+
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(1100px 520px at 50% -260px, rgba(123, 213, 29, .16), transparent 70%),
+    #000;
+}
+
+.master-wrapper-page,
+.master-wrapper-content,
+.center-1,
+.center-2,
+.side-2,
+.page,
+.page-body,
+.topic-block,
+.home-page {
+  background-color: transparent;
+}
+
+.topic-block-body strong,
+.full-description strong {
+  color: var(--ant-heading);
+}
+
+.item-box .product-title a {
+  color: var(--ant-heading);
+}
+
+.item-box .product-title a:hover,
+.item-box .product-title a:focus {
+  color: var(--ant-green);
+}
+
+.item-box .description,
+.item-box .tax-shipping-info {
+  color: var(--ant-muted);
+}
+
+.search-box .search-box-button,
+.newsletter-subscribe-button {
+  border: 1px solid var(--ant-green);
+}
+
+/* DefaultClean's star sprites and password eye are drawn for a white background */
+.item-box .rating,
+.product-review-box .rating,
+.login-page .password-eye {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.footer {
+  border-top: 1px solid var(--ant-border);
+}
