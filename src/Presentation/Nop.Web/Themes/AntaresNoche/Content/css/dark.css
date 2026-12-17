@@ -320,3 +320,44 @@ select:focus,
     background-color: transparent;
   }
 }
+
+/* Modal de estimación de envío: el tema base fija fondo blanco (#FFF) */
+.shipping-options-header {
+  background-color: var(--ant-card);
+}
+
+.shipping-options {
+  background-color: var(--ant-card);
+  background-image: radial-gradient(farthest-side at 50% 0, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)), radial-gradient(farthest-side at 50% 100%, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
+}
+
+.shipping-options:before {
+  background: linear-gradient(to bottom, var(--ant-card), var(--ant-card) 30%, rgba(17, 19, 19, 0));
+}
+
+.shipping-options:after {
+  background: linear-gradient(to bottom, rgba(17, 19, 19, 0), var(--ant-card) 70%, var(--ant-card));
+}
+
+.estimate-shipping-row.shipping-option,
+.estimate-shipping-row.shipping-option .estimate-shipping-row-item {
+  color: var(--ant-text);
+}
+
+.estimate-shipping-row.shipping-option.active,
+.estimate-shipping-row.shipping-option.active .estimate-shipping-row-item {
+  color: var(--ant-heading);
+}
+
+/* Autocompletado del navegador: Chrome fuerza un fondo claro con texto ilegible */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--ant-heading);
+  caret-color: var(--ant-heading);
+  box-shadow: 0 0 0 1000px var(--ant-input-bg) inset;
+  -webkit-box-shadow: 0 0 0 1000px var(--ant-input-bg) inset;
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
