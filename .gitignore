@@ -210,3 +210,5 @@ src/Tests/Nop.Tests/Connections.resx
 # Scripts de dev/
 .env
 /release/
+
+/temp/*
