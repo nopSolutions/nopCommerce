@@ -467,6 +467,7 @@ public partial class SettingModelFactory : ISettingModelFactory
             SnapchatLink = storeInformationSettings.SnapchatLink,
             PinterestLink = storeInformationSettings.PinterestLink,
             TumblrLink = storeInformationSettings.TumblrLink,
+            LinkedInLink = storeInformationSettings.LinkedInLink,
             SubjectFieldOnContactUsForm = commonSettings.SubjectFieldOnContactUsForm,
             UseSystemEmailForContactUsForm = commonSettings.UseSystemEmailForContactUsForm,
             PopupForTermsOfServiceLinks = commonSettings.PopupForTermsOfServiceLinks
@@ -492,6 +493,7 @@ public partial class SettingModelFactory : ISettingModelFactory
         model.SnapchatLink_OverrideForStore = await _settingService.SettingExistsAsync(storeInformationSettings, x => x.SnapchatLink, storeId);
         model.PinterestLink_OverrideForStore = await _settingService.SettingExistsAsync(storeInformationSettings, x => x.PinterestLink, storeId);
         model.TumblrLink_OverrideForStore = await _settingService.SettingExistsAsync(storeInformationSettings, x => x.TumblrLink, storeId);
+        model.LinkedInLink_OverrideForStore = await _settingService.SettingExistsAsync(storeInformationSettings, x => x.LinkedInLink, storeId);
         model.SubjectFieldOnContactUsForm_OverrideForStore = await _settingService.SettingExistsAsync(commonSettings, x => x.SubjectFieldOnContactUsForm, storeId);
         model.UseSystemEmailForContactUsForm_OverrideForStore = await _settingService.SettingExistsAsync(commonSettings, x => x.UseSystemEmailForContactUsForm, storeId);
         model.PopupForTermsOfServiceLinks_OverrideForStore = await _settingService.SettingExistsAsync(commonSettings, x => x.PopupForTermsOfServiceLinks, storeId);

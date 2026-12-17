@@ -32,4 +32,8 @@
     {
         <li class="tumblr"><a href="@Model.TumblrLink" target="_blank" rel="noopener noreferrer">@T("Footer.FollowUs.Tumblr")</a></li>
     }
+    @if (!string.IsNullOrEmpty(Model.LinkedInLink))
+    {
+        <li class="linkedin"><a href="@Model.LinkedInLink" target="_blank" rel="noopener noreferrer">@T("Footer.FollowUs.LinkedIn")</a></li>
+    }
 </ul>

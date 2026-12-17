@@ -1153,7 +1153,7 @@ label, label + * {
   display: block;
   width: 38px;
   height: 38px;
-  background: url('../images/social-sprite.png') no-repeat;
+  background: url('../images/social-sprite.png?v=2') no-repeat; /* v=2: LinkedIn icon added, bust the 1-year browser cache */
   font-size: 0;
 }
 
@@ -1191,6 +1191,10 @@ label, label + * {
 
 .follow-us .social .tumblr a {
   background-position: -304px 0;
+}
+
+.follow-us .social .linkedin a {
+  background-position: -342px 0;
 }
 
 .newsletter-email {

@@ -493,6 +493,7 @@ public partial class CommonModelFactory : ICommonModelFactory
             SnapchatLink = _storeInformationSettings.SnapchatLink,
             PinterestLink = _storeInformationSettings.PinterestLink,
             TumblrLink = _storeInformationSettings.TumblrLink,
+            LinkedInLink = _storeInformationSettings.LinkedInLink,
             WorkingLanguageId = (await _workContext.GetWorkingLanguageAsync()).Id,
         };
 
