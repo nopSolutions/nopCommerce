@@ -1370,6 +1370,11 @@ public partial class CustomerController : BasePublicController
     {
         switch (typeId)
         {
+            case (int)PhoneVerificationFlowEnum.Login:
+                returnUrl = string.IsNullOrEmpty(returnUrl) || !Url.IsLocalUrl(returnUrl)
+                    ? Url.RouteUrl(NopRouteNames.General.HOMEPAGE)
+                    : returnUrl;
+                break;
             case (int)PhoneVerificationFlowEnum.ChangePhoneNumber:
                 returnUrl = Url.RouteUrl(NopRouteNames.General.CUSTOMER_INFO);
                 break;
