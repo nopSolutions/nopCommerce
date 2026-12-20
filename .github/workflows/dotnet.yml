@@ -12,7 +12,12 @@ on:
 jobs:
   build:
 
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, windows-11-arm]
+    name: build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
 
     steps:
     - uses: actions/checkout@v4
