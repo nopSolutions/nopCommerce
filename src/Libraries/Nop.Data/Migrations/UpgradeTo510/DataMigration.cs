@@ -148,6 +148,31 @@ public class DataMigration : Migration
                 Name = "Edit an affiliate commission"
             });
         }
+
+        //#8295
+        if (!activityLogTypeTable.Any(alt => string.Compare(alt.SystemKeyword, "ExportGiftCards", StringComparison.InvariantCultureIgnoreCase) == 0))
+        {
+            _dataProvider.InsertEntity(
+                new ActivityLogType
+                {
+                    SystemKeyword = "ExportGiftCards",
+                    Enabled = true,
+                    Name = "Export gift cards"
+                }
+            );
+        }
+
+        if (!activityLogTypeTable.Any(alt => string.Compare(alt.SystemKeyword, "ImportGiftCards", StringComparison.InvariantCultureIgnoreCase) == 0))
+        {
+            _dataProvider.InsertEntity(
+                new ActivityLogType
+                {
+                    SystemKeyword = "ImportGiftCards",
+                    Enabled = true,
+                    Name = "Import gift cards"
+                }
+            );
+        }
     }
 
     /// <summary>Collects the DOWN migration expressions</summary>

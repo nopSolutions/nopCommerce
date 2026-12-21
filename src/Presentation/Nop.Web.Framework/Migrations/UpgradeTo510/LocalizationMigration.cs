@@ -145,6 +145,11 @@ public class LocalizationMigration : MigrationBase
             ["Admin.Affiliates.Fields.CreatedOn.Hint"] = "The date and time when the affiliate was created.",
             ["Admin.Configuration.Settings.Affiliate.PayCommissionForDiscountedOrder"] = "Pay commission for discounted order",
             ["Admin.Configuration.Settings.Affiliate.PayCommissionForDiscountedOrder.Hint"] = "Check this option if affiliate commissions should be paid on discounted purchases.",
+
+            //#8295
+            ["ActivityLog.ExportGiftCards"] = "{0} gift cards were exported",
+            ["ActivityLog.ImportGiftCards"] = "{0} gift cards were imported",
+            ["Admin.GiftCards.ImportFromExcelTip"] = "Imported gift card are distinguished by ID. If the ID already exists, then its corresponding gift card will be updated. You should not specify ID ( leave  0) for new gift card.", 
         });
 
         #endregion

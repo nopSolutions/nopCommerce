@@ -62,6 +62,7 @@ public partial class ImportManager : IImportManager
     protected readonly IDateRangeService _dateRangeService;
     protected readonly IFilterLevelValueService _filterLevelValueService;
     protected readonly IGenericAttributeService _genericAttributeService;
+    protected readonly IGiftCardService _giftCardService;
     protected readonly IHttpClientFactory _httpClientFactory;
     protected readonly ILanguageService _languageService;
     protected readonly ILocalizationService _localizationService;
@@ -113,6 +114,7 @@ public partial class ImportManager : IImportManager
         IDateRangeService dateRangeService,
         IFilterLevelValueService filterLevelValueService,
         IGenericAttributeService genericAttributeService,
+        IGiftCardService giftCardService,
         IHttpClientFactory httpClientFactory,
         ILanguageService languageService,
         ILocalizationService localizationService,
@@ -159,6 +161,7 @@ public partial class ImportManager : IImportManager
         _dateRangeService = dateRangeService;
         _filterLevelValueService = filterLevelValueService;
         _genericAttributeService = genericAttributeService;
+        _giftCardService = giftCardService;
         _httpClientFactory = httpClientFactory;
         _fileProvider = fileProvider;
         _languageService = languageService;
@@ -3920,6 +3923,101 @@ public partial class ImportManager : IImportManager
         //activity log
         await _customerActivityService.InsertActivityAsync("ImportPriceLists",
             string.Format(await _localizationService.GetResourceAsync("ActivityLog.ImportPriceLists"), metadata.CountPriceListsInFile));
+    }
+
+    public async Task ImportGiftCardsFromXlsxAsync(Stream stream)
+    {
+        using var workbook = new XLWorkbook(stream);
+
+        var languages = await _languageService.GetAllLanguagesAsync(showHidden: true);
+
+        //the columns
+        var metadata = GetWorkbookMetadata<GiftCard>(workbook, languages);
+        var defaultWorksheet = metadata.DefaultWorksheet;
+        var defaultProperties = metadata.DefaultProperties;
+        
+        var manager = new PropertyManager<GiftCard>(defaultProperties, _catalogSettings);
+
+        if (_catalogSettings.ExportImportUseDropdownlistsForAssociatedEntities)
+        {
+            manager.SetSelectList("GiftCardType",
+                await GiftCardType.Virtual.ToSelectListAsync(useLocalization: false));
+        }
+
+        var iRow = 2;
+        
+        while (true)
+        {
+            var allColumnsAreEmpty = manager.GetDefaultProperties
+                .Select(property => defaultWorksheet.Row(iRow).Cell(property.PropertyOrderPosition))
+                .All(cell => cell?.Value == null || string.IsNullOrEmpty(cell.Value.ToString()));
+
+            if (allColumnsAreEmpty)
+                break;
+
+            manager.ReadDefaultFromXlsx(defaultWorksheet, iRow);
+
+            var giftCard = await _giftCardService.GetGiftCardByIdAsync(manager.GetDefaultProperty("Id").IntValue);
+
+            var isNew = giftCard == null;
+
+            giftCard ??= new GiftCard();
+
+            if (isNew) 
+                giftCard.CreatedOnUtc = DateTime.UtcNow;
+            
+            foreach (var property in manager.GetDefaultProperties)
+            {
+                switch (property.PropertyName)
+                {
+                    case "GiftCardType":
+                        giftCard.GiftCardTypeId = property.IntValue;
+                        break;
+                    case "Amount":
+                        giftCard.Amount = property.DecimalValue;
+                        break;
+                    case "IsGiftCardActivated":
+                        giftCard.IsGiftCardActivated = property.BooleanValue;
+                        break;
+                    case "GiftCardCouponCode":
+                        giftCard.GiftCardCouponCode = property.StringValue;
+                        break;
+                    case "RecipientName":
+                        giftCard.RecipientName = property.StringValue;
+                        break;
+                    case "RecipientEmail":
+                        giftCard.RecipientEmail = property.StringValue;
+                        break;
+                    case "SenderName":
+                        giftCard.SenderName = property.StringValue;
+                        break;
+                    case "SenderEmail":
+                        giftCard.SenderEmail = property.StringValue;
+                        break;
+                    case "Message":
+                        giftCard.Message = property.StringValue;
+                        break;
+                    case "IsRecipientNotified":
+                        giftCard.IsRecipientNotified = property.BooleanValue;
+                        break;
+                    case "PurchasedWithOrderItemId":
+                        var order = await _orderService.GetOrderByOrderItemAsync(property.IntValueNullable ?? 0);
+                        giftCard.PurchasedWithOrderItemId = order?.Id;
+                        break;
+                }
+            }
+
+            if (isNew)
+                await _giftCardService.InsertGiftCardAsync(giftCard);
+            else
+                await _giftCardService.UpdateGiftCardAsync(giftCard);
+
+            iRow++;
+        }
+
+        //activity log
+        await _customerActivityService.InsertActivityAsync("ImportGiftCards",
+            string.Format(await _localizationService.GetResourceAsync("ActivityLog.ImportGiftCards"), iRow - 2));
     }
 
     #endregion

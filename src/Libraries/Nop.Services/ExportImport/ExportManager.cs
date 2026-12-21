@@ -69,6 +69,7 @@ public partial class ExportManager : IExportManager
     protected readonly IDiscountService _discountService;
     protected readonly IGdprService _gdprService;
     protected readonly IGenericAttributeService _genericAttributeService;
+    protected readonly IGiftCardService _giftCardService;
     protected readonly ILanguageService _languageService;
     protected readonly ILocalizationService _localizationService;
     protected readonly ILocalizedEntityService _localizedEntityService;
@@ -117,6 +118,7 @@ public partial class ExportManager : IExportManager
         IDiscountService discountService,
         IGdprService gdprService,
         IGenericAttributeService genericAttributeService,
+        IGiftCardService giftCardService,
         ILanguageService languageService,
         ILocalizationService localizationService,
         ILocalizedEntityService localizedEntityService,
@@ -161,6 +163,7 @@ public partial class ExportManager : IExportManager
         _discountService = discountService;
         _gdprService = gdprService;
         _genericAttributeService = genericAttributeService;
+        _giftCardService = giftCardService;
         _languageService = languageService;
         _localizationService = localizationService;
         _localizedEntityService = localizedEntityService;
@@ -3189,6 +3192,41 @@ public partial class ExportManager : IExportManager
         }
 
         return stream.ToArray();
+    }
+
+    /// <summary>
+    /// Export gift cards to XLSX
+    /// </summary>
+    /// <param name="giftCards">Gift cards</param>
+    /// <returns>A task that represents the asynchronous operation</returns>
+    public async Task<byte[]> ExportGiftCardsToXlsxAsync(IList<GiftCard> giftCards)
+    {
+        var manager = new PropertyManager<GiftCard>([
+            new PropertyByName<GiftCard>("Id", (p, _) => p.Id),
+            new PropertyByName<GiftCard>("GiftCardType", (p, _) => p.GiftCardTypeId)
+            {
+                DropDownElements = await GiftCardType.Virtual.ToSelectListAsync(useLocalization: false)
+            },
+            new PropertyByName<GiftCard>("Amount", (p, _) => p.Amount),
+            new PropertyByName<GiftCard>("RemainingAmount",
+                async (p, _) => await _giftCardService.GetGiftCardRemainingAmountAsync(p)),
+            new PropertyByName<GiftCard>("IsGiftCardActivated", (p, _) => p.IsGiftCardActivated),
+            new PropertyByName<GiftCard>("GiftCardCouponCode", (p, _) => p.GiftCardCouponCode),
+            new PropertyByName<GiftCard>("RecipientName", (p, _) => p.RecipientName),
+            new PropertyByName<GiftCard>("RecipientEmail", (p, _) => p.RecipientEmail),
+            new PropertyByName<GiftCard>("SenderName", (p, _) => p.SenderName),
+            new PropertyByName<GiftCard>("SenderEmail", (p, _) => p.SenderEmail),
+            new PropertyByName<GiftCard>("Message", (p, _) => p.Message),
+            new PropertyByName<GiftCard>("IsRecipientNotified", (p, _) => p.IsRecipientNotified),
+            new PropertyByName<GiftCard>("PurchasedWithOrderItemId", (p, _) => p.PurchasedWithOrderItemId),
+            new PropertyByName<GiftCard>("CreatedOnUtc", (p, _) => p.CreatedOnUtc),
+        ], _catalogSettings);
+
+        //activity log
+        await _customerActivityService.InsertActivityAsync("ExportGiftCards",
+            string.Format(await _localizationService.GetResourceAsync("ActivityLog.ExportGiftCards"), giftCards.Count));
+
+        return await manager.ExportToXlsxAsync(giftCards);
     }
 
     #endregion

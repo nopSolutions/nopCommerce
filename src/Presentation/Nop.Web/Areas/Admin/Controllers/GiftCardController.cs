@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Text;
+using Microsoft.AspNetCore.Mvc;
 using Nop.Core;
 using Nop.Core.Domain.Directory;
 using Nop.Core.Domain.Localization;
 using Nop.Core.Domain.Orders;
 using Nop.Services.Catalog;
 using Nop.Services.Directory;
+using Nop.Services.ExportImport;
 using Nop.Services.Helpers;
 using Nop.Services.Localization;
 using Nop.Services.Logging;
@@ -27,8 +29,10 @@ public partial class GiftCardController : BaseAdminController
     protected readonly ICurrencyService _currencyService;
     protected readonly ICustomerActivityService _customerActivityService;
     protected readonly IDateTimeHelper _dateTimeHelper;
+    protected readonly IExportManager _exportManager;
     protected readonly IGiftCardModelFactory _giftCardModelFactory;
     protected readonly IGiftCardService _giftCardService;
+    protected readonly IImportManager _importManager;
     protected readonly ILanguageService _languageService;
     protected readonly ILocalizationService _localizationService;
     protected readonly INotificationService _notificationService;
@@ -46,8 +50,10 @@ public partial class GiftCardController : BaseAdminController
         ICurrencyService currencyService,
         ICustomerActivityService customerActivityService,
         IDateTimeHelper dateTimeHelper,
+        IExportManager exportManager,
         IGiftCardModelFactory giftCardModelFactory,
         IGiftCardService giftCardService,
+        IImportManager importManager,
         ILanguageService languageService,
         ILocalizationService localizationService,
         INotificationService notificationService,
@@ -61,8 +67,10 @@ public partial class GiftCardController : BaseAdminController
         _currencyService = currencyService;
         _customerActivityService = customerActivityService;
         _dateTimeHelper = dateTimeHelper;
+        _exportManager = exportManager;
         _giftCardModelFactory = giftCardModelFactory;
         _giftCardService = giftCardService;
+        _importManager = importManager;
         _languageService = languageService;
         _localizationService = localizationService;
         _notificationService = notificationService;
@@ -71,6 +79,28 @@ public partial class GiftCardController : BaseAdminController
         _priceFormatter = priceFormatter;
         _workflowMessageService = workflowMessageService;
         _localizationSettings = localizationSettings;
+    }
+
+    #endregion
+
+    #region Utilites
+
+    /// <summary>
+    /// Gets all gift cards
+    /// </summary>
+    /// <param name="searchModel">The search criteria for filtering gift cards</param>
+    /// <returns>A paged list of gift cards</returns>
+    protected virtual async Task<IPagedList<GiftCard>> GetAllGiftCardsAsync(GiftCardSearchModel searchModel)
+    {
+        //get parameters to filter gift cards
+        var isActivatedOnly = searchModel.ActivatedId == 0 ? null : searchModel.ActivatedId == 1 ? true : (bool?)false;
+
+        //get gift cards
+        var giftCards = await _giftCardService.GetAllGiftCardsAsync(isGiftCardActivated: isActivatedOnly,
+            giftCardCouponCode: searchModel.CouponCode,
+            recipientName: searchModel.RecipientName);
+
+        return giftCards;
     }
 
     #endregion
@@ -287,6 +317,55 @@ public partial class GiftCardController : BaseAdminController
         var model = await _giftCardModelFactory.PrepareGiftCardUsageHistoryListModelAsync(searchModel, giftCard);
 
         return Json(model);
+    }
+    
+    [HttpPost]
+    [CheckPermission(StandardPermission.Orders.GIFT_CARDS_CREATE_EDIT_DELETE)]
+    [CheckPermission(StandardPermission.Orders.GIFT_CARDS_IMPORT_EXPORT)]
+    public virtual async Task<IActionResult> ExportExcel(GiftCardSearchModel model)
+    {
+        try
+        {
+            var giftCards = await GetAllGiftCardsAsync(model);
+            var bytes = await _exportManager.ExportGiftCardsToXlsxAsync(giftCards);
+            
+            return File(bytes, MimeTypes.TextXlsx, "gift-cards.xlsx");
+        }
+        catch (Exception exc)
+        {
+            await _notificationService.ErrorNotificationAsync(exc);
+            return RedirectToAction("List");
+        }
+    }
+    
+    [HttpPost]
+    [CheckPermission(StandardPermission.Orders.GIFT_CARDS_CREATE_EDIT_DELETE)]
+    [CheckPermission(StandardPermission.Orders.GIFT_CARDS_IMPORT_EXPORT)]
+    public virtual async Task<IActionResult> ImportExcel(IFormFile importexcelfile)
+    {
+        try
+        {
+            if ((importexcelfile?.Length ?? 0) > 0)
+            {
+                await _importManager.ImportGiftCardsFromXlsxAsync(importexcelfile.OpenReadStream());
+            }
+            else
+            {
+                _notificationService.ErrorNotification(await _localizationService.GetResourceAsync("Admin.Common.UploadFile"));
+
+                return RedirectToAction("List");
+            }
+
+            _notificationService.SuccessNotification(await _localizationService.GetResourceAsync("Admin.Customers.Customers.Imported"));
+
+            return RedirectToAction("List");
+        }
+        catch (Exception exc)
+        {
+            await _notificationService.ErrorNotificationAsync(exc);
+
+            return RedirectToAction("List");
+        }
     }
 
     #endregion

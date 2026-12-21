@@ -1209,6 +1209,9 @@
   <LocaleResource Name="ActivityLog.ExportCustomers">
     <Value>{0} customers were exported</Value>
   </LocaleResource>
+  <LocaleResource Name="ActivityLog.ExportGiftCards">
+    <Value>{0} gift cards were exported</Value>
+  </LocaleResource>    
   <LocaleResource Name="ActivityLog.ExportFilterLevelValues">
     <Value>{0} filter level values were exported</Value>
   </LocaleResource>
@@ -1247,6 +1250,9 @@
   </LocaleResource>
   <LocaleResource Name="ActivityLog.ImportCustomers">
     <Value>{0} customers were imported</Value>
+  </LocaleResource>
+  <LocaleResource Name="ActivityLog.ImportGiftCards">
+    <Value>{0} gift cards were imported</Value>
   </LocaleResource>
   <LocaleResource Name="ActivityLog.ImportFilterLevelValues">
     <Value>{0} filter level values were imported</Value>
@@ -13758,6 +13764,9 @@
   </LocaleResource>
   <LocaleResource Name="Admin.GiftCards.History.UsedValue">
     <Value>Used amount</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.GiftCards.ImportFromExcelTip">
+    <Value>Imported gift card are distinguished by ID. If the ID already exists, then its corresponding gift card will be updated. You should not specify ID ( leave  0) for new gift card.</Value>
   </LocaleResource>
   <LocaleResource Name="Admin.GiftCards.Info">
     <Value>Gift card info</Value>

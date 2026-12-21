@@ -35,6 +35,7 @@ public partial class StandardPermission
         public const string RECURRING_PAYMENTS_CREATE_EDIT_DELETE = $"{nameof(Orders)}.RecurringPaymentsCreateEditDelete";
         public const string GIFT_CARDS_VIEW = $"{nameof(Orders)}.GiftCardsView";
         public const string GIFT_CARDS_CREATE_EDIT_DELETE = $"{nameof(Orders)}.GiftCardsCreateEditDelete";
+        public const string GIFT_CARDS_IMPORT_EXPORT = $"{nameof(Orders)}.GiftCardsImportExport";
     }
 
     public partial class Reports

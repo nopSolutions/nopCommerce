@@ -3287,6 +3287,16 @@ public partial class InstallationService
                     Enabled = true,
                     Name = "Export filter level values"
                 },
+                new () {
+                    SystemKeyword = "ExportGiftCards",
+                    Enabled = true,
+                    Name = "Export gift cards"
+                },
+                new () {
+                    SystemKeyword = "ImportGiftCards",
+                    Enabled = true,
+                    Name = "Import gift cards"
+                },
                 new() {
                     SystemKeyword = "ExportManufacturers",
                     Enabled = true,

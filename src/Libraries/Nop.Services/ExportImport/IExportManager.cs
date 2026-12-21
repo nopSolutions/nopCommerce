@@ -277,4 +277,11 @@ public partial interface IExportManager
     /// <param name="priceLists">Price lists</param>
     /// <returns>A task that represents the asynchronous operation</returns>
     Task<byte[]> ExportPriceListsToXlsxAsync(IList<PriceList> priceLists);
+
+    /// <summary>
+    /// Export gift cards to XLSX
+    /// </summary>
+    /// <param name="giftCards">Gift cards</param>
+    /// <returns>A task that represents the asynchronous operation</returns>
+    Task<byte[]> ExportGiftCardsToXlsxAsync(IList<GiftCard> giftCards);
 }
