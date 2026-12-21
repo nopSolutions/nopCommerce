@@ -5,6 +5,8 @@ using Nop.Core.Domain.Catalog;
 using Nop.Core.Domain.Discounts;
 using Nop.Services.Catalog;
 using Nop.Services.Discounts;
+using Nop.Services.ExportImport;
+using Nop.Services.Helpers;
 using Nop.Services.Localization;
 using Nop.Services.Logging;
 using Nop.Services.Messages;
@@ -25,9 +27,12 @@ public partial class DiscountController : BaseAdminController
     protected readonly CatalogSettings _catalogSettings;
     protected readonly ICategoryService _categoryService;
     protected readonly ICustomerActivityService _customerActivityService;
+    protected readonly IDateTimeHelper _dateTimeHelper;
     protected readonly IDiscountModelFactory _discountModelFactory;
     protected readonly IDiscountPluginManager _discountPluginManager;
     protected readonly IDiscountService _discountService;
+    protected readonly IExportManager _exportManager;
+    protected readonly IImportManager _importManager;
     protected readonly ILocalizationService _localizationService;
     protected readonly IManufacturerService _manufacturerService;
     protected readonly INotificationService _notificationService;
@@ -42,9 +47,12 @@ public partial class DiscountController : BaseAdminController
     public DiscountController(CatalogSettings catalogSettings,
         ICategoryService categoryService,
         ICustomerActivityService customerActivityService,
+        IDateTimeHelper dateTimeHelper,
         IDiscountModelFactory discountModelFactory,
         IDiscountPluginManager discountPluginManager,
         IDiscountService discountService,
+        IExportManager exportManager,
+        IImportManager importManager,
         ILocalizationService localizationService,
         IManufacturerService manufacturerService,
         INotificationService notificationService,
@@ -55,15 +63,61 @@ public partial class DiscountController : BaseAdminController
         _catalogSettings = catalogSettings;
         _categoryService = categoryService;
         _customerActivityService = customerActivityService;
+        _dateTimeHelper = dateTimeHelper;
         _discountModelFactory = discountModelFactory;
         _discountPluginManager = discountPluginManager;
         _discountService = discountService;
+        _exportManager = exportManager;
+        _importManager = importManager;
         _localizationService = localizationService;
         _manufacturerService = manufacturerService;
         _notificationService = notificationService;
         _permissionService = permissionService;
         _productService = productService;
         _workContext = workContext;
+    }
+
+    #endregion
+
+    #region Utilites
+
+
+    /// <summary>
+    /// Gets all discounts
+    /// </summary>
+    /// <param name="searchModel">The model containing the discount search criteria</param>
+    /// <returns>
+    /// A task that represents the asynchronous operation.
+    /// The task result contains the matching discounts.
+    /// </returns>
+    protected virtual async Task<IList<Discount>> GetAllDiscountsAsync(DiscountSearchModel searchModel)
+    {
+        //get parameters to filter discounts
+        var discountType = searchModel.SearchDiscountTypeId > 0 ? (DiscountType?)searchModel.SearchDiscountTypeId : null;
+        var startDateUtc = searchModel.SearchStartDate.HasValue ?
+            (DateTime?)_dateTimeHelper.ConvertToUtcTime(searchModel.SearchStartDate.Value, await _dateTimeHelper.GetCurrentTimeZoneAsync()) : null;
+        var endDateUtc = searchModel.SearchEndDate.HasValue ?
+            (DateTime?)_dateTimeHelper.ConvertToUtcTime(searchModel.SearchEndDate.Value, await _dateTimeHelper.GetCurrentTimeZoneAsync()).AddDays(1) : null;
+        var isActive = searchModel.IsActiveId == 0 ? null : (bool?)(searchModel.IsActiveId == 1);
+
+        var currentVendor = await _workContext.GetCurrentVendorAsync();
+        if (currentVendor != null)
+        {
+            searchModel.SearchVendorId = currentVendor.Id;
+            discountType = DiscountType.AssignedToSkus;
+        }
+
+        //get discounts
+        var discounts = await _discountService.GetAllDiscountsAsync(showHidden: true,
+            discountType: discountType,
+            couponCode: searchModel.SearchDiscountCouponCode,
+            discountName: searchModel.SearchDiscountName,
+            startDateUtc: startDateUtc,
+            endDateUtc: endDateUtc,
+            isActive: isActive,
+            vendorId: searchModel.SearchVendorId);
+
+        return discounts;
     }
 
     #endregion
@@ -791,6 +845,59 @@ public partial class DiscountController : BaseAdminController
         await _discountService.DeleteDiscountUsageHistoryAsync(discountUsageHistoryEntry);
 
         return new NullJsonResult();
+    }
+
+    #endregion
+
+    #region Export/Import
+
+    [HttpPost]
+    [CheckPermission(StandardPermission.Promotions.DISCOUNTS_CREATE_EDIT_DELETE)]
+    [CheckPermission(StandardPermission.Promotions.DISCOUNTS_IMPORT_EXPORT)]
+    public virtual async Task<IActionResult> ExportExcel(DiscountSearchModel model)
+    {
+        try
+        {
+            var discounts = await GetAllDiscountsAsync(model);
+            var bytes = await _exportManager.ExportDiscountsToXlsxAsync(discounts);
+
+            return File(bytes, MimeTypes.TextXlsx, "discounts.xlsx");
+        }
+        catch (Exception exc)
+        {
+            await _notificationService.ErrorNotificationAsync(exc);
+            return RedirectToAction("List");
+        }
+    }
+
+    [HttpPost]
+    [CheckPermission(StandardPermission.Promotions.DISCOUNTS_CREATE_EDIT_DELETE)]
+    [CheckPermission(StandardPermission.Promotions.DISCOUNTS_IMPORT_EXPORT)]
+    public virtual async Task<IActionResult> ImportExcel(IFormFile importexcelfile)
+    {
+        try
+        {
+            if ((importexcelfile?.Length ?? 0) > 0)
+            {
+                await _importManager.ImportDiscountsFromXlsxAsync(importexcelfile.OpenReadStream());
+            }
+            else
+            {
+                _notificationService.ErrorNotification(await _localizationService.GetResourceAsync("Admin.Common.UploadFile"));
+
+                return RedirectToAction("List");
+            }
+
+            _notificationService.SuccessNotification(await _localizationService.GetResourceAsync("Admin.Customers.Customers.Imported"));
+
+            return RedirectToAction("List");
+        }
+        catch (Exception exc)
+        {
+            await _notificationService.ErrorNotificationAsync(exc);
+
+            return RedirectToAction("List");
+        }
     }
 
     #endregion

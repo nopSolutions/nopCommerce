@@ -145,6 +145,11 @@ public class LocalizationMigration : MigrationBase
             ["Admin.Affiliates.Fields.CreatedOn.Hint"] = "The date and time when the affiliate was created.",
             ["Admin.Configuration.Settings.Affiliate.PayCommissionForDiscountedOrder"] = "Pay commission for discounted order",
             ["Admin.Configuration.Settings.Affiliate.PayCommissionForDiscountedOrder.Hint"] = "Check this option if affiliate commissions should be paid on discounted purchases.",
+
+            //#8296
+            ["ActivityLog.ExportDiscounts"] = "{0} discounts were exported",
+            ["ActivityLog.ImportDiscounts"] = "{0} discounts were imported",
+            ["Admin.Promotions.Discounts.ImportFromExcelTip"] = "Imported discount are distinguished by ID. If the ID already exists, then its corresponding discount will be updated. You should not specify ID ( leave  0) for new discount.",
         });
 
         #endregion

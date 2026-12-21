@@ -9,6 +9,7 @@ using Nop.Core.Domain.Catalog;
 using Nop.Core.Domain.Common;
 using Nop.Core.Domain.Customers;
 using Nop.Core.Domain.Directory;
+using Nop.Core.Domain.Discounts;
 using Nop.Core.Domain.FilterLevels;
 using Nop.Core.Domain.Gdpr;
 using Nop.Core.Domain.Localization;
@@ -3189,6 +3190,47 @@ public partial class ExportManager : IExportManager
         }
 
         return stream.ToArray();
+    }
+
+    /// <summary>
+    /// Exports discounts to XLSX
+    /// </summary>
+    /// <param name="discounts">The discounts to export</param>
+    /// <returns>A task that represents the asynchronous operation</returns>
+    public async Task<byte[]> ExportDiscountsToXlsxAsync(IList<Discount> discounts)
+    {
+        var manager = new PropertyManager<Discount>([
+            new PropertyByName<Discount>("Id", (p, _) => p.Id),
+            new PropertyByName<Discount>("Name", (p, _) => p.Name),
+            new PropertyByName<Discount>("DiscountType", (p, _) => p.DiscountTypeId)
+            {
+                DropDownElements = await DiscountType.AssignedToOrderTotal.ToSelectListAsync(useLocalization: false)
+            },
+            new PropertyByName<Discount>("UsePercentage", (p, _) => p.UsePercentage),
+            new PropertyByName<Discount>("DiscountPercentage", (p, _) => p.DiscountPercentage),
+            new PropertyByName<Discount>("DiscountAmount", (p, _) => p.DiscountAmount),
+            new PropertyByName<Discount>("MaximumDiscountAmount", (p, _) => p.MaximumDiscountAmount),
+            new PropertyByName<Discount>("StartDateUtc", (p, _) => p.StartDateUtc),
+            new PropertyByName<Discount>("EndDateUtc", (p, _) => p.EndDateUtc),
+            new PropertyByName<Discount>("RequiresCouponCode", (p, _) => p.RequiresCouponCode),
+            new PropertyByName<Discount>("CouponCode", (p, _) => p.CouponCode),
+            new PropertyByName<Discount>("IsCumulative", (p, _) => p.IsCumulative),
+            new PropertyByName<Discount>("DiscountLimitation", (p, _) => p.DiscountLimitationId)
+            {
+                DropDownElements = await DiscountLimitationType.Unlimited.ToSelectListAsync(useLocalization: false)
+            },
+            new PropertyByName<Discount>("LimitationTimes", (p, _) => p.LimitationTimes),
+            new PropertyByName<Discount>("MaximumDiscountedQuantity", (p, _) => p.MaximumDiscountedQuantity),
+            new PropertyByName<Discount>("AppliedToSubCategories", (p, _) => p.AppliedToSubCategories),
+            new PropertyByName<Discount>("IsActive", (p, _) => p.IsActive),
+            new PropertyByName<Discount>("VendorId", (p, _) => p.VendorId)
+        ], _catalogSettings);
+
+        //activity log
+        await _customerActivityService.InsertActivityAsync("ExportDiscounts",
+            string.Format(await _localizationService.GetResourceAsync("ActivityLog.ExportDiscounts"), discounts.Count));
+
+        return await manager.ExportToXlsxAsync(discounts);
     }
 
     #endregion

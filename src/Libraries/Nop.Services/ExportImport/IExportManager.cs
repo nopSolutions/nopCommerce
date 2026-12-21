@@ -1,6 +1,7 @@
 ﻿using Nop.Core.Domain.Catalog;
 using Nop.Core.Domain.Customers;
 using Nop.Core.Domain.Directory;
+using Nop.Core.Domain.Discounts;
 using Nop.Core.Domain.FilterLevels;
 using Nop.Core.Domain.Messages;
 using Nop.Core.Domain.Orders;
@@ -277,4 +278,11 @@ public partial interface IExportManager
     /// <param name="priceLists">Price lists</param>
     /// <returns>A task that represents the asynchronous operation</returns>
     Task<byte[]> ExportPriceListsToXlsxAsync(IList<PriceList> priceLists);
+
+    /// <summary>
+    /// Exports discounts to XLSX
+    /// </summary>
+    /// <param name="discounts">The discounts to export</param>
+    /// <returns>A task that represents the asynchronous operation</returns>
+    Task<byte[]> ExportDiscountsToXlsxAsync(IList<Discount> discounts);
 }

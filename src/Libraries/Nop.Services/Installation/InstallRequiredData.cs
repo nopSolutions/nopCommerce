@@ -3317,6 +3317,16 @@ public partial class InstallationService
                     Enabled = true,
                     Name = "Newsletter subscriptions were exported"
                 },
+                new () {
+                    SystemKeyword = "ExportDiscounts",
+                    Enabled = true,
+                    Name = "Export discounts"
+                },
+                new () {
+                    SystemKeyword = "ImportDiscounts",
+                    Enabled = true,
+                    Name = "Import discounts"
+                },
                 new() {
                     SystemKeyword = "InstallNewPlugin",
                     Enabled = true,

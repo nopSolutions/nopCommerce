@@ -1209,6 +1209,9 @@
   <LocaleResource Name="ActivityLog.ExportCustomers">
     <Value>{0} customers were exported</Value>
   </LocaleResource>
+  <LocaleResource Name="ActivityLog.ExportDiscounts">
+    <Value>{0} discounts were exported</Value>
+  </LocaleResource>
   <LocaleResource Name="ActivityLog.ExportFilterLevelValues">
     <Value>{0} filter level values were exported</Value>
   </LocaleResource>
@@ -1247,6 +1250,9 @@
   </LocaleResource>
   <LocaleResource Name="ActivityLog.ImportCustomers">
     <Value>{0} customers were imported</Value>
+  </LocaleResource>
+  <LocaleResource Name="ActivityLog.ImportDiscounts">
+    <Value>{0} discounts were imported</Value>
   </LocaleResource>
   <LocaleResource Name="ActivityLog.ImportFilterLevelValues">
     <Value>{0} filter level values were imported</Value>
@@ -15226,6 +15232,9 @@
   <LocaleResource Name="Admin.Promotions.Discounts.IgnoreDiscounts.Warning">
     <Value>In order to use this functionality, you have to disable the following setting: Configuration &gt; Catalog settings &gt; Ignore discounts (sitewide).</Value>
   </LocaleResource>
+  <LocaleResource Name="Admin.Promotions.Discounts.ImportFromExcelTip">
+    <Value>Imported discount are distinguished by ID. If the ID already exists, then its corresponding discount will be updated. You should not specify ID ( leave  0) for new discount.</Value>
+  </LocaleResource>    
   <LocaleResource Name="Admin.Promotions.Discounts.Info">
     <Value>Discount info</Value>
   </LocaleResource>
