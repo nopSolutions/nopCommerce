@@ -3,31 +3,33 @@
 @{
     var htmlAttributes = ViewData["htmlAttributes"] as Dictionary<string, object> ?? new();
 
-    htmlAttributes.TryAdd("class", "form-control select2");
+    htmlAttributes.TryAdd("class", "form-control");
     htmlAttributes.TryAdd("style", "width: 100%;");
-    htmlAttributes.TryAdd("data-dropdown-css-class", "select2-blue");
 }
 
 @Html.DropDownList("", ViewData["SelectList"] as IEnumerable<SelectListItem>, htmlAttributes)
 
 <script>
-    $(function() {
-        $("#@Html.IdForModel()").select2({
-            minimumResultsForSearch: @JavaScriptEncoder.Default.Encode(ViewData["MinimumItemsForSearch"]?.ToString() ?? string.Empty) || Infinity,
-            tags: true,
-            createTag: function(params) {
-                const term = $.trim(params.term);
+    (() => {
+        const select = document.getElementById('@Html.IdForModel()');
+        if (!select || select.tomselect) return;
+
+        new TomSelect(select, {
+            maxOptions: null,
+            hideSelected: false,
+            create: function(input) {
+                const term = input.trim();
 
                 if (term === '') {
-                    return null;
+                    return false;
                 }
 
                 return {
-                    id: term,
+                    value: term,
                     text: term,
                     newTag: true
-                }
+                };
             }
-        })
-    });
+        });
+    })();
 </script>

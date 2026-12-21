@@ -29,6 +29,9 @@ public class SettingMigration : MigrationBase
         this.SetSettingIfNotExists<AffiliateSettings, int>(settings => settings.CustomerAffiliatePageSize, 10);
         this.SetSettingIfNotExists<ProductEditorSettings, bool>(settings => settings.Affiliate, false);
         this.SetSettingIfNotExists<CaptchaSettings, bool>(settings => settings.ShowOnApplyAffiliatePage, false);
+
+        //#8534
+        this.DeleteSettingsByNames(["adminareasettings.minimumdropdownitemsforsearch"]);
     }
 
     public override void Down()

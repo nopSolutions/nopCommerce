@@ -47,9 +47,6 @@ public class SettingMigration : MigrationBase
         //#5818
         this.SetSettingIfNotExists<MediaSettings, bool>(settings => settings.AutoOrientImage, false);
 
-        //#1892
-        this.SetSettingIfNotExists<AdminAreaSettings, int>(settings => settings.MinimumDropdownItemsForSearch, 50);
-
         //#7405
         this.SetSettingIfNotExists<CatalogSettings, bool>(settings => settings.ExportImportCategoryUseLimitedToStores, false);
 

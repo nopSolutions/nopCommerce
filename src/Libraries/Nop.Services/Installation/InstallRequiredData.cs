@@ -1445,8 +1445,7 @@ public partial class InstallationService
             LicenseTerms = string.Empty,
             UseIsoDateFormatInJsonResult = true,
             ShowDocumentationReferenceLinks = true,
-            UseStickyHeaderLayout = false,
-            MinimumDropdownItemsForSearch = 50
+            UseStickyHeaderLayout = false
         });
 
         await SaveSettingAsync(dictionary, new ProductEditorSettings

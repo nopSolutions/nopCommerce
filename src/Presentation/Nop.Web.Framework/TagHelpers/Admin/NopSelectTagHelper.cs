@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.AspNetCore.Razor.TagHelpers;
-using Nop.Core.Domain.Common;
 using Nop.Web.Framework.Extensions;
 
 namespace Nop.Web.Framework.TagHelpers.Admin;
@@ -25,16 +24,14 @@ public partial class NopSelectTagHelper : TagHelper
 
     #region Fields
 
-    protected readonly AdminAreaSettings _adminAreaSettings;
     protected readonly IHtmlHelper _htmlHelper;
 
     #endregion
 
     #region Ctor
 
-    public NopSelectTagHelper(AdminAreaSettings adminAreaSettings, IHtmlHelper htmlHelper)
+    public NopSelectTagHelper(IHtmlHelper htmlHelper)
     {
-        _adminAreaSettings = adminAreaSettings;
         _htmlHelper = htmlHelper;
     }
 
@@ -94,9 +91,9 @@ public partial class NopSelectTagHelper : TagHelper
 
             IHtmlContent selectList;
             var modelType = For?.ModelExplorer.ModelType;
-            var additionalData = new { htmlAttributes, SelectList = Items, MinimumItemsForSearch = _adminAreaSettings.MinimumDropdownItemsForSearch };
+            var additionalData = new { htmlAttributes, SelectList = Items };
 
-            if(modelType is null || modelType == typeof(string) || typeof(IEnumerable<string>).IsAssignableFrom(modelType))
+            if (modelType is null || modelType == typeof(string) || typeof(IEnumerable<string>).IsAssignableFrom(modelType))
             {
                 selectList = _htmlHelper.Editor(tagName, $"{templateName}String", additionalData);
             }

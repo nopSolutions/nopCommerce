@@ -93,21 +93,15 @@
                 <nop-label asp-for="SelectedCustomerRoleIds" />
             </div>
             <div class="col-md-9">            
-                <nop-select asp-for="SelectedCustomerRoleIds" asp-items="Model.UnavailableCustomerRoles" asp-multiple="true"/>
-                <script>
-                    $(function() {
-                        var customerRoleIdsInput = $('#@Html.IdFor(model => model.SelectedCustomerRoleIds)').select2({
-                            closeOnSelect: false,
-                            @if (!Model.UnavailableCustomerRoles.Any())
-                            {
-                                <text>
-                                disabled: true,
-                                placeholder: '@T("Plugins.Misc.PunchOut.Configuration.CustomerRoles.NoRoles")',
-                                </text>
-                            }
-                        });
-                    });
-                </script>
+                @if (Model.UnavailableCustomerRoles.Any())
+                {
+                    <nop-select asp-for="SelectedCustomerRoleIds" asp-items="Model.UnavailableCustomerRoles" asp-multiple="true" />
+                }
+                else
+                {
+                    <nop-select asp-for="SelectedCustomerRoleIds" asp-items="Model.UnavailableCustomerRoles" asp-multiple="true"
+                                disabled="disabled" placeholder="@T("Plugins.Misc.PunchOut.Configuration.CustomerRoles.NoRoles")" />
+                }
             </div>
         </div>
     </div>

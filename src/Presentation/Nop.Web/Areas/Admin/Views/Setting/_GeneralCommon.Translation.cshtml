@@ -16,14 +16,14 @@
     function showApiSetting(selectedItem) {
         switch(selectedItem) {
             case '@((int)TranslationServiceType.GoogleTranslate)': {
-                $('#pnlApiKey').show();
-                $('#pnlAuthKey').hide();
+                $('#pnlApiKey').showElement();
+                $('#pnlAuthKey').hideElement();
             }
             break;
 
             case '@((int)TranslationServiceType.DeepL)': {
-                $('#pnlApiKey').hide();
-                $('#pnlAuthKey').show();
+                $('#pnlApiKey').hideElement();
+                $('#pnlAuthKey').showElement();
             }
             break;
         }
@@ -56,21 +56,15 @@
                 <nop-label asp-for="TranslationSettings.NotTranslateLanguages" />
             </div>
             <div class="col-md-9">
-                <nop-select asp-for="TranslationSettings.NotTranslateLanguages" asp-items="Model.TranslationSettings.AvailableLanguages" asp-multiple="true" />
-                <script>
-                        $(function() {
-                            var languagesIdsInput = $('#@Html.IdFor(model => model.TranslationSettings.NotTranslateLanguages)').select2({
-                                closeOnSelect: false,
-                                @if (!Model.TranslationSettings.AvailableLanguages.Any())
-                                {
-                                    <text>
-                                        disabled: true,
-                                        placeholder: 'No languages available',
-                                    </text>
-                                }
-                            });
-                        });
-                    </script>
+                @if (Model.TranslationSettings.AvailableLanguages.Any())
+                {
+                    <nop-select asp-for="TranslationSettings.NotTranslateLanguages" asp-items="Model.TranslationSettings.AvailableLanguages" asp-multiple="true" />
+                }
+                else
+                {
+                    <nop-select asp-for="TranslationSettings.NotTranslateLanguages" asp-items="Model.TranslationSettings.AvailableLanguages" asp-multiple="true"
+                                disabled="disabled" placeholder="No languages available" />
+                }
                 <span asp-validation-for="TranslationSettings.NotTranslateLanguages"></span>
             </div>
         </div>
@@ -101,6 +95,5 @@
                 <span asp-validation-for="TranslationSettings.DeepLAuthKey"></span>
             </div>
         </div>
-
     </div>
 </div>

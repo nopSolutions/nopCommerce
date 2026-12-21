@@ -968,64 +968,61 @@ i.false-icon {
 }
 
 /* ==========================================================================
-   Select2
+   Tom Select
    ========================================================================== */
 
-.select2-hidden-accessible + .select2-container {
+/* Container */
+select.tomselected + .ts-wrapper {
   display: block;
 }
 
-.card-search .select2-container {
+/* Max width inside search card */
+.card-search .ts-wrapper {
   max-width: 425px;
 }
 
-.select2-container.select2-container--focus .select2-selection--single,
-.select2-container.select2-container--focus .select2-selection--multiple,
-.select2-container.select2-container--open .select2-selection--single {
+/* Navbar language selector */
+.nav-item .ts-wrapper .ts-control {
+  color: var(--bs-nav-link-color);
+}
+
+/* Focus and open dropdown states */
+.ts-wrapper.focus .ts-control,
+.ts-wrapper.dropdown-active .ts-control {
   border-color: #3c8dbc !important;
   box-shadow: 0 0 0 0.25rem rgba(60, 141, 188, 0.25) !important;
 }
 
-.select2-container .select2-selection--multiple .select2-selection__choice {
-  flex-direction: row-reverse !important;
+/* Selected items (tags) in multiple select mode */
+.ts-wrapper.multi .ts-control > div.item {
   background-color: #3c8dbc !important;
   border-color: #3c8dbc !important;
   color: #fff !important;
-  padding: 2px 8px !important;
 }
 
-[dir="rtl"] .select2-container .select2-selection--multiple .select2-selection__choice {
-  flex-direction: row !important;
+/* Already selected option in the dropdown */
+.ts-dropdown .option.selected {
+  background-color: #dddddd !important;
+  color: #333333 !important;
 }
 
-.select2-container--default .select2-results__option--selected,
-.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+/* Currently hovered / keyboard-highlighted option (must come AFTER .selected) */
+.ts-dropdown .option.active {
   background-color: #3c8dbc !important;
   color: #ffffff !important;
 }
 
-.select2-container .select2-selection--multiple .select2-selection__choice__remove {
-  color: inherit !important;
-  opacity: 0.7 !important;
-  margin-inline-start: 6px !important;
-  margin-inline-end: -2px !important;
-  border-inline-end: none !important;
-  border-inline-start: 1px solid rgba(255, 255, 255, 0.2) !important;
-  padding-inline-start: 6px !important;
-  padding-inline-end: 0 !important;
-}
-
-.select2-container .select2-selection--multiple .select2-selection__choice__remove:hover {
-  background-color: transparent !important;
-  color: #fff !important;
-  opacity: 1 !important;
-}
-
-.select2-container .select2-selection--single {
+/* Minimum height and vertical alignment for single select */
+.ts-wrapper.single .ts-control {
   min-height: 38px !important;
   height: auto !important;
   display: flex !important;
   align-items: center;
+}
+
+/* Remove the vertical divider line before the remove button ('×') */
+.ts-wrapper.plugin-remove_button .ts-control > div.item .remove {
+  border-inline-start: none !important;
 }
 
 /* GRID FOOTER */
@@ -1455,12 +1452,6 @@ div.row.justify-content-between.dt-layout-table thead {
   flex: 0 0 auto;
   white-space: nowrap;
 }
-
-  .input-group-required .select2-blue {
-    flex: 1 1 0;
-    min-width: 0;
-    width: auto;
-  }
 
 input[type=file].form-control {
   height: auto;

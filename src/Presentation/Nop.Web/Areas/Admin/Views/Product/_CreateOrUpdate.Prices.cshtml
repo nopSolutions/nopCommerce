@@ -53,21 +53,15 @@
             <nop-label asp-for="SelectedPriceListIds" />
         </div>
         <div class="col-md-9">
-            <nop-select asp-for="SelectedPriceListIds" asp-items="Model.AvailablePriceLists" asp-multiple="true" />
-            <script>
-                $(function() {
-                    var priceListIdsInput = $('#@Html.IdFor(model => model.SelectedPriceListIds)').select2({
-                        closeOnSelect: false,
-                        @if (!Model.AvailablePriceLists.Any())
-                        {
-                            <text>
-                            disabled: true,
-                            placeholder: '@T("Admin.Catalog.Products.Fields.PriceLists.NoPriceList")',
-                            </text>
-                        }
-                    });
-                });
-            </script>
+            @if (Model.AvailablePriceLists.Any())
+            {
+                <nop-select asp-for="SelectedPriceListIds" asp-items="Model.AvailablePriceLists" asp-multiple="true" />
+            }
+            else
+            {
+                <nop-select asp-for="SelectedPriceListIds" asp-items="Model.AvailablePriceLists" asp-multiple="true"
+                            disabled="disabled" placeholder="@T("Admin.Catalog.Products.Fields.PriceLists.NoPriceList")" />
+            }
         </div>
     </div>
     <div class="form-group row @(Model.ProductEditorSettingsModel.DisableBuyButton ? null : "advanced-setting")">
@@ -198,21 +192,15 @@
             <nop-label asp-for="SelectedDiscountIds" />
         </div>
         <div class="col-md-9">
-            <nop-select asp-for="SelectedDiscountIds" asp-items="Model.AvailableDiscounts" asp-multiple="true" />
-            <script>
-                $(function() {
-                    var discountsIdsInput = $('#@Html.IdFor(model => model.SelectedDiscountIds)').select2({
-                        closeOnSelect: false,
-                        @if (!Model.AvailableDiscounts.Any())
-                        {
-                        <text>
-                        disabled: true,
-                        placeholder: '@T("Admin.Catalog.Products.Fields.Discounts.NoDiscounts")',
-                        </text>
-                        }
-                    });
-                });
-            </script>
+            @if (Model.AvailableDiscounts.Any())
+            {
+                <nop-select asp-for="SelectedDiscountIds" asp-items="Model.AvailableDiscounts" asp-multiple="true" />
+            }
+            else
+            {
+                <nop-select asp-for="SelectedDiscountIds" asp-items="Model.AvailableDiscounts" asp-multiple="true"
+                            disabled="disabled" placeholder="@T("Admin.Catalog.Products.Fields.Discounts.NoDiscounts")" />
+            }
         </div>
     </div>
     <div id="product-tax-area">

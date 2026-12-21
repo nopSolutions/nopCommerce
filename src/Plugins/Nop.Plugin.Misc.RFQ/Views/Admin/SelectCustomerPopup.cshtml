@@ -178,25 +178,18 @@
                                             <div class="col-md-4">
                                                 <nop-label asp-for="SelectedCustomerRoleIds" />
                                             </div>
-                                            <div class="col-md-8">                                               
-                                                    <nop-select asp-for="SelectedCustomerRoleIds" asp-items="Model.AvailableCustomerRoles" asp-multiple="true" />                                                                                                                                              
-                                                <script>
-                                                    $(function() {
-                                                        var rolesIdsInput =
-                                                            $('#@Html.IdFor(model => model.SelectedCustomerRoleIds)').select2({
-                                                                closeOnSelect: false,
-                                                                @if (!Model.AvailableCustomerRoles.Any())
-                                                                {
-                                                                <text>
-                                                                disabled: true,
-                                                                placeholder: '@T("Admin.Catalog.Products.CustomerRoles.NoCustomerRolesAvailable")',
-                                                                </text>
-                                                                }
-                                                            });
-                                                    });
-                                                </script>
+                                            <div class="col-md-8">
+                                                @if (Model.AvailableCustomerRoles.Any())
+                                                {
+                                                    <nop-select asp-for="SelectedCustomerRoleIds" asp-items="Model.AvailableCustomerRoles" asp-multiple="true" />
+                                                }
+                                                else
+                                                {
+                                                    <nop-select asp-for="SelectedCustomerRoleIds" asp-items="Model.AvailableCustomerRoles" asp-multiple="true"
+                                                                disabled="disabled" placeholder="@T("Admin.Catalog.Products.CustomerRoles.NoCustomerRolesAvailable")" />
+                                                }
                                             </div>
-                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="row">

@@ -1,5 +1,4 @@
 ﻿@model int
-@using System.Text.Encodings.Web
 
 @{
     var htmlAttributes = ViewData["htmlAttributes"] as Dictionary<string, object> ?? new();
@@ -7,11 +6,11 @@
     if (htmlAttributes.ContainsKey("class"))
     {
         var currentClass = htmlAttributes["class"]?.ToString() ?? "";
-        htmlAttributes["class"] = currentClass.Replace("form-control", "").Trim() + " form-select select2";
+        htmlAttributes["class"] = currentClass.Replace("form-control", "").Trim() + " form-select";
     }
     else
     {
-        htmlAttributes["class"] = "form-select select2";
+        htmlAttributes["class"] = "form-select";
     }
 
     htmlAttributes.TryAdd("style", "width: 100%;");
@@ -20,12 +19,13 @@
 @Html.DropDownList("", ViewData["SelectList"] as IEnumerable<SelectListItem>, htmlAttributes)
 
 <script>
-    $(function () {
-        var minResults = @Html.Raw(JavaScriptEncoder.Default.Encode(T("Common.Wait").Text == "" ? "0" : (ViewData["MinimumItemsForSearch"]?.ToString() ?? "0")));
+    (() => {
+        const select = document.getElementById('@Html.IdForModel()');
+        if (!select || select.tomselect) return;
 
-      $("#@Html.IdForModel()").select2({
-        minimumResultsForSearch: parseInt(minResults) || Infinity,
-        width: '100%'
-      });
-    });
+        new TomSelect(select, {
+            maxOptions: null,
+            hideSelected: false
+        });
+    })();
 </script>

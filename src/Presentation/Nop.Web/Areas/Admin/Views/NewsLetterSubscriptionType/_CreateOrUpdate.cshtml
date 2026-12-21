@@ -43,21 +43,15 @@
                             <div class="col-md-9">
                                 <div class="row">
                                     <div class="col-md-3">
-                                        <nop-select asp-for="SelectedStoreIds" asp-items="Model.AvailableStores" asp-multiple="true" />
-                                        <script>
-                                            $(function() {
-                                                var storesIdsInput = $('#@Html.IdFor(model => model.SelectedStoreIds)').select2({
-                                                    closeOnSelect: false,
-                                            @if (!Model.AvailableStores.Any())
-                                            {
-                                                <text>
-                                                        disabled: true,
-                                                        placeholder: 'No stores available',
-                                                </text>
-                                            }
-                                                });
-                                            });
-                                        </script>
+                                        @if (Model.AvailableStores.Any())
+                                        {
+                                            <nop-select asp-for="SelectedStoreIds" asp-items="Model.AvailableStores" asp-multiple="true" />
+                                        }
+                                        else
+                                        {
+                                            <nop-select asp-for="SelectedStoreIds" asp-items="Model.AvailableStores" asp-multiple="true"
+                                                        disabled="disabled" placeholder="@T("Admin.Common.NoStoresAvailable")" />
+                                        }
                                     </div>
                                     <div class="col-md-9">
                                         @await Component.InvokeAsync(typeof(MultistoreDisabledWarningViewComponent))

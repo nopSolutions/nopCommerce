@@ -27,10 +27,8 @@
             <nop-select asp-for="LanguageCulture" asp-items="@cultures" />
             <span asp-validation-for="LanguageCulture"></span>
             <script>
-                $(function() {
-                    $('#@Html.IdFor(model => model.LanguageCulture)').on('input change', function () {
-                        warningValidation('@Url.Action("LanguageCultureWarning")', '@Html.NameFor(model => model.LanguageCulture)', { currentCulture: '@(Model.LanguageCulture)', changedCulture: $(this).val() });
-                    });
+                document.getElementById('@Html.IdFor(model => model.LanguageCulture)').addEventListener('change', function () {
+                    warningValidation('@Url.Action("LanguageCultureWarning")', '@Html.NameFor(model => model.LanguageCulture)', { currentCulture: '@(Model.LanguageCulture)', changedCulture: this.value });
                 });
             </script>
         </div>
@@ -49,22 +47,24 @@
             <nop-label asp-for="FlagImageFileName" />
         </div>
         <div class="col-md-9">
-            <nop-select asp-for="FlagImageFileName" asp-items="Model.AvailableFlagImages"/>
+            <nop-select asp-for="FlagImageFileName" asp-items="Model.AvailableFlagImages" />
             <span asp-validation-for="FlagImageFileName"></span>
             <script>
-                $(function() {
-                    $('#FlagImageFileName').select2({
-                        templateResult: function (data) {
-                            if (data.loading) {
-                                return data.text;
-                            }
-                            return $('<span class="image" style="display:inline-block;margin-right:4px;background-image: url(\'@Url.Content("~/images/flags/")' + data.text + '\'); width: 16px; height: 11px;"></span><span>' + data.id + '</span>');
-                        },
-                        templateSelection: function (data, container) {
-                            return $('<span class="image" style="display:inline-block;margin-right:4px;background-image: url(\'@Url.Content("~/images/flags/")' + data.text + '\'); width: 16px; height: 11px;"></span><span>' + data.text + '</span>');
-                        }
-                    });
-                });
+                const flagImageTomSelect = document.getElementById('@Html.IdFor(model => model.FlagImageFileName)')?.tomselect;
+                const flagImageBaseUrl = '@Url.Content("~/images/flags/")';
+                const renderFlag = (data, escape) => `
+                <div style="display:flex;align-items:center;gap:4px;">
+                    <img src="${flagImageBaseUrl}${encodeURIComponent(data.value)}" alt="" width="16" height="11">
+                    <span>${escape(data.text)}</span>
+                </div>`;
+
+                flagImageTomSelect.settings.render.option = renderFlag;
+                flagImageTomSelect.settings.render.item = renderFlag;
+                flagImageTomSelect.settings.create = false;
+
+                flagImageTomSelect.clearCache();
+                flagImageTomSelect.setValue(flagImageTomSelect.getValue(), true);
+                flagImageTomSelect.refreshOptions(false);
             </script>
         </div>
     </div>
@@ -93,21 +93,15 @@
         <div class="col-md-9">
             <div class="row">
                 <div class="col-md-3">
-                    <nop-select asp-for="SelectedStoreIds" asp-items="Model.AvailableStores" asp-multiple="true" />
-                    <script>
-                        $(function() {
-                            var storesIdsInput = $('#@Html.IdFor(model => model.SelectedStoreIds)').select2({
-                                closeOnSelect: false,
-                                @if (!Model.AvailableStores.Any())
-                                {
-                                <text>
-                                disabled: true,
-                                placeholder: 'No stores available',
-                                </text>
-                                }
-                            });
-                        });
-                    </script>
+                    @if (Model.AvailableStores.Any())
+                    {
+                        <nop-select asp-for="SelectedStoreIds" asp-items="Model.AvailableStores" asp-multiple="true" />
+                    }
+                    else
+                    {
+                        <nop-select asp-for="SelectedStoreIds" asp-items="Model.AvailableStores" asp-multiple="true"
+                                    disabled="disabled" placeholder="@T("Admin.Common.NoStoresAvailable")" />
+                    }
                 </div>
                 <div class="col-md-9">
                     @await Component.InvokeAsync(typeof(MultistoreDisabledWarningViewComponent))

@@ -5157,6 +5157,9 @@
   <LocaleResource Name="Admin.Common.NoCancel">
     <Value>No, cancel</Value>
   </LocaleResource>
+  <LocaleResource Name="Admin.Common.NoStoresAvailable">
+    <Value>No stores available</Value>
+  </LocaleResource>
   <LocaleResource Name="Admin.Common.Ok">
     <Value>Ok</Value>
   </LocaleResource>

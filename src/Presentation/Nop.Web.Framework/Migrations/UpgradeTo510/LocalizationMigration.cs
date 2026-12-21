@@ -145,6 +145,9 @@ public class LocalizationMigration : MigrationBase
             ["Admin.Affiliates.Fields.CreatedOn.Hint"] = "The date and time when the affiliate was created.",
             ["Admin.Configuration.Settings.Affiliate.PayCommissionForDiscountedOrder"] = "Pay commission for discounted order",
             ["Admin.Configuration.Settings.Affiliate.PayCommissionForDiscountedOrder.Hint"] = "Check this option if affiliate commissions should be paid on discounted purchases.",
+
+            //#8534
+            ["Admin.Common.NoStoresAvailable"] = "No stores available",
         });
 
         #endregion
