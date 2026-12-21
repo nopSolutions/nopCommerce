@@ -3,8 +3,8 @@
 @using Nop.Core.Domain.Catalog
 @using Nop.Services
 
-<link rel="stylesheet" href="~/lib_npm/farbstastic/farbtastic.css" />
-<script src="~/lib_npm/farbstastic/farbtastic.min.js" asp-location="Head"></script>
+<link rel="stylesheet" href="~/lib_npm/@("@melloware")/coloris/coloris.min.css"/>
+<script src="~/lib_npm/@("@melloware")/coloris/umd/coloris.min.js" asp-location="Head"></script>
 
 <div asp-validation-summary="All"></div>
 <input asp-for="Id" type="hidden" />
@@ -146,7 +146,7 @@
                         ))
                         @if (Model.DisplayColorSquaresRgb)
                         {
-                            //ensure "ColorSquaresRgb" has some default value. Otherwise farbtastic won't set a selected value
+                            //ensure "ColorSquaresRgb" has some default value. Otherwise Coloris won't set a selected value
                             if (string.IsNullOrEmpty(Model.ColorSquaresRgb))
                             {
                                 Model.ColorSquaresRgb = "#000000";
@@ -159,9 +159,13 @@
                                     <nop-editor asp-for="ColorSquaresRgb" />
                                     <div id="color-picker"></div>
                                     <script>
-                                $(function(){
-                                    $('#color-picker').farbtastic('#@Html.IdFor(model => model.ColorSquaresRgb)');
-                                });
+                                        $(function(){
+                                            Coloris({
+                                                el: '#@Html.IdFor(model => model.ColorSquaresRgb)',
+                                                parent: 'color-picker',
+                                                theme: 'polaroid'
+                                            });
+                                        });
                                     </script>
                                     <span asp-validation-for="ColorSquaresRgb"></span>
                                 </div>

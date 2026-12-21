@@ -104,11 +104,6 @@ export default function copyDependencies()
       .src(`${nodeModules}jquery-tageditor/*.{min.js,css}`)
       .pipe(gulp.dest(`${targetPath}jquery-tageditor`)),
 
-    //Farbtastic
-    gulp
-      .src(`${nodeModules}farbstastic/*.{min.js,css,png}`)
-      .pipe(gulp.dest(`${targetPath}farbstastic`)),
-
     //Magnific Popup
     gulp
       .src(nodeModules + 'magnific-popup/dist/**/*.{css,min.js}')

@@ -1,14 +1,14 @@
 @model SpecificationAttributeOptionModel
 
-<link rel="stylesheet" href="~/lib_npm/farbstastic/farbtastic.css" />
-<script src="~/lib_npm/farbstastic/farbtastic.min.js" asp-location="Head"></script>
+<link rel="stylesheet" href="~/lib_npm/@("@melloware")/coloris/coloris.min.css" />
+<script src="~/lib_npm/@("@melloware")/coloris/umd/coloris.min.js" asp-location="Head"></script>
 
 <div asp-validation-summary="All"></div>
 <input asp-for="Id" type="hidden" />
 <input asp-for="SpecificationAttributeId" type="hidden" />
 
 @{
-    //pre-set some color (required for farbtastic)
+    //pre-set some color (required for Coloris)
     if (string.IsNullOrEmpty(Model.ColorSquaresRgb))
     {
         Model.ColorSquaresRgb = "#FFFFFF";
@@ -90,7 +90,11 @@
                                     <div id="color-picker"></div>
                                     <script>
                                         $(function(){
-                                            $('#color-picker').farbtastic('#@Html.IdFor(model => model.ColorSquaresRgb)');
+                                            Coloris({
+                                                el: '#@Html.IdFor(model => model.ColorSquaresRgb)',
+                                                parent: 'color-picker',
+                                                theme: 'polaroid '
+                                            });
                                         });
                                     </script>
                                     <span asp-validation-for="ColorSquaresRgb"></span>
