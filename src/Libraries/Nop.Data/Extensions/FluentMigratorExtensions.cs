@@ -192,8 +192,7 @@ public static class FluentMigratorExtensions
 
         if (migration.Schema.Table(tableName).Column(columnName).Exists())
         {
-            var dataProvider = EngineContext.Current.Resolve<INopDataProvider>()
-                ?? DataProviderManager.GetDataProvider(Singleton<DataConfig>.Instance.DataProvider);
+            var dataProvider = DataProviderManager.GetDataProvider(Singleton<DataConfig>.Instance.DataProvider);
 
             //check custom constraint (mostly used in earlier versions, e.g. 3.00)
             if (!string.IsNullOrEmpty(constraintName))

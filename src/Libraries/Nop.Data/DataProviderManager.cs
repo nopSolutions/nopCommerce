@@ -1,6 +1,4 @@
 ﻿using Nop.Core;
-using Nop.Core.Infrastructure;
-using Nop.Data.Configuration;
 using Nop.Data.DataProviders;
 
 namespace Nop.Data;
@@ -8,7 +6,7 @@ namespace Nop.Data;
 /// <summary>
 /// Represents the data provider manager
 /// </summary>
-public partial class DataProviderManager : IDataProviderManager
+public static class DataProviderManager
 {
     #region Methods
 
@@ -26,23 +24,6 @@ public partial class DataProviderManager : IDataProviderManager
             DataProviderType.PostgreSQL => new PostgreSqlDataProvider(),
             _ => throw new NopException($"Not supported data provider name: '{dataProviderType}'"),
         };
-    }
-
-    #endregion
-
-    #region Properties
-
-    /// <summary>
-    /// Gets data provider
-    /// </summary>
-    public INopDataProvider DataProvider
-    {
-        get
-        {
-            var dataProviderType = Singleton<DataConfig>.Instance.DataProvider;
-
-            return GetDataProvider(dataProviderType);
-        }
     }
 
     #endregion

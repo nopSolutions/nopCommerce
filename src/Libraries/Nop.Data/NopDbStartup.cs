@@ -10,6 +10,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Nop.Core.Configuration;
 using Nop.Core.Infrastructure;
+using Nop.Data.Configuration;
 using Nop.Data.DataProviders.Fluentmigrator;
 using Nop.Data.Extensions;
 using Nop.Data.Migrations;
@@ -55,9 +56,7 @@ public partial class NopDbStartup : INopStartup
         services.AddTransient(p => new Lazy<IVersionLoader>(p.GetRequiredService<IVersionLoader>()));
 
         //data layer
-        services.AddTransient<IDataProviderManager, DataProviderManager>();
-        services.AddTransient(serviceProvider =>
-            serviceProvider.GetRequiredService<IDataProviderManager>().DataProvider);
+        services.AddTransient(_ => DataProviderManager.GetDataProvider(Singleton<DataConfig>.Instance.DataProvider));
 
         //repositories	
         services.AddScoped(typeof(IRepository<>), typeof(EntityRepository<>));
