@@ -1,6 +1,7 @@
 ﻿using FluentMigrator;
 using Nop.Core.Domain.Affiliates;
 using Nop.Core.Domain.Catalog;
+using Nop.Core.Domain.Customers;
 using Nop.Core.Domain.Security;
 using Nop.Data;
 using Nop.Data.Migrations;
@@ -29,6 +30,9 @@ public class SettingMigration : MigrationBase
         this.SetSettingIfNotExists<AffiliateSettings, int>(settings => settings.CustomerAffiliatePageSize, 10);
         this.SetSettingIfNotExists<ProductEditorSettings, bool>(settings => settings.Affiliate, false);
         this.SetSettingIfNotExists<CaptchaSettings, bool>(settings => settings.ShowOnApplyAffiliatePage, false);
+
+        //#7847
+        this.SetSettingIfNotExists<CustomerSettings, int>(settings => settings.DeleteGuestCustomersBatchSize, 500);
     }
 
     public override void Down()

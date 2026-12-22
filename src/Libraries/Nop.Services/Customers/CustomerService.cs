@@ -682,13 +682,12 @@ public partial class CustomerService : ICustomerService
             select guest.Id;
 
         var totalRecordsDeleted = 0;
-        const int batchSize = 500;
 
         while (true)
         {
             //grab just one small batch of IDs — short, fast query
             var batch = await guestsToDelete
-                .Take(batchSize)
+                .Take(_customerSettings.DeleteGuestCustomersBatchSize)
                 .ToArrayAsync();
 
             //no more guests to delete — we're done

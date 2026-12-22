@@ -1696,6 +1696,7 @@ public partial class InstallationService
             DeleteGuestTaskOlderThanMinutes = 1440,
             PhoneNumberValidationEnabled = false,
             DefaultCountryId = await GetFirstEntityIdAsync<Country>(c => c.ThreeLetterIsoCode == _installationSettings.RegionInfo.ThreeLetterISORegionName),
+            DeleteGuestCustomersBatchSize = 500
         });
 
         await SaveSettingAsync(dictionary, new PrivateMessageSettings
