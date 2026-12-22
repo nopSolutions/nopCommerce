@@ -1,0 +1,66 @@
+@using Nop.Services.Localization
+@using Nop.Core
+@inject ILocalizationService localizationService
+@inject IStoreContext storeContext
+
+@{
+    Layout = "_ColumnsOne";
+
+    var homepageTitle = await localizationService.GetLocalizedAsync(await storeContext.GetCurrentStoreAsync(), s => s.HomepageTitle);
+    if (!string.IsNullOrEmpty(homepageTitle))
+    {
+        NopHtml.AddTitleParts(homepageTitle);
+    }
+
+    var homepageDescription = await localizationService.GetLocalizedAsync(await storeContext.GetCurrentStoreAsync(), s => s.HomepageDescription);
+    if (!string.IsNullOrEmpty(homepageDescription))
+    {
+        NopHtml.AddMetaDescriptionParts(homepageDescription);
+    }
+
+    NopHtml.AppendPageCssClassParts("html-home-page");
+}
+<div class="page home-page nyroc-home">
+    <div class="page-body">
+        <section class="nyroc-hero">
+            <div class="nyroc-hero-copy">
+                <p class="nyroc-eyebrow">@T("Nyroc.Hero.Eyebrow")</p>
+                <h1>@T("Nyroc.Hero.Title")</h1>
+                <p>@T("Nyroc.Hero.Text")</p>
+                <a class="nyroc-button nyroc-button-light" href="/shop">@T("Nyroc.Hero.Shop")</a>
+            </div>
+        </section>
+
+        <section class="nyroc-section">
+            <h2 class="nyroc-center">@T("Nyroc.Benefits.Title")</h2>
+            <div class="nyroc-benefit-grid">
+                <article>
+                    <span>01</span>
+                    <h3>@T("Nyroc.Benefits.Craft.Title")</h3>
+                    <p>@T("Nyroc.Benefits.Craft.Text")</p>
+                </article>
+                <article>
+                    <span>02</span>
+                    <h3>@T("Nyroc.Benefits.Value.Title")</h3>
+                    <p>@T("Nyroc.Benefits.Value.Text")</p>
+                </article>
+                <article>
+                    <span>03</span>
+                    <h3>@T("Nyroc.Benefits.Warranty.Title")</h3>
+                    <p>@T("Nyroc.Benefits.Warranty.Text")</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="nyroc-section nyroc-section-muted">
+            <div class="nyroc-section-heading">
+                <div>
+                    <p class="nyroc-eyebrow">@T("Nyroc.Products.Eyebrow")</p>
+                    <h2>@T("Nyroc.Products.Title")</h2>
+                </div>
+                <a href="/shop">@T("Nyroc.Products.ViewAll")</a>
+            </div>
+            @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
+        </section>
+    </div>
+</div>

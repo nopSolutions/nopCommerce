@@ -1,0 +1,30 @@
+@model FooterModel
+
+<footer class="footer nyroc-footer">
+    <div class="nyroc-footer-grid">
+        <div>
+            <strong>NYROC™ tools</strong>
+            <p>@T("Nyroc.Footer.Tagline")</p>
+        </div>
+        <div>
+            <strong>@T("Nyroc.Footer.Location")</strong>
+            <p>13 rue Arsenault<br>Saint-Paul-de-l’Île-aux-Noix, QC J0J 1G0<br>514-247-1248</p>
+        </div>
+        <div>
+            <strong>@T("Nyroc.Footer.Support")</strong>
+            <p>
+                <a href="/conditions-of-use">@T("Nyroc.Footer.Terms")</a><br>
+                <a href="/privacy-notice">@T("Nyroc.Footer.Privacy")</a><br>
+                <a href="/return-policy">@T("Nyroc.Footer.Returns")</a>
+            </p>
+        </div>
+    </div>
+    <div class="nyroc-footer-lower">
+        <span>@T("Content.CopyrightNotice", DateTime.Now.Year, Model.StoreName)</span>
+        @if (!Model.HidePoweredByNopCommerce)
+        {
+            <span>Powered by <a href="@(OfficialSite.Main)" target="_blank" @(Model.IsHomePage ? string.Empty : "rel=nofollow")>nopCommerce</a></span>
+        }
+    </div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.Footer, additionalData = Model })
+</footer>

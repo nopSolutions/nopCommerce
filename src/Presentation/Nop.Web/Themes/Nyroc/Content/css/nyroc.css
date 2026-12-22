@@ -1,0 +1,426 @@
+:root {
+    --nyroc-ink: #191b1d;
+    --nyroc-muted: #697077;
+    --nyroc-line: #dfe3e6;
+    --nyroc-soft: #f4f5f3;
+    --nyroc-accent: #b3261e;
+    --nyroc-dark: #15191c;
+}
+
+body {
+    color: var(--nyroc-ink);
+    background: #fff;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.admin-header-links {
+    background: #111;
+}
+
+.master-wrapper-page,
+.master-wrapper-content,
+.master-column-wrapper,
+.center-1,
+.header,
+.header-menu,
+.footer,
+.html-home-page .page,
+.nyroc-hero {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+.master-wrapper-page {
+    margin: 0 !important;
+}
+
+.nyroc-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, .96);
+    border-bottom: 1px solid var(--nyroc-line);
+    backdrop-filter: blur(12px);
+}
+
+.nyroc-header-bar {
+    width: min(1180px, calc(100% - 40px));
+    min-height: 76px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.nyroc-brand {
+    text-decoration: none;
+    color: var(--nyroc-ink);
+    font: bold 1.5rem Georgia, "Times New Roman", serif;
+}
+
+.nyroc-brand span {
+    color: var(--nyroc-muted);
+    font: 500 .85rem Inter, "Segoe UI", sans-serif;
+    margin-left: .25rem;
+}
+
+.nyroc-header-tools,
+.header-links ul {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.header-links a,
+.header-selectors-wrapper select {
+    color: var(--nyroc-ink);
+    text-decoration: none;
+    font-size: .9rem;
+}
+
+.header-menu {
+    background: #fff;
+    border-bottom: 1px solid var(--nyroc-line);
+}
+
+.header-menu .menu,
+.header-menu > .menu-container,
+.header-menu .top-menu {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.header-menu a {
+    color: var(--nyroc-ink);
+    text-decoration: none;
+    font-size: .95rem;
+}
+
+.master-wrapper-content,
+.master-column-wrapper,
+.center-1,
+.page {
+    width: 100%;
+    max-width: none;
+}
+
+.html-home-page .master-wrapper-content {
+    padding: 0;
+}
+
+.nyroc-hero {
+    min-height: 610px;
+    display: grid;
+    align-items: center;
+    color: #fff;
+    background: linear-gradient(90deg, rgba(8, 12, 15, .88), rgba(8, 12, 15, .12)), url("../images/hero.jpg") center/cover;
+}
+
+.nyroc-hero-copy,
+.nyroc-section,
+.nyroc-prose,
+.nyroc-contact .page-body,
+.html-category-page .page,
+.html-product-details-page .page,
+.html-shopping-cart-page .page,
+.html-checkout-page .page {
+    width: min(1180px, calc(100% - 40px));
+    margin-inline: auto;
+}
+
+.nyroc-hero-copy h1,
+.nyroc-page-hero h1,
+.nyroc-section h2,
+.product-name h1,
+.item-box .product-title a {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.08;
+}
+
+.nyroc-hero,
+.nyroc-hero h1,
+.nyroc-hero p,
+.nyroc-page-hero,
+.nyroc-page-hero h1 {
+    color: #fff !important;
+}
+
+.nyroc-hero-copy h1 {
+    margin: .2rem 0 16px;
+    font-size: clamp(2.4rem, 6vw, 5.4rem);
+}
+
+.nyroc-hero-copy > p:not(.nyroc-eyebrow) {
+    max-width: 600px;
+    font-size: 1.2rem;
+    color: #fff !important;
+}
+
+.nyroc-home .product-grid > .title,
+.header-links .ico-wishlist,
+.header-links .ico-register {
+    display: none !important;
+}
+
+.header-upper,
+.header-lower,
+.header-logo img {
+    display: none;
+}
+
+.nyroc-header-tools,
+.header-links,
+.header-links ul,
+.header-selectors-wrapper {
+    display: flex !important;
+    align-items: center;
+    gap: 14px;
+    float: none !important;
+    width: auto !important;
+}
+
+.header-links li {
+    display: inline-flex !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.header-menu .menu-dropdown {
+    background: #fff !important;
+}
+
+.header-menu .menu__item-link,
+.header-menu a {
+    color: #191b1d !important;
+}
+
+.nyroc-eyebrow {
+    color: #8d2f28;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-size: .75rem;
+}
+
+.nyroc-hero .nyroc-eyebrow,
+.nyroc-page-hero .nyroc-eyebrow {
+    color: #f0b2ad;
+}
+
+.nyroc-button,
+.button-1,
+.button-2.product-box-add-to-cart-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: 0;
+    background: var(--nyroc-dark);
+    color: #fff !important;
+    padding: 13px 22px;
+    text-decoration: none;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.nyroc-button-light {
+    background: #fff;
+    color: #111 !important;
+    margin-top: 20px;
+}
+
+.nyroc-section {
+    padding: 72px 0;
+}
+
+.nyroc-section-muted {
+    width: 100%;
+    max-width: none;
+    background: var(--nyroc-soft);
+    padding-left: max(20px, calc((100% - 1180px) / 2));
+    padding-right: max(20px, calc((100% - 1180px) / 2));
+}
+
+.nyroc-center {
+    text-align: center;
+}
+
+.nyroc-benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 45px;
+}
+
+.nyroc-benefit-grid article {
+    border-top: 3px solid var(--nyroc-ink);
+    padding-top: 20px;
+}
+
+.nyroc-benefit-grid span {
+    color: var(--nyroc-muted);
+}
+
+.nyroc-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 30px;
+}
+
+.nyroc-section-heading h2,
+.nyroc-section h2 {
+    margin: .3rem 0;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+}
+
+.nyroc-page-hero {
+    padding: 90px 0;
+    color: #fff;
+    background: linear-gradient(110deg, #161b1f, #303a40);
+}
+
+.nyroc-page-hero h1 {
+    width: min(1180px, calc(100% - 40px));
+    margin: .2rem auto;
+    font-size: clamp(2.3rem, 5vw, 4.2rem);
+}
+
+.nyroc-prose {
+    max-width: 820px;
+    padding: 72px 0;
+    font-size: 1.1rem;
+    line-height: 1.75;
+}
+
+.nyroc-contact-grid,
+.nyroc-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.nyroc-contact .page-body {
+    padding: 72px 0;
+}
+
+.nyroc-contact-grid {
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 40px;
+}
+
+.item-box {
+    background: #fff;
+    border: 1px solid var(--nyroc-line);
+    width: auto !important;
+    margin: 0 !important;
+}
+
+.item-box .picture {
+    height: 270px !important;
+    display: grid !important;
+    place-items: center;
+    background: #fff;
+}
+
+.item-box .picture a,
+.item-box .picture img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain;
+    padding: 18px;
+}
+
+.product-grid .item-grid,
+.nyroc-home .product-grid .item-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.nyroc-footer {
+    color: #e7e9e9;
+    background: #131719;
+    padding: 55px 0 24px;
+}
+
+.nyroc-footer a {
+    color: #fff;
+}
+
+.nyroc-footer-grid,
+.nyroc-footer-lower {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.nyroc-footer-lower {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid #2b3134;
+    color: #c5c9cb;
+    font-size: .9rem;
+}
+
+.nyroc-payment-options {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.nyroc-payment-options label {
+    border: 1px solid var(--nyroc-line);
+    padding: 13px;
+    display: block;
+}
+
+.nyroc-notice {
+    padding: 16px;
+    background: #eef4e9;
+    border-left: 4px solid #4d7335;
+    margin: 15px 0 25px;
+}
+
+@media (max-width: 900px) {
+    .nyroc-benefit-grid,
+    .product-grid .item-grid,
+    .nyroc-home .product-grid .item-grid,
+    .nyroc-contact-grid,
+    .nyroc-footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .nyroc-header-bar {
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .nyroc-hero {
+        min-height: 520px;
+    }
+
+    .nyroc-section,
+    .nyroc-prose,
+    .nyroc-contact .page-body {
+        padding: 45px 0;
+    }
+
+    .nyroc-benefit-grid,
+    .product-grid .item-grid,
+    .nyroc-home .product-grid .item-grid,
+    .nyroc-contact-grid,
+    .nyroc-footer-grid,
+    .nyroc-footer-lower {
+        grid-template-columns: 1fr;
+        display: grid;
+    }
+}

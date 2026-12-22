@@ -209,7 +209,14 @@ public class CheckMoneyOrderPaymentProcessor : BasePlugin, IPaymentMethod
     /// </returns>
     public Task<ProcessPaymentRequest> GetPaymentInfoAsync(IFormCollection form)
     {
-        return Task.FromResult(new ProcessPaymentRequest());
+        var request = new ProcessPaymentRequest();
+        var selected = form["SimulatedPayment"].ToString();
+        if (string.IsNullOrWhiteSpace(selected))
+            selected = "Test card";
+
+        request.CustomValues["Simulated payment"] = selected;
+        request.CustomValues["Charge status"] = "Local test checkout. No card is charged.";
+        return Task.FromResult(request);
     }
 
     /// <summary>
