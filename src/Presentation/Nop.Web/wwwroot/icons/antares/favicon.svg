@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="41.75 42.12 172 172" role="img" aria-label="Antares">
+
+  <circle class="ring" cx="127.75" cy="128.12" r="79" fill="none" stroke="#7ad21c" stroke-width="9"/>
+  <path class="a" stroke="#7ad21c" stroke-width="1.6" stroke-linejoin="round" fill="#7ad21c" d="M120.6 72.5 H133.6 L159.2 135.7 H143.4 L128 100.4 L112.6 135.7 H96.6 Z"/>
+  <path class="star" stroke="#7ad21c" stroke-width="1.2" stroke-linejoin="round" fill="#7ad21c" d="M128 117.5 L136.6 144.6 L159.2 152.2 L136.6 159.8 L128 184 L119.4 159.8 L96.8 152.2 L119.4 144.6 Z"/>
+</svg>

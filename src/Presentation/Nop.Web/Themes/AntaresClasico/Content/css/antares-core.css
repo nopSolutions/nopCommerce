@@ -751,3 +751,31 @@ body .poll .buttons button:focus {
     color: var(--ant-footer-title);
   }
 }
+
+/* loading indicators use the animated Antares logo instead of DefaultClean's GIFs */
+.ajax-loading-block-window {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  background: url('../images/antares-loading.svg') center / contain no-repeat;
+}
+
+.products-container .ajax-products-busy {
+  background-image: url('../images/antares-loading.svg');
+  background-position: center;
+  background-size: 64px 64px;
+}
+
+.please-wait {
+  background: url('../images/antares-loading.svg') left center / 16px 16px no-repeat;
+}
+
+.search-box .ui-autocomplete-loading {
+  background-image: url('../images/antares-loading.svg');
+  background-size: 18px 18px;
+}
+
+.shipping-options-loading,
+.product-estimate-shipping .shipping-title .shipping-loading {
+  background: url('../images/antares-loading.svg') center / 16px 16px no-repeat;
+}
