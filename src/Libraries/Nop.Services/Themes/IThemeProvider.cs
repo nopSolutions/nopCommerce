@@ -14,9 +14,9 @@ public partial interface IThemeProvider
     /// Get theme descriptor from the description text
     /// </summary>
     /// <param name="text">Description text</param>
-    /// <returns>Theme descriptor</returns>
-    ThemeDescriptor GetThemeDescriptorFromText(string text);
-
+    /// <returns>Theme descriptor and error message if an error occurred</returns>
+    (ThemeDescriptor descriptor, string errorMessage) GetThemeDescriptorFromText(string text);
+    
     /// <summary>
     /// Get all themes
     /// </summary>

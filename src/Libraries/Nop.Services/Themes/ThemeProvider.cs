@@ -38,11 +38,15 @@ public partial class ThemeProvider : IThemeProvider
                 continue;
 
             //get theme descriptor
-            var themeDescriptor = GetThemeDescriptorFromText(text);
+            var (themeDescriptor, errorMessage) = GetThemeDescriptorFromText(text);
 
-            //some validation
-            if (string.IsNullOrEmpty(themeDescriptor?.SystemName))
-                throw new Exception($"A theme descriptor '{descriptionFile}' has no system name");
+            //if an error occurred, throw an exception
+            if (!string.IsNullOrEmpty(errorMessage))
+                throw new Exception($"Error occurred while processing theme description file '{descriptionFile}': {errorMessage}");
+
+            //if the theme descriptor is null and no error message, skip this theme
+            if (themeDescriptor == null)
+                continue;
 
             _themeDescriptors.TryAdd(themeDescriptor.SystemName, themeDescriptor);
         }
@@ -52,17 +56,28 @@ public partial class ThemeProvider : IThemeProvider
     /// Get theme descriptor from the description text
     /// </summary>
     /// <param name="text">Description text</param>
-    /// <returns>Theme descriptor</returns>
-    public ThemeDescriptor GetThemeDescriptorFromText(string text)
+    /// <returns>Theme descriptor and error message if an error occurred</returns>
+    public (ThemeDescriptor descriptor, string errorMessage) GetThemeDescriptorFromText(string text)
     {
+        if (string.IsNullOrEmpty(text))
+            return (null, null);
+
         //get theme description from the JSON file
         var themeDescriptor = JsonConvert.DeserializeObject<ThemeDescriptor>(text);
 
-        //some validation
-        if (_themeDescriptors.ContainsKey(themeDescriptor.SystemName))
-            throw new Exception($"A theme with '{themeDescriptor.SystemName}' system name is already defined");
+        if (themeDescriptor == null)
+            return (null, "Failed to deserialize theme descriptor");
 
-        return themeDescriptor;
+        var systemName = themeDescriptor.SystemName;
+
+        //some validation
+        if(string.IsNullOrEmpty(systemName))
+            return (themeDescriptor, "A theme descriptor has no system name");
+
+        if (_themeDescriptors.ContainsKey(systemName))
+            return (themeDescriptor, $"A theme with '{themeDescriptor.SystemName}' system name is already defined");
+
+        return (themeDescriptor, null);
     }
 
     /// <summary>

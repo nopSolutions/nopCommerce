@@ -133,7 +133,14 @@ public partial class UploadService : IUploadService
 
                 //or whether a theme is uploaded
                 if (isThemeDescriptor)
-                    descriptor = _themeProvider.GetThemeDescriptorFromText(content);
+                {
+                    //get theme descriptor
+                    (descriptor, var errorMessage) = _themeProvider.GetThemeDescriptorFromText(content);
+                    
+                    //if an error occurred, throw an exception
+                    if (!string.IsNullOrEmpty(errorMessage))
+                        throw new Exception(errorMessage);
+                }
 
                 break;
             }
@@ -223,7 +230,14 @@ public partial class UploadService : IUploadService
 
             //or whether a theme is uploaded
             if (item.Type == UploadedItemType.Theme)
-                descriptor = _themeProvider.GetThemeDescriptorFromText(content);
+            {
+                //get theme descriptor
+                (descriptor, var errorMessage) = _themeProvider.GetThemeDescriptorFromText(content);
+
+                //if an error occurred, throw an exception
+                if (!string.IsNullOrEmpty(errorMessage))
+                    throw new Exception(errorMessage);
+            }
 
             if (descriptor == null)
                 continue;
