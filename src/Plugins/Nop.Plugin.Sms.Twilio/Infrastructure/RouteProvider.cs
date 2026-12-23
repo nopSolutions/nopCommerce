@@ -17,7 +17,7 @@ public class RouteProvider : IRouteProvider
     public void RegisterRoutes(IEndpointRouteBuilder endpointRouteBuilder)
     {
         endpointRouteBuilder.MapControllerRoute(TwilioDefaults.ConfigurationRouteName, "Plugins/Twilio/Configure",
-            new { controller = "Twilio", action = "Configure", area = AreaNames.ADMIN });
+            new { controller = "TwilioAdmin", action = "Configure", area = AreaNames.ADMIN });
     }
 
     /// <summary>

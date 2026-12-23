@@ -101,7 +101,7 @@
 
                     function changeOriginAddressType() {
                         warningValidation(
-                            '@Url.Action("ChangeOriginAddressType", "Avalara")',
+                            '@Url.Action("ChangeOriginAddressType", "AvalaraAdmin")',
                             '@Html.NameFor(model => model.TaxOriginAddressTypeId)',
                             { typeId: $('#@Html.IdFor(model => model.TaxOriginAddressTypeId)').val() });
                     }
@@ -172,7 +172,7 @@
 
                     function changeEnableCertificates() {
                         warningValidation(
-                            '@Url.Action("ChangeEnableCertificates", "Avalara")',
+                            '@Url.Action("ChangeEnableCertificates", "AvalaraAdmin")',
                             '@Html.NameFor(model => model.EnableCertificates)',
                             { enabled: $('#@Html.IdFor(model => model.EnableCertificates)').is(':checked') });
                     }

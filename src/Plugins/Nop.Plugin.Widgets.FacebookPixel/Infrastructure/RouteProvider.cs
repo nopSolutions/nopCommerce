@@ -17,7 +17,7 @@ public class RouteProvider : IRouteProvider
     public void RegisterRoutes(IEndpointRouteBuilder endpointRouteBuilder)
     {
         endpointRouteBuilder.MapControllerRoute(FacebookPixelDefaults.ConfigurationRouteName, "Plugins/FacebookPixel/Configure",
-            new { controller = "FacebookPixel", action = "Configure", area = AreaNames.ADMIN });
+            new { controller = "FacebookPixelAdmin", action = "Configure", area = AreaNames.ADMIN });
     }
 
     /// <summary>

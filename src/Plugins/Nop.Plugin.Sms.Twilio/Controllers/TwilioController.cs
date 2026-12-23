@@ -11,10 +11,11 @@ using Nop.Web.Framework.Mvc.Filters;
 
 namespace Nop.Plugin.Sms.Twilio.Controllers;
 
-[AutoValidateAntiforgeryToken]
-[AuthorizeAdmin]
 [Area(AreaNames.ADMIN)]
-public class TwilioController : BasePluginController
+[AutoValidateAntiforgeryToken]
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class TwilioAdminController : BasePluginController
 {
     #region Fields
 
@@ -28,7 +29,7 @@ public class TwilioController : BasePluginController
 
     #region Ctor
 
-    public TwilioController(TwilioService twilioService,
+    public TwilioAdminController(TwilioService twilioService,
         TwilioSettings googleAuthenticatorSettings,
         ILocalizationService localizationService,
         INotificationService notificationService,

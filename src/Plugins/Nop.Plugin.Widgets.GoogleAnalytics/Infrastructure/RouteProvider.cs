@@ -19,7 +19,7 @@ public class RouteProvider : BaseRouteProvider, IRouteProvider
     {
         endpointRouteBuilder.MapControllerRoute(name: GoogleAnalyticsDefaults.ConfigurationRouteName,
             pattern: "Admin/WidgetsGoogleAnalytics/Configure",
-            defaults: new { controller = "WidgetsGoogleAnalytics", action = "Configure", area = AreaNames.ADMIN });
+            defaults: new { controller = "WidgetsGoogleAnalyticsAdmin", action = "Configure", area = AreaNames.ADMIN });
     }
 
     /// <summary>

@@ -22,9 +22,10 @@ using Nop.Web.Framework.Mvc.Filters;
 namespace Nop.Plugin.Tax.Avalara.Controllers;
 
 [Area(AreaNames.ADMIN)]
-[AuthorizeAdmin]
 [AutoValidateAntiforgeryToken]
-public class AvalaraController : BasePluginController
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class AvalaraAdminController : BasePluginController
 {
     #region Fields
 
@@ -46,7 +47,7 @@ public class AvalaraController : BasePluginController
 
     #region Ctor
 
-    public AvalaraController(AvalaraTaxManager avalaraTaxManager,
+    public AvalaraAdminController(AvalaraTaxManager avalaraTaxManager,
         AvalaraTaxSettings avalaraTaxSettings,
         CurrencySettings currencySettings,
         IBaseAdminModelFactory baseAdminModelFactory,

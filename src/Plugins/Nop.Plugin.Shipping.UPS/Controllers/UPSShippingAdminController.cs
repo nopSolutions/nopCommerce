@@ -15,10 +15,11 @@ using Nop.Web.Framework.Mvc.Filters;
 
 namespace Nop.Plugin.Shipping.UPS.Controllers;
 
-[AuthorizeAdmin]
 [Area(AreaNames.ADMIN)]
 [AutoValidateAntiforgeryToken]
-public class UPSShippingController : BasePluginController
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class UPSShippingAdminController : BasePluginController
 {
     #region Fields
 
@@ -34,7 +35,7 @@ public class UPSShippingController : BasePluginController
 
     #region Ctor
 
-    public UPSShippingController(ILocalizationService localizationService,
+    public UPSShippingAdminController(ILocalizationService localizationService,
         IMeasureService measureService,
         INotificationService notificationService,
         IPermissionService permissionService,

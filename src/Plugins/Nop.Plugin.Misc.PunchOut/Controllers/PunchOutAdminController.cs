@@ -26,8 +26,9 @@ using Nop.Web.Framework.Mvc.ModelBinding;
 namespace Nop.Plugin.Misc.PunchOut.Controllers;
 
 [Area(AreaNames.ADMIN)]
-[AuthorizeAdmin]
 [AutoValidateAntiforgeryToken]
+[ValidateIpAddress]
+[AuthorizeAdmin]
 public class PunchOutAdminController : BasePluginController
 {
     #region Fields

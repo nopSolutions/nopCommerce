@@ -19,9 +19,10 @@ using Nop.Web.Framework.Mvc.Filters;
 namespace Nop.Plugin.Pickup.PickupInStore.Controllers;
 
 [Area(AreaNames.ADMIN)]
-[AuthorizeAdmin]
 [AutoValidateAntiforgeryToken]
-public class PickupInStoreController : BasePluginController
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class PickupInStoreAdminController : BasePluginController
 {
     #region Fields
 
@@ -39,7 +40,7 @@ public class PickupInStoreController : BasePluginController
 
     #region Ctor
 
-    public PickupInStoreController(IAddressService addressService,
+    public PickupInStoreAdminController(IAddressService addressService,
         ICountryService countryService,
         ILocalizationService localizationService,
         IPermissionService permissionService,

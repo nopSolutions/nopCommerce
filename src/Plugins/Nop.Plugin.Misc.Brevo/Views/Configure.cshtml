@@ -8,7 +8,7 @@
 
 @await Component.InvokeAsync(typeof(StoreScopeConfigurationViewComponent))
 
-<form asp-controller="Brevo" asp-action="Configure" method="post">
+<form asp-controller="BrevoAdmin" asp-action="Configure" method="post">
     <nop-cards id="brevo-cards">
         <nop-card asp-name="brevo-general" asp-icon="fas fa-info" asp-title="@T("Plugins.Misc.Brevo.General")" asp-hide-block-attribute-name="@BrevoDefaults.HideGeneralBlock" asp-hide="@Model.HideGeneralBlock" asp-advanced="false">
             <div class="card-body">
@@ -131,7 +131,7 @@
 
                     function refresh(){
                         setTimeout(function(){
-                            $.get('@(Url.Action("GetSynchronizationInfo", "Brevo"))', function(data) {
+                            $.get('@(Url.Action("GetSynchronizationInfo", "BrevoAdmin"))', function(data) {
                                 if (!data) {
                                     refresh();
                                 }
@@ -464,7 +464,7 @@
                                                 $.ajax({
                                                     cache: false,
                                                     type: "POST",
-                                                    url: "@Html.Raw(Url.Action("SMSAdd", "Brevo"))",
+                                                    url: "@Html.Raw(Url.Action("SMSAdd", "BrevoAdmin"))",
                                                     data: postData,
                                                     success: function (data, textStatus, jqXHR) {
                                                         if (data.Result) {

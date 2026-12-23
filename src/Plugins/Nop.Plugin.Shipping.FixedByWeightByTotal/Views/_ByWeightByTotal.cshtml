@@ -42,7 +42,7 @@
     });
 </script>
 
-<form asp-controller="FixedByWeightByTotal" asp-action="Configure" method="post" id="shipping-byweight-form">
+<form asp-controller="FixedByWeightByTotalAdmin" asp-action="Configure" method="post" id="shipping-byweight-form">
     <div class="cards-group advanced-setting">
         <div class="form-horizontal">
             <div class="card card-default card-search">
@@ -201,7 +201,7 @@
                 </div>
                 <div class="card-footer">
                     <button type="submit" id="btnAddNewRecord" class="btn btn-primary"
-                            onclick="javascript:OpenWindow('@(Url.Action("AddRateByWeightByTotalPopup", "FixedByWeightByTotal", new {btnId = "btnRefresh", formId = "shipping-byweight-form"}))', 800, 800, true);return false;">
+                            onclick="javascript:OpenWindow('@(Url.Action("AddRateByWeightByTotalPopup", "FixedByWeightByTotalAdmin", new {btnId = "btnRefresh", formId = "shipping-byweight-form"}))', 800, 800, true);return false;">
                         @T("Plugins.Shipping.FixedByWeightByTotal.AddRecord")
                     </button>
                     <button type="submit" name="save" id="btnRefresh" class="btn btn-default" style="display: none"></button>
@@ -227,7 +227,7 @@
                             <script asp-location="Footer">
 
                                 function renderColumnEdit(data, type, row, meta) {
-                                    return '<button onclick=\"javascript:OpenWindow(\'@Url.Action("EditRateByWeightByTotalPopup", "FixedByWeightByTotal")?id=' + data + '&btnId=btnRefresh&formId=shipping-byweight-form\', 800, 800, true); return false;\" class="btn btn-default"><i class="fas fa-pencil"></i>@T("Admin.Common.Edit").Text</button>';
+                                    return '<button onclick=\"javascript:OpenWindow(\'@Url.Action("EditRateByWeightByTotalPopup", "FixedByWeightByTotalAdmin")?id=' + data + '&btnId=btnRefresh&formId=shipping-byweight-form\', 800, 800, true); return false;\" class="btn btn-default"><i class="fas fa-pencil"></i>@T("Admin.Common.Edit").Text</button>';
                                 }
 
                                 $(function() {
@@ -238,7 +238,7 @@
                                         $.ajax({
                                             cache: false,
                                             type: "POST",
-                                            url: "@Url.Action("Configure", "FixedByWeightByTotal")",
+                                            url: "@Url.Action("Configure", "FixedByWeightByTotalAdmin")",
                                             data: postData,
                                             dataType: "json",
                                             success: function (data, textStatus, jqXHR) {

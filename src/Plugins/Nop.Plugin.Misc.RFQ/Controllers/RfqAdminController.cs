@@ -24,8 +24,9 @@ using Nop.Web.Framework.Mvc.Filters;
 namespace Nop.Plugin.Misc.RFQ.Controllers;
 
 [Area(AreaNames.ADMIN)]
-[AuthorizeAdmin]
 [AutoValidateAntiforgeryToken]
+[ValidateIpAddress]
+[AuthorizeAdmin]
 public class RfqAdminController : BasePluginController
 {
     #region Fields

@@ -4,7 +4,7 @@
     Layout = "_ConfigurePlugin";
 }
 
-<form asp-controller="FacebookAuthentication" asp-action="Configure" method="post">
+<form asp-controller="FacebookAuthenticationAdmin" asp-action="Configure" method="post">
 	<div class="card card-default">
 		<div class="card-body">
 			@Html.Raw(string.Format(T("Plugins.ExternalAuth.Facebook.Instructions").Text, webHelper.GetStoreLocation()))

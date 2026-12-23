@@ -24,7 +24,7 @@ namespace Nop.Plugin.Payments.PayPalCommerce.Controllers;
 [AutoValidateAntiforgeryToken]
 [ValidateIpAddress]
 [AuthorizeAdmin]
-public class PayPalCommerceController : BasePluginController
+public class PayPalCommerceAdminController : BasePluginController
 {
     #region Fields
 
@@ -42,7 +42,7 @@ public class PayPalCommerceController : BasePluginController
 
     #region Ctor
 
-    public PayPalCommerceController(AppSettings appSettings,
+    public PayPalCommerceAdminController(AppSettings appSettings,
         ILocalizationService localizationService,
         INotificationService notificationService,
         ISettingService settingService,

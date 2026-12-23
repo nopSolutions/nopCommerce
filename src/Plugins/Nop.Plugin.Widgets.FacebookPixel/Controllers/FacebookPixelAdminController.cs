@@ -26,9 +26,10 @@ using Nop.Web.Framework.Validators;
 namespace Nop.Plugin.Widgets.FacebookPixel.Controllers;
 
 [Area(AreaNames.ADMIN)]
-[AuthorizeAdmin]
 [AutoValidateAntiforgeryToken]
-public class FacebookPixelController : BasePluginController
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class FacebookPixelAdminController : BasePluginController
 {
     #region Fields
 
@@ -47,7 +48,7 @@ public class FacebookPixelController : BasePluginController
 
     #region Ctor
 
-    public FacebookPixelController(FacebookPixelService facebookPixelService,
+    public FacebookPixelAdminController(FacebookPixelService facebookPixelService,
         IBaseAdminModelFactory baseAdminModelFactory,
         IGenericAttributeService genericAttributeService,
         ILocalizationService localizationService,
@@ -164,7 +165,7 @@ public class FacebookPixelController : BasePluginController
 
             _notificationService.SuccessNotification(await _localizationService.GetResourceAsync("Admin.Plugins.Saved"));
 
-            return RedirectToAction("Configure", "FacebookPixel");
+            return RedirectToAction("Configure", "FacebookPixelAdmin");
         }
 
         //if we got this far, something failed, redisplay form
@@ -179,7 +180,7 @@ public class FacebookPixelController : BasePluginController
     {
         var configuration = await _facebookPixelService.GetConfigurationByIdAsync(id);
         if (configuration == null)
-            return RedirectToAction("Configure", "FacebookPixel");
+            return RedirectToAction("Configure", "FacebookPixelAdmin");
 
         //fill in model values from the configuration
         var model = configuration.ToModel<FacebookPixelModel>();
@@ -201,7 +202,7 @@ public class FacebookPixelController : BasePluginController
     {
         var configuration = await _facebookPixelService.GetConfigurationByIdAsync(model.Id);
         if (configuration == null)
-            return RedirectToAction("Configure", "FacebookPixel");
+            return RedirectToAction("Configure", "FacebookPixelAdmin");
 
         if (ModelState.IsValid)
         {
@@ -215,7 +216,7 @@ public class FacebookPixelController : BasePluginController
 
             _notificationService.SuccessNotification(await _localizationService.GetResourceAsync("Admin.Plugins.Saved"));
 
-            return RedirectToAction("Configure", "FacebookPixel");
+            return RedirectToAction("Configure", "FacebookPixelAdmin");
         }
 
         //if we got this far, something failed, redisplay form
@@ -235,14 +236,14 @@ public class FacebookPixelController : BasePluginController
     {
         var configuration = await _facebookPixelService.GetConfigurationByIdAsync(id);
         if (configuration == null)
-            return RedirectToAction("Configure", "FacebookPixel");
+            return RedirectToAction("Configure", "FacebookPixelAdmin");
 
         //delete configuration
         await _facebookPixelService.DeleteConfigurationAsync(configuration);
 
         _notificationService.SuccessNotification(await _localizationService.GetResourceAsync("Admin.Plugins.Saved"));
 
-        return RedirectToAction("Configure", "FacebookPixel");
+        return RedirectToAction("Configure", "FacebookPixelAdmin");
     }
 
     [HttpPost]

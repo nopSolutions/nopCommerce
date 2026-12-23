@@ -4,22 +4,23 @@ using Nop.Web.Framework;
 using Nop.Web.Framework.Controllers;
 using Nop.Web.Framework.Mvc.Filters;
 
-namespace Nop.Plugin.Misc.NopMobileApp.Controllers;
+namespace Nop.Plugin.Misc.WebApi.Frontend.Controllers;
 
-[AutoValidateAntiforgeryToken]
-[AuthorizeAdmin]
 [Area(AreaNames.ADMIN)]
-public class NopMobileAppController : BasePluginController
+[AutoValidateAntiforgeryToken]
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class WebApiFrontendAdminController : BasePluginController
 {
     #region Fields
 
-    private readonly IPermissionService _permissionService;
+    protected readonly IPermissionService _permissionService;
 
     #endregion
 
     #region Ctor 
 
-    public NopMobileAppController(IPermissionService permissionService)
+    public WebApiFrontendAdminController(IPermissionService permissionService)
     {
         _permissionService = permissionService;
     }
@@ -31,7 +32,7 @@ public class NopMobileAppController : BasePluginController
     [CheckPermission(StandardPermission.Configuration.MANAGE_PLUGINS)]
     public virtual IActionResult Configure()
     {
-        return View("~/Plugins/Misc.NopMobileApp/Views/Configure.cshtml");
+        return View("~/Plugins/Misc.WebApi.Frontend/Views/Configure.cshtml");
     }
 
     #endregion

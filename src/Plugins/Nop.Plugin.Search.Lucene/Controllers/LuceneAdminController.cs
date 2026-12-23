@@ -4,19 +4,20 @@ using Nop.Web.Framework;
 using Nop.Web.Framework.Controllers;
 using Nop.Web.Framework.Mvc.Filters;
 
-namespace Nop.Plugin.Misc.Dynamics365.Controllers;
+namespace Nop.Plugin.Search.Lucene.Controllers;
 
-[AutoValidateAntiforgeryToken]
-[AuthorizeAdmin]
 [Area(AreaNames.ADMIN)]
-public class Dynamics365Controller : BasePluginController
+[AutoValidateAntiforgeryToken]
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class LuceneAdminController : BasePluginController
 {
     #region Methods
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_PLUGINS)]
-    public virtual IActionResult Configure()
+    public IActionResult Configure()
     {
-        return View("~/Plugins/Misc.Dynamics365/Views/Configure.cshtml");
+        return View("~/Plugins/Search.Lucene/Views/Configure.cshtml");
     }
 
     #endregion

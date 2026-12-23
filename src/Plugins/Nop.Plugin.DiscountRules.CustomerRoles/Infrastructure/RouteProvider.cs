@@ -18,7 +18,7 @@ public class RouteProvider : IRouteProvider
     {
         endpointRouteBuilder.MapControllerRoute(name: DiscountRequirementDefaults.ConfigurationRouteName,
             pattern: "Admin/DiscountRulesCustomerRoles/Configure",
-            defaults: new { controller = "DiscountRulesCustomerRoles", action = "Configure", area = AreaNames.ADMIN });
+            defaults: new { controller = "DiscountRulesCustomerRolesAdmin", action = "Configure", area = AreaNames.ADMIN });
     }
 
     /// <summary>

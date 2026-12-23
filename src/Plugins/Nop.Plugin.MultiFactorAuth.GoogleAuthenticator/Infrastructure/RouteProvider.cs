@@ -17,7 +17,7 @@ public class RouteProvider : IRouteProvider
     public void RegisterRoutes(IEndpointRouteBuilder endpointRouteBuilder)
     {
         endpointRouteBuilder.MapControllerRoute(GoogleAuthenticatorDefaults.ConfigurationRouteName, "Plugins/GoogleAuthenticator/Configure",
-            new { controller = "GoogleAuthenticator", action = "Configure", area = AreaNames.ADMIN });
+            new { controller = "GoogleAuthenticatorAdmin", action = "Configure", area = AreaNames.ADMIN });
     }
 
     /// <summary>

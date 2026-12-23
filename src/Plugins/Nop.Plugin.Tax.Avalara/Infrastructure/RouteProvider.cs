@@ -21,7 +21,7 @@ public class RouteProvider : BaseRouteProvider, IRouteProvider
 
         endpointRouteBuilder.MapControllerRoute(name: AvalaraTaxDefaults.ConfigurationRouteName,
             pattern: "Admin/Avalara/Configure",
-            defaults: new { controller = "Avalara", action = "Configure" });
+            defaults: new { controller = "AvalaraAdmin", action = "Configure" });
 
         //override some of default routes in Admin area
         endpointRouteBuilder.MapControllerRoute(name: AvalaraTaxDefaults.TaxCategoriesRouteName,

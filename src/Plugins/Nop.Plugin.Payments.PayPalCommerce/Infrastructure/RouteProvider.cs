@@ -21,11 +21,11 @@ public class RouteProvider : BaseRouteProvider, IRouteProvider
 
         endpointRouteBuilder.MapControllerRoute(name: PayPalCommerceDefaults.Route.Configuration,
             pattern: "Admin/PayPalCommerce/Configure",
-            defaults: new { controller = "PayPalCommerce", action = "Configure", area = AreaNames.ADMIN });
+            defaults: new { controller = "PayPalCommerceAdmin", action = "Configure", area = AreaNames.ADMIN });
 
         endpointRouteBuilder.MapControllerRoute(name: PayPalCommerceDefaults.Route.OnboardingCallback,
             pattern: "Admin/PayPalCommerce/Onboarding/{storeId:int}",
-            defaults: new { controller = "PayPalCommerce", action = "OnboardingCallback", area = AreaNames.ADMIN });
+            defaults: new { controller = "PayPalCommerceAdmin", action = "OnboardingCallback", area = AreaNames.ADMIN });
 
         endpointRouteBuilder.MapControllerRoute(name: PayPalCommerceDefaults.Route.Webhook,
             pattern: "Plugins/PayPalCommerce/Webhook",

@@ -4,19 +4,20 @@ using Nop.Web.Framework;
 using Nop.Web.Framework.Controllers;
 using Nop.Web.Framework.Mvc.Filters;
 
-namespace Nop.Plugin.Misc.OmnibusDirective.Controllers;
+namespace Nop.Plugin.Misc.Dynamics365.Controllers;
 
-[AuthorizeAdmin]
 [Area(AreaNames.ADMIN)]
 [AutoValidateAntiforgeryToken]
-public class OmnibusDirectiveController : BasePluginController
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class Dynamics365AdminController : BasePluginController
 {
     #region Methods
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_PLUGINS)]
-    public IActionResult Configure()
+    public virtual IActionResult Configure()
     {
-        return View("~/Plugins/Misc.OmnibusDirective/Views/Configure.cshtml");
+        return View("~/Plugins/Misc.Dynamics365/Views/Configure.cshtml");
     }
 
     #endregion

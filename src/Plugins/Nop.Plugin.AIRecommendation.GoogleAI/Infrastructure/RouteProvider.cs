@@ -18,7 +18,7 @@ public class RouteProvider : IRouteProvider
     {
         endpointRouteBuilder.MapControllerRoute(name: GoogleAiDefaults.ConfigurationRouteName,
             pattern: "Admin/GoogleAI/Configure",
-            defaults: new { controller = "GoogleAi", action = "Configure", area = AreaNames.ADMIN });
+            defaults: new { controller = "GoogleAiAdmin", action = "Configure", area = AreaNames.ADMIN });
     }
 
     /// <summary>

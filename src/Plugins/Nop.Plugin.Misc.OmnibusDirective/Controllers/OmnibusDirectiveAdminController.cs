@@ -4,19 +4,20 @@ using Nop.Web.Framework;
 using Nop.Web.Framework.Controllers;
 using Nop.Web.Framework.Mvc.Filters;
 
-namespace Nop.Plugin.Search.Lucene.Controllers;
+namespace Nop.Plugin.Misc.OmnibusDirective.Controllers;
 
-[AuthorizeAdmin]
 [Area(AreaNames.ADMIN)]
 [AutoValidateAntiforgeryToken]
-public class LuceneController : BasePluginController
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class OmnibusDirectiveAdminController : BasePluginController
 {
     #region Methods
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_PLUGINS)]
     public IActionResult Configure()
     {
-        return View("~/Plugins/Search.Lucene/Views/Configure.cshtml");
+        return View("~/Plugins/Misc.OmnibusDirective/Views/Configure.cshtml");
     }
 
     #endregion

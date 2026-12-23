@@ -35,7 +35,7 @@
                 $.ajax({
                     async: false,
                     type: 'POST',
-                    url: '@(Url.Action("PayLaterConfig", "PayPalCommerce"))',
+                    url: '@(Url.Action("PayLaterConfig", "PayPalCommerceAdmin"))',
                     data: postData,
                     success: function (response, textStatus, jqXHR) {
                         if (response.error) {

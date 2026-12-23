@@ -10,10 +10,11 @@ using Nop.Web.Framework.Mvc.Filters;
 
 namespace Nop.Plugin.Misc.CloudflareImages.Controllers;
 
-[AuthorizeAdmin]
 [Area(AreaNames.ADMIN)]
 [AutoValidateAntiforgeryToken]
-public class CloudflareImagesController : BasePluginController
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class CloudflareImagesAdminController : BasePluginController
 {
     #region Fields
 
@@ -26,7 +27,7 @@ public class CloudflareImagesController : BasePluginController
 
     #region Ctor
 
-    public CloudflareImagesController(CloudflareImagesSettings cloudflareImagesSettings,
+    public CloudflareImagesAdminController(CloudflareImagesSettings cloudflareImagesSettings,
         ILocalizationService localizationService,
         INotificationService notificationService,
         ISettingService settingService)

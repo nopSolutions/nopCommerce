@@ -18,10 +18,11 @@ using Nop.Web.Framework.Mvc.ModelBinding;
 
 namespace Nop.Plugin.MultiFactorAuth.GoogleAuthenticator.Controllers;
 
-[AutoValidateAntiforgeryToken]
-[AuthorizeAdmin]
 [Area(AreaNames.ADMIN)]
-public class GoogleAuthenticatorController : BasePluginController
+[AutoValidateAntiforgeryToken]
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class GoogleAuthenticatorAdminController : BasePluginController
 {
     #region Fields
 
@@ -39,7 +40,7 @@ public class GoogleAuthenticatorController : BasePluginController
 
     #region Ctor 
 
-    public GoogleAuthenticatorController(GoogleAuthenticatorService googleAuthenticatorService,
+    public GoogleAuthenticatorAdminController(GoogleAuthenticatorService googleAuthenticatorService,
         GoogleAuthenticatorSettings googleAuthenticatorSettings,
         ICustomerService customerService,
         IGenericAttributeService genericAttributeService,

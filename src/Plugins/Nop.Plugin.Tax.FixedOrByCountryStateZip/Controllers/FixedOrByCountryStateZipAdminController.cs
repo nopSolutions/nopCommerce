@@ -17,10 +17,11 @@ using Nop.Web.Framework.Mvc.Filters;
 
 namespace Nop.Plugin.Tax.FixedOrByCountryStateZip.Controllers;
 
-[AuthorizeAdmin]
 [Area(AreaNames.ADMIN)]
 [AutoValidateAntiforgeryToken]
-public class FixedOrByCountryStateZipController : BasePluginController
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class FixedOrByCountryStateZipAdminController : BasePluginController
 {
     #region Fields
 
@@ -38,7 +39,7 @@ public class FixedOrByCountryStateZipController : BasePluginController
 
     #region Ctor
 
-    public FixedOrByCountryStateZipController(FixedOrByCountryStateZipTaxSettings countryStateZipSettings,
+    public FixedOrByCountryStateZipAdminController(FixedOrByCountryStateZipTaxSettings countryStateZipSettings,
         ICountryService countryService,
         ICountryStateZipService taxRateService,
         ILocalizationService localizationService,

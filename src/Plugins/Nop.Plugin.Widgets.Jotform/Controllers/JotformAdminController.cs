@@ -12,9 +12,10 @@ using Nop.Web.Framework.Mvc.Filters;
 namespace Nop.Plugin.Widgets.Jotform.Controllers;
 
 [Area(AreaNames.ADMIN)]
-[AuthorizeAdmin]
 [AutoValidateAntiforgeryToken]
-public class JotformController : BasePluginController
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class JotformAdminController : BasePluginController
 {
     #region Fields
 
@@ -27,7 +28,7 @@ public class JotformController : BasePluginController
 
     #region Ctor
 
-    public JotformController(ILocalizationService localizationService,
+    public JotformAdminController(ILocalizationService localizationService,
         INotificationService notificationService,
         ISettingService settingService,
         IStoreContext storeContext)

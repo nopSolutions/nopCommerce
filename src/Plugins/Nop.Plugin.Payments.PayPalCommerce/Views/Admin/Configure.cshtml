@@ -76,11 +76,11 @@
     }
 
     function toggleUseApplePay() {
-        warningValidation('@Url.Action("ChangeUseApplePay", "PayPalCommerce")', '@Html.NameFor(model => model.UseApplePay)', { enabled: $('#@Html.IdFor(model => model.UseApplePay)').is(':checked') });
+        warningValidation('@Url.Action("ChangeUseApplePay", "PayPalCommerceAdmin")', '@Html.NameFor(model => model.UseApplePay)', { enabled: $('#@Html.IdFor(model => model.UseApplePay)').is(':checked') });
     }
 </script>
 
-<form asp-controller="PayPalCommerce" asp-action="Configure" method="post">
+<form asp-controller="PayPalCommerceAdmin" asp-action="Configure" method="post">
     <div class="cards-group">
         <div class="card card-default card-outline card-info" id="pnlOnboarding">
             <div class="card-header">
@@ -168,7 +168,7 @@
                                     $.ajax({
                                         cache: false,
                                         type: 'POST',
-                                        url: '@Url.Action("Onboarding", "PayPalCommerce")',
+                                        url: '@Url.Action("Onboarding", "PayPalCommerceAdmin")',
                                         data: postData,
                                         success: function (data, textStatus, jqXHR) {
                                             if (data.error) {
@@ -190,7 +190,7 @@
                                     $.ajax({
                                         cache: false,
                                         type: 'POST',
-                                        url: '@Url.Action("SignUp", "PayPalCommerce")',
+                                        url: '@Url.Action("SignUp", "PayPalCommerceAdmin")',
                                         data: postData,
                                         success: function (data, textStatus, jqXHR) {
                                             if (data.error) {

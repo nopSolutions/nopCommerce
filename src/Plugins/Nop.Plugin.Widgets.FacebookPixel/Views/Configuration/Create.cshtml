@@ -5,13 +5,13 @@
     ViewBag.PageTitle = T("Admin.Common.AddNew").Text;
 }
 
-<form asp-controller="FacebookPixel" asp-action="Create" method="post">
+<form asp-controller="FacebookPixelAdmin" asp-action="Create" method="post">
     <div class="app-content-header">
         <div class="container-fluid">
             <h1>
                 @T("Admin.Common.AddNew")
                 <small>
-                    <a asp-action="Configure" asp-controller="FacebookPixel">
+                    <a asp-action="Configure" asp-controller="FacebookPixelAdmin">
                         <i class="fas fa-arrow-circle-left"></i>
                         @T("Common.Back")
                     </a>

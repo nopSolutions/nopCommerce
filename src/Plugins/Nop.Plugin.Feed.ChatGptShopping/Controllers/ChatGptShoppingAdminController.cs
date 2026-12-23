@@ -17,9 +17,10 @@ using Nop.Web.Framework.Mvc.Filters;
 namespace Nop.Plugin.Feed.ChatGptShopping.Controllers;
 
 [Area(AreaNames.ADMIN)]
-[AuthorizeAdmin]
 [AutoValidateAntiforgeryToken]
-public class ChatGptShoppingController : BasePluginController
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class ChatGptShoppingAdminController : BasePluginController
 {
     #region Fields
 
@@ -37,7 +38,7 @@ public class ChatGptShoppingController : BasePluginController
 
     #region Ctor
 
-    public ChatGptShoppingController(ChatGptShoppingService chatGptShoppingService,
+    public ChatGptShoppingAdminController(ChatGptShoppingService chatGptShoppingService,
         IBaseAdminModelFactory baseAdminModelFactory,
         ILocalizationService localizationService,
         INopFileProvider nopFileProvider,

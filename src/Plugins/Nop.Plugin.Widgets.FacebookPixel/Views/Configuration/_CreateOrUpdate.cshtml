@@ -231,7 +231,7 @@
                             });
 
                             function toggleCheckbox() {
-                                warningValidation('@Url.Action("CookieSettingsWarning", "FacebookPixel")', '@Html.NameFor(model => model.DisableForUsersNotAcceptingCookieConsent)',
+                                warningValidation('@Url.Action("CookieSettingsWarning", "FacebookPixelAdmin")', '@Html.NameFor(model => model.DisableForUsersNotAcceptingCookieConsent)',
                                     { disableForUsersNotAcceptingCookieConsent: $('#@Html.IdFor(model => model.DisableForUsersNotAcceptingCookieConsent)').is(':checked') });
                             }
 
@@ -366,7 +366,7 @@
                                     $.ajax({
                                         cache: false,
                                         type: "POST",
-                                        url: "@Html.Raw(Url.Action("CustomEventAdd", "FacebookPixel", new { configurationId = Model.Id }))",
+                                        url: "@Html.Raw(Url.Action("CustomEventAdd", "FacebookPixelAdmin", new { configurationId = Model.Id }))",
                                         data: postData,
                                         success: function (data, textStatus, jqXHR) {
                                             if (data.Result) {

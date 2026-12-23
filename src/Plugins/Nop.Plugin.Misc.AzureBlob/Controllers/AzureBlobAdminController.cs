@@ -10,10 +10,11 @@ using Nop.Web.Framework.Mvc.Filters;
 
 namespace Nop.Plugin.Misc.AzureBlob.Controllers;
 
-[AuthorizeAdmin]
 [Area(AreaNames.ADMIN)]
 [AutoValidateAntiforgeryToken]
-public class AzureBlobController : BasePluginController
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class AzureBlobAdminController : BasePluginController
 {
     #region Fields
 
@@ -26,7 +27,7 @@ public class AzureBlobController : BasePluginController
 
     #region Ctor
 
-    public AzureBlobController(AzureBlobSettings azureBlobSettings,
+    public AzureBlobAdminController(AzureBlobSettings azureBlobSettings,
         ILocalizationService localizationService,
         INotificationService notificationService,
         ISettingService settingService)

@@ -7,9 +7,10 @@ using Nop.Web.Framework.Mvc.Filters;
 namespace Nop.Plugin.Misc.PowerBI.Controllers;
 
 [Area(AreaNames.ADMIN)]
-[AuthorizeAdmin]
 [AutoValidateAntiforgeryToken]
-public class PowerBIController : BasePluginController
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class PowerBIAdminController : BasePluginController
 {
     #region Methods
 

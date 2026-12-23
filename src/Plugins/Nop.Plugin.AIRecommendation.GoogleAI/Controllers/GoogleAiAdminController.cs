@@ -11,10 +11,11 @@ using Nop.Web.Framework.Mvc.Filters;
 
 namespace Nop.Plugin.AIRecommendation.GoogleAI.Controllers;
 
-[AuthorizeAdmin]
 [Area(AreaNames.ADMIN)]
 [AutoValidateAntiforgeryToken]
-public class GoogleAiController : BasePluginController
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class GoogleAiAdminController : BasePluginController
 {
     #region Fields
 
@@ -28,7 +29,7 @@ public class GoogleAiController : BasePluginController
 
     #region Ctor
 
-    public GoogleAiController(GoogleAiSettings googleAiSettings,
+    public GoogleAiAdminController(GoogleAiSettings googleAiSettings,
         GoogleAiService googleAiService,
         ILocalizationService localizationService,
         INotificationService notificationService,

@@ -18,7 +18,7 @@ public class RouteProvider : IRouteProvider
     {
         endpointRouteBuilder.MapControllerRoute(name: ChatGptShoppingDefaults.ConfigurationRouteName,
             pattern: "Plugins/ChatGptShopping/Configure",
-            defaults: new { controller = "ChatGptShopping", action = "Configure", area = AreaNames.ADMIN });
+            defaults: new { controller = "ChatGptShoppingAdmin", action = "Configure", area = AreaNames.ADMIN });
     }
 
     /// <summary>

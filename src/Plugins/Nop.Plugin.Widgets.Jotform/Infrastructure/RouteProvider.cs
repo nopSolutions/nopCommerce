@@ -18,7 +18,7 @@ public class RouteProvider : IRouteProvider
     {
         endpointRouteBuilder.MapControllerRoute(name: JotformDefaults.ConfigurationRouteName,
             pattern: "Admin/Jotform/Configure",
-            defaults: new { controller = "Jotform", action = "Configure", area = AreaNames.ADMIN });
+            defaults: new { controller = "JotformAdmin", action = "Configure", area = AreaNames.ADMIN });
     }
 
     /// <summary>

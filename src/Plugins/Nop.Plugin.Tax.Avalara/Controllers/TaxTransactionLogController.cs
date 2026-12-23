@@ -100,7 +100,7 @@ public class TaxTransactionLogController : BaseAdminController
         //try to get log item with the passed identifier
         var logItem = await _taxTransactionLogService.GetTaxTransactionLogByIdAsync(id);
         if (logItem == null)
-            return RedirectToAction("Configure", "Avalara");
+            return RedirectToAction("Configure", "AvalaraAdmin");
 
         var model = new TaxTransactionLogModel
         {
@@ -129,7 +129,7 @@ public class TaxTransactionLogController : BaseAdminController
             _notificationService.SuccessNotification(await _localizationService.GetResourceAsync("Plugins.Tax.Avalara.Log.Deleted"));
         }
 
-        return RedirectToAction("Configure", "Avalara");
+        return RedirectToAction("Configure", "AvalaraAdmin");
     }
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_TAX_SETTINGS)]

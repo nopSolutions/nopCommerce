@@ -25,8 +25,9 @@ using Nop.Web.Framework.Mvc.Filters;
 namespace Nop.Plugin.Misc.Zettle.Controllers;
 
 [Area(AreaNames.ADMIN)]
-[AuthorizeAdmin]
 [AutoValidateAntiforgeryToken]
+[ValidateIpAddress]
+[AuthorizeAdmin]
 public class ZettleAdminController : BasePluginController
 {
     #region Fields

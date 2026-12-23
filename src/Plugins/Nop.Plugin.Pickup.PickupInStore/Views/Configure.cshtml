@@ -6,7 +6,7 @@
     Layout = "_ConfigurePlugin";
 }
 
-<form asp-controller="PickupInStore" asp-action="Configure" method="post" id="pickup-instore-form">
+<form asp-controller="PickupInStoreAdmin" asp-action="Configure" method="post" id="pickup-instore-form">
     <div class="cards-group">
         <div class="card card-default">
             <div class="card-body">
@@ -64,7 +64,7 @@
             </script>
 
             <div class="card-footer">
-                <button type="submit" id="btnAddNewOption" name="save" class="btn btn-primary" onclick="javascript:OpenWindow('@(Url.Action("Create", "PickupInStore",  new { btnId = "btnRefresh", formId = "pickup-instore-form" }))', 800, 800, true); return false;">@T("Plugins.Pickup.PickupInStore.AddNew")</button>
+                <button type="submit" id="btnAddNewOption" name="save" class="btn btn-primary" onclick="javascript:OpenWindow('@(Url.Action("Create", "PickupInStoreAdmin",  new { btnId = "btnRefresh", formId = "pickup-instore-form" }))', 800, 800, true); return false;">@T("Plugins.Pickup.PickupInStore.AddNew")</button>
 
                 <button id="btnRefresh" type="submit" name="save" class="btn btn-default" style="display: none"></button>
             </div>

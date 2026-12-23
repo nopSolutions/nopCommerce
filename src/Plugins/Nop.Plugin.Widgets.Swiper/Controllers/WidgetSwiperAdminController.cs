@@ -16,10 +16,11 @@ using Nop.Web.Framework.Mvc.Filters;
 
 namespace Nop.Plugin.Widgets.Swiper.Controllers;
 
-[AuthorizeAdmin]
 [Area(AreaNames.ADMIN)]
 [AutoValidateAntiforgeryToken]
-public class WidgetSwiperController : BasePluginController
+[ValidateIpAddress]
+[AuthorizeAdmin]
+public class WidgetSwiperAdminController : BasePluginController
 {
     #region Fields
 
@@ -33,7 +34,7 @@ public class WidgetSwiperController : BasePluginController
 
     #region Ctor
 
-    public WidgetSwiperController(ILocalizationService localizationService,
+    public WidgetSwiperAdminController(ILocalizationService localizationService,
         INotificationService notificationService,
         IPictureService pictureService,
         ISettingService settingService,

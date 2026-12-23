@@ -72,7 +72,7 @@
 </div>
 <div class="cards-group advanced-setting">
     
-    <form asp-controller="FixedOrByCountryStateZip" asp-action="Configure" method="post">
+    <form asp-controller="FixedOrByCountryStateZipAdmin" asp-action="Configure" method="post">
         <div class="card card-default">
             <div class="card-header">
                 @T("Plugins.Tax.FixedOrByCountryStateZip.AddRecordTitle")
@@ -180,7 +180,7 @@
                                         $.ajax({
                                             cache: false,
                                             type: "POST",
-                                            url: "@Url.Action("AddRateByCountryStateZip", "FixedOrByCountryStateZip")",
+                                            url: "@Url.Action("AddRateByCountryStateZip", "FixedOrByCountryStateZipAdmin")",
                                             data: postData,
                                             dataType: "json",
                                             success: function (data, textStatus, jqXHR) {
