@@ -121,9 +121,8 @@ public partial class RssFeed
     public string GetContent()
     {
         var document = new XDocument();
-        var root = new XElement(NopRssDefaults.RSS, new XAttribute("version", "2.0"));
-        var channel = new XElement(NopRssDefaults.Channel,
-            new XAttribute(XName.Get(AttributeExtension.Key.Name, AttributeExtension.Key.Namespace), AttributeExtension.Value));
+        var root = new XElement(NopRssDefaults.RSS, new XAttribute("version", "2.0"), new XAttribute(XName.Get(AttributeExtension.Key.Name, AttributeExtension.Key.Namespace), AttributeExtension.Value));
+        var channel = new XElement(NopRssDefaults.Channel);
 
         channel.Add(Title, Description, Link, LastBuildDate);
 
