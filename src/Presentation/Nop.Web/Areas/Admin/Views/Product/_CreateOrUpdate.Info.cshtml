@@ -10,11 +10,6 @@
     var stores = await storeService.GetAllStoresAsync();
     (Model as IAclSupportedModel).IsAdvancedSetting = !Model.ProductEditorSettingsModel.ACL;
 }
-    @* resources for product tags input *@
-    <script src="~/lib_npm/jquery-tageditor/jquery.caret.min.js"></script>
-    <script src="~/lib_npm/jquery-tageditor/jquery.tag-editor.min.js"></script>
-    <link rel="stylesheet" href="~/lib_npm/jquery-tageditor/jquery.tag-editor.css">
-
 
     <script asp-location="Footer">
     $(function() {

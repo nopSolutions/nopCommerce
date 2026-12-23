@@ -317,8 +317,10 @@ public partial class AdminMapperConfiguration : BaseMapperProfile
             .ForMember(model => model.LanguageName, options => options.Ignore())
             .ForMember(model => model.NotApprovedComments, options => options.Ignore())
             .ForMember(model => model.SeName, options => options.Ignore())
+            .ForMember(model => model.Tags, options => options.Ignore())
             .ForMember(model => model.InitialBlogTags, options => options.Ignore());
         CreateMap<BlogPostModel, BlogPost>()
+            .ForMember(entity => entity.Tags, options => options.Ignore())
             .ForMember(entity => entity.CreatedOnUtc, options => options.Ignore());
 
         CreateMap<BlogSettings, BlogSettingsModel>()

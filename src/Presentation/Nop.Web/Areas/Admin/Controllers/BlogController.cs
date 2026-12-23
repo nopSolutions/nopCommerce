@@ -155,6 +155,7 @@ public partial class BlogController : BaseAdminController
         if (ModelState.IsValid)
         {
             blogPost = model.ToEntity(blogPost);
+            blogPost.Tags = string.Join(",", model.Tags);
             await _blogService.UpdateBlogPostAsync(blogPost);
 
             //activity log

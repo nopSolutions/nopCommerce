@@ -169,21 +169,11 @@ public partial class BlogModelFactory : IBlogModelFactory
             model.IncludeInSitemap = true;
         }
 
-        var blogTags = await _blogService.GetAllBlogPostTagsAsync(0, 0, true);
-        var blogTagsSb = new StringBuilder();
-        blogTagsSb.Append("var initialBlogTags = [");
-        for (var i = 0; i < blogTags.Count; i++)
-        {
-            var tag = blogTags[i];
-            blogTagsSb.Append('\'');
-            blogTagsSb.Append(JavaScriptEncoder.Default.Encode(tag.Name));
-            blogTagsSb.Append('\'');
-            if (i != blogTags.Count - 1)
-                blogTagsSb.Append(',');
-        }
-        blogTagsSb.Append(']');
-
-        model.InitialBlogTags = blogTagsSb.ToString();
+        model.Tags = await _blogService.ParseTagsAsync(blogPost);
+        model.InitialBlogTags =  (await _blogService.GetAllBlogPostTagsAsync(0, 0, true))
+                .Select(bpt => new SelectListItem { 
+                    Text = JavaScriptEncoder.Default.Encode(bpt.Name), 
+                    Value = JavaScriptEncoder.Default.Encode(bpt.Name) }).ToList();
 
         //prepare available languages
         await _baseAdminModelFactory.PrepareLanguagesAsync(model.AvailableLanguages, false);
@@ -274,7 +264,7 @@ public partial class BlogModelFactory : IBlogModelFactory
                 //set title from linked blog post
                 commentModel.BlogPostTitle = (await _blogService.GetBlogPostByIdAsync(blogComment.BlogPostId))?.Title;
 
-                var commentCustomer = await _customerService.GetCustomerByIdAsync(blogComment.CustomerId ?? 0);
+                var commentCustomer = await _customerService.GetCustomerByIdAsync(blogComment?.CustomerId ?? 0);
                 commentModel.CustomerInfo = string.IsNullOrEmpty(commentCustomer?.Email)
                     ? await _localizationService.GetResourceAsync("Admin.Customers.Guest")
                     : commentCustomer.Email;

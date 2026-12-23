@@ -18,6 +18,8 @@ public partial record BlogPostModel : BaseNopEntityModel, IStoreMappingSupported
         AvailableLanguages = new List<SelectListItem>();
         SelectedStoreIds = new List<int>();
         AvailableStores = new List<SelectListItem>();
+        InitialBlogTags = new List<SelectListItem>();
+        Tags = new List<string>();
     }
 
     #endregion
@@ -48,9 +50,9 @@ public partial record BlogPostModel : BaseNopEntityModel, IStoreMappingSupported
     public bool AllowComments { get; set; }
 
     [NopResourceDisplayName("Admin.ContentManagement.Blog.BlogPosts.Fields.Tags")]
-    public string Tags { get; set; }
+    public IList<string> Tags { get; set; }
 
-    public string InitialBlogTags { get; set; }
+    public IList<SelectListItem> InitialBlogTags { get; set; }
 
     public int ApprovedComments { get; set; }
 

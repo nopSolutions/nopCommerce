@@ -18,7 +18,8 @@ public class LocalizationMigration : MigrationBase
 
         this.DeleteLocaleResources(new List<string>
         {
-            
+            //#8537
+            "Admin.ContentManagement.Blog.BlogPosts.Fields.Tags.NoDots",
         });
 
         #endregion

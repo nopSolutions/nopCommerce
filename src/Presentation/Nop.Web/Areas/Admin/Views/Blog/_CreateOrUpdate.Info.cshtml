@@ -1,26 +1,5 @@
 ﻿@model BlogPostModel
 
-@* resources for product tags input *@
-<link rel="stylesheet" href="~/lib_npm/jquery-tageditor/jquery.tag-editor.css" />
-<script src="~/lib_npm/jquery-tageditor/jquery.caret.min.js"></script>
-<script src="~/lib_npm/jquery-tageditor/jquery.tag-editor.min.js"></script>
-
-<script asp-location="Footer">
-    //tags
-    $(function() {
-        @Html.Raw(Model.InitialBlogTags)
-        $("#@Html.IdFor(model => model.Tags)").tagEditor({
-            autocomplete: {
-                delay: 0,
-                position: { collision: 'flip' },
-                source: initialBlogTags
-            },
-            delimiter: ',',
-            placeholder: '@T("Admin.ContentManagement.Blog.BlogPosts.Fields.Tags.Placeholder")'
-        });
-    });
-</script>
-
 <div class="card-body">
     <div class="form-group row" @(Model.AvailableLanguages.SelectionIsNotPossible() ? Html.Raw("style=\"display:none\"") : null)>
         <div class="col-md-3">
@@ -63,7 +42,8 @@
             <nop-label asp-for="Tags" />
         </div>
         <div class="col-md-9">
-            <nop-editor asp-for="Tags" />
+            <nop-select asp-for="Tags" asp-items="Model.InitialBlogTags" asp-multiple="true" 
+                placeholder="@T("Admin.ContentManagement.Blog.BlogPosts.Fields.Tags.Placeholder")" />
             <span asp-validation-for="Tags"></span>
         </div>
     </div>
