@@ -23,7 +23,6 @@ public partial class CustomerService : ICustomerService
     protected readonly CustomerSettings _customerSettings;
     protected readonly IGenericAttributeService _genericAttributeService;
     protected readonly IHtmlFormatter _htmlFormatter;
-    protected readonly INopDataProvider _dataProvider;
     protected readonly IRepository<Address> _customerAddressRepository;
     protected readonly IRepository<Customer> _customerRepository;
     protected readonly IRepository<CustomerAddressMapping> _customerAddressMappingRepository;
@@ -47,7 +46,6 @@ public partial class CustomerService : ICustomerService
     public CustomerService(CustomerSettings customerSettings,
         IGenericAttributeService genericAttributeService,
         IHtmlFormatter htmlFormatter,
-        INopDataProvider dataProvider,
         IRepository<Address> customerAddressRepository,
         IRepository<Customer> customerRepository,
         IRepository<CustomerAddressMapping> customerAddressMappingRepository,
@@ -67,7 +65,6 @@ public partial class CustomerService : ICustomerService
         _customerSettings = customerSettings;
         _genericAttributeService = genericAttributeService;
         _htmlFormatter = htmlFormatter;
-        _dataProvider = dataProvider;
         _customerAddressRepository = customerAddressRepository;
         _customerRepository = customerRepository;
         _customerAddressMappingRepository = customerAddressMappingRepository;
@@ -293,8 +290,7 @@ public partial class CustomerService : ICustomerService
         var customersWithCarts =
             from c in customers
             join item in items on c.Id equals item.CustomerId
-            //we change ordering for the MySQL engine to avoid problems with the ONLY_FULL_GROUP_BY server property that is set by default since the 5.7.5 version
-            orderby _dataProvider.ConfigurationName == "MySql" ? c.CreatedOnUtc : item.CreatedOnUtc descending
+            orderby item.CreatedOnUtc descending
             select c;
 
         return await customersWithCarts.Distinct().ToPagedListAsync(pageIndex, pageSize);
