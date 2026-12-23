@@ -71,6 +71,14 @@ public partial record OrderSettingsModel : BaseNopModel, ISettingsModel
     public bool DisableBillingAddressCheckoutStep { get; set; }
     public bool DisableBillingAddressCheckoutStep_OverrideForStore { get; set; }
 
+    [NopResourceDisplayName("Admin.Configuration.Settings.Order.DisableShippingCheckoutSteps")]
+    public bool DisableShippingCheckoutSteps { get; set; }
+    public bool DisableShippingCheckoutSteps_OverrideForStore { get; set; }
+
+    [NopResourceDisplayName("Admin.Configuration.Settings.Order.DisablePaymentCheckoutSteps")]
+    public bool DisablePaymentCheckoutSteps { get; set; }
+    public bool DisablePaymentCheckoutSteps_OverrideForStore { get; set; }
+
     [NopResourceDisplayName("Admin.Configuration.Settings.Order.DisableOrderCompletedPage")]
     public bool DisableOrderCompletedPage { get; set; }
     public bool DisableOrderCompletedPage_OverrideForStore { get; set; }

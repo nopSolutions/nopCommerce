@@ -20,7 +20,14 @@
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CheckoutCompletedTop, additionalData = Model })
         <div class="section order-completed">
             <h2 class="title">
-                @T("Checkout.YourOrderHasBeenSuccessfullyProcessed")
+                @if (Model.StoreWillContactCustomer)
+                {
+                    @T("Checkout.Completed.StoreWillContactYou")
+                }
+                else
+                {
+                    @T("Checkout.YourOrderHasBeenSuccessfullyProcessed")
+                }
             </h2>
             <div class="details">
                 <div class="order-number">

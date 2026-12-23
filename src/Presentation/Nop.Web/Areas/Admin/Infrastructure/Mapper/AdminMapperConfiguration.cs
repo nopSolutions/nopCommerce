@@ -1325,6 +1325,8 @@ public partial class AdminMapperConfiguration : BaseMapperProfile
             .ForMember(model => model.CustomOrderNumberMask_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.DeleteGiftCardUsageHistory_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.DisableBillingAddressCheckoutStep_OverrideForStore, options => options.Ignore())
+            .ForMember(model => model.DisableShippingCheckoutSteps_OverrideForStore, options => options.Ignore())
+            .ForMember(model => model.DisablePaymentCheckoutSteps_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.DisableOrderCompletedPage_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.DisplayPickupInStoreOnShippingMethodPage_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.ExportWithProducts_OverrideForStore, options => options.Ignore())

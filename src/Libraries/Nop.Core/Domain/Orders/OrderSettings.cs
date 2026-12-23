@@ -69,6 +69,16 @@ public partial class OrderSettings : ISettings
     public bool DisableBillingAddressCheckoutStep { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the shipping steps should be skipped: orders don't require shipping (Antares customization)
+    /// </summary>
+    public bool DisableShippingCheckoutSteps { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the payment steps should be skipped: orders are placed with a pending payment (Antares customization)
+    /// </summary>
+    public bool DisablePaymentCheckoutSteps { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether "Order completed" page should be skipped
     /// </summary>
     public bool DisableOrderCompletedPage { get; set; }

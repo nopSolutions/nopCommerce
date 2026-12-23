@@ -635,6 +635,8 @@ public partial class CheckoutModelFactory : ICheckoutModelFactory
         {
             OrderId = order.Id,
             OnePageCheckoutEnabled = _orderSettings.OnePageCheckoutEnabled,
+            //Antares: payment and delivery are arranged with the customer after the order is placed
+            StoreWillContactCustomer = _orderSettings.DisablePaymentCheckoutSteps || _orderSettings.DisableShippingCheckoutSteps,
             CustomOrderNumber = order.CustomOrderNumber
         };
 
@@ -673,7 +675,10 @@ public partial class CheckoutModelFactory : ICheckoutModelFactory
         var model = new OnePageCheckoutModel
         {
             ShippingRequired = await _shoppingCartService.ShoppingCartRequiresShippingAsync(cart),
-            DisableBillingAddressCheckoutStep = _orderSettings.DisableBillingAddressCheckoutStep && (await _customerService.GetAddressesByCustomerIdAsync(customer.Id)).Any(),
+            //Antares: registered customers without an address are billed to their account data, so they skip the step too
+            DisableBillingAddressCheckoutStep = _orderSettings.DisableBillingAddressCheckoutStep &&
+                (!await _customerService.IsGuestAsync(customer) || (await _customerService.GetAddressesByCustomerIdAsync(customer.Id)).Any()),
+            DisablePaymentCheckoutSteps = _orderSettings.DisablePaymentCheckoutSteps,
             DisplayCaptcha = await _customerService.IsGuestAsync(await _customerService.GetShoppingCartCustomerAsync(cart)) && _captchaSettings.Enabled && _captchaSettings.ShowOnCheckoutPageForGuests,
             IsReCaptchaV3 = _captchaSettings.CaptchaType == CaptchaType.ReCaptchaV3,
             ReCaptchaPublicKey = _captchaSettings.ReCaptchaPublicKey

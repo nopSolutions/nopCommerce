@@ -1424,8 +1424,8 @@ public partial class OrderProcessingService : IOrderProcessingService
                 processPaymentResult = await _paymentService.ProcessPaymentAsync(processPaymentRequest);
         }
         else
-            //payment is not required
-            processPaymentResult = new ProcessPaymentResult { NewPaymentStatus = PaymentStatus.Paid };
+            //payment is not required (Antares: or not taken yet, then it stays pending until the store owner marks the order as paid)
+            processPaymentResult = new ProcessPaymentResult { NewPaymentStatus = _orderSettings.DisablePaymentCheckoutSteps ? PaymentStatus.Pending : PaymentStatus.Paid };
         return processPaymentResult;
     }
 
@@ -3243,6 +3243,10 @@ public partial class OrderProcessingService : IOrderProcessingService
         ArgumentNullException.ThrowIfNull(cart);
 
         var result = true;
+
+        //Antares: payment is not taken yet, orders are placed with a pending payment
+        if (_orderSettings.DisablePaymentCheckoutSteps)
+            return false;
 
         //check whether order total equals zero
         var shoppingCartTotalBase = (await _orderTotalCalculationService.GetShoppingCartTotalAsync(cart, useRewardPoints: useRewardPoints, usePaymentMethodAdditionalFee: false)).shoppingCartTotal;

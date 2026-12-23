@@ -8939,6 +8939,18 @@
   <LocaleResource Name="Admin.Configuration.Settings.Order.DisableOrderCompletedPage.Hint">
     <Value>When disabled, customers will be automatically redirected to the order details page.</Value>
   </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Order.DisablePaymentCheckoutSteps">
+    <Value>Disable payment steps</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Order.DisablePaymentCheckoutSteps.Hint">
+    <Value>Check to place orders without taking a payment: the "Payment method" and "Payment information" steps are skipped during checkout and the order payment stays pending until it's marked as paid.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Order.DisableShippingCheckoutSteps">
+    <Value>Disable shipping steps</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Order.DisableShippingCheckoutSteps.Hint">
+    <Value>Check to place orders without shipping: the "Shipping address" and "Shipping method" steps are skipped during checkout.</Value>
+  </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Order.DisplayPickupInStoreOnShippingMethodPage">
     <Value>Display "Pickup in store" on "Shipping method" page</Value>
   </LocaleResource>
@@ -17574,6 +17586,9 @@
   </LocaleResource>
   <LocaleResource Name="Checkout.Button">
     <Value>Checkout</Value>
+  </LocaleResource>
+  <LocaleResource Name="Checkout.Completed.StoreWillContactYou">
+    <Value>Thank you for your order! Antares will contact you soon to arrange payment and delivery.</Value>
   </LocaleResource>
   <LocaleResource Name="Checkout.ConfirmButton">
     <Value>Confirm</Value>

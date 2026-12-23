@@ -265,6 +265,50 @@ public partial class CheckoutController : BasePublicController
         return string.Empty;
     }
 
+    /// <summary>
+    /// Gets the customer address built from the account data (name, email, company...), creating it if necessary;
+    /// it's used as the billing address when the billing address step is skipped (Antares customization)
+    /// </summary>
+    /// <param name="customer">The customer</param>
+    /// <returns>
+    /// A task that represents the asynchronous operation
+    /// The task result contains the address
+    /// </returns>
+    protected virtual async Task<Address> GetOrCreateAccountAddressAsync(Customer customer)
+    {
+        var address = new Address
+        {
+            FirstName = customer.FirstName,
+            LastName = customer.LastName,
+            Email = customer.Email,
+            Company = customer.Company,
+            PhoneNumber = customer.Phone,
+            Address1 = customer.StreetAddress,
+            Address2 = customer.StreetAddress2,
+            City = customer.City,
+            County = customer.County,
+            ZipPostalCode = customer.ZipPostalCode,
+            CountryId = customer.CountryId > 0 ? customer.CountryId : null,
+            StateProvinceId = customer.StateProvinceId > 0 ? customer.StateProvinceId : null,
+            CreatedOnUtc = DateTime.UtcNow
+        };
+
+        //try to find an address with the same values (don't duplicate records)
+        var existingAddress = _addressService.FindAddress((await _customerService.GetAddressesByCustomerIdAsync(customer.Id)).ToList(),
+            address.FirstName, address.LastName, address.PhoneNumber,
+            address.Email, address.FaxNumber, address.Company,
+            address.Address1, address.Address2, address.City,
+            address.County, address.StateProvinceId, address.ZipPostalCode,
+            address.CountryId, address.CustomAttributes);
+        if (existingAddress != null)
+            return existingAddress;
+
+        await _addressService.InsertAddressAsync(address);
+        await _customerService.InsertCustomerAddressAsync(customer, address);
+
+        return address;
+    }
+
     protected virtual async Task<JsonResult> EditAddressAsync(AddressModel addressModel, IFormCollection form, Func<Customer, IList<ShoppingCartItem>, Address, Task<JsonResult>> getResult)
     {
         try
@@ -1538,6 +1582,10 @@ public partial class CheckoutController : BasePublicController
                 throw new Exception("Anonymous checkout is not allowed");
 
             _ = int.TryParse(form["billing_address_id"], out var billingAddressId);
+
+            //Antares: the billing address step is skipped, registered customers are billed to their account data
+            if (billingAddressId == 0 && _orderSettings.DisableBillingAddressCheckoutStep && !await _customerService.IsGuestAsync(customer))
+                billingAddressId = (await GetOrCreateAccountAddressAsync(customer)).Id;
 
             if (billingAddressId > 0)
             {

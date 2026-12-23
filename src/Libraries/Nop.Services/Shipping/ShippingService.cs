@@ -37,6 +37,7 @@ public partial class ShippingService : IShippingService
     protected readonly IStateProvinceService _stateProvinceService;
     protected readonly IStoreContext _storeContext;
     protected readonly IWarehouseService _warehouseService;
+    protected readonly OrderSettings _orderSettings;
     protected readonly ShippingSettings _shippingSettings;
     protected readonly ShoppingCartSettings _shoppingCartSettings;
 
@@ -59,6 +60,7 @@ public partial class ShippingService : IShippingService
         IStateProvinceService stateProvinceService,
         IStoreContext storeContext,
         IWarehouseService warehouseService,
+        OrderSettings orderSettings,
         ShippingSettings shippingSettings,
         ShoppingCartSettings shoppingCartSettings)
     {
@@ -77,6 +79,7 @@ public partial class ShippingService : IShippingService
         _stateProvinceService = stateProvinceService;
         _storeContext = storeContext;
         _warehouseService = warehouseService;
+        _orderSettings = orderSettings;
         _shippingSettings = shippingSettings;
         _shoppingCartSettings = shoppingCartSettings;
     }
@@ -680,6 +683,10 @@ public partial class ShippingService : IShippingService
     /// </returns>
     public virtual async Task<bool> IsShipEnabledAsync(ShoppingCartItem shoppingCartItem)
     {
+        //Antares: shipping is not offered yet, so no item requires it (and the shipping total is zero)
+        if (_orderSettings.DisableShippingCheckoutSteps)
+            return false;
+
         //whether the product requires shipping
         if (shoppingCartItem.ProductId != 0 && (await _productService.GetProductByIdAsync(shoppingCartItem.ProductId))?.IsShipEnabled == true)
             return true;

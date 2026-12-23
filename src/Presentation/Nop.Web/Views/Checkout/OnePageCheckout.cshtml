@@ -37,6 +37,10 @@
         paymentInfoStepNumber--;
         confirmOrderStepNumber--;
     }
+    if (Model.DisablePaymentCheckoutSteps)
+    {
+        confirmOrderStepNumber = confirmOrderStepNumber - 2;
+    }
 }
 
 <script src="~/js/public.accordion.js" asp-location="Footer"></script>
@@ -143,6 +147,9 @@
                     </div>
                 </li>
             }
+            @*Antares: payment steps are hidden while payments are not taken (orders are placed with a pending payment)*@
+            @if (!Model.DisablePaymentCheckoutSteps)
+            {
             <li id="opc-payment_method" class="tab-section">
                 <div class="step-title">
                     <span class="number">@paymentMethodStepNumber</span>
@@ -193,6 +200,7 @@
                     </div>
                 </div>
             </li>
+            }
             <li id="opc-confirm_order" class="tab-section">
                 <div class="step-title">
                     <span class="number">@confirmOrderStepNumber</span>
