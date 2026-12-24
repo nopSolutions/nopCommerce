@@ -556,7 +556,7 @@ public class ZettleService
             .ToListAsync();
         var imagesToUpload = recordsWithImages.Select(record => new CreateImageRequest
         {
-            ImageFormat = record.Format?.ToUpper().Replace("JPG", "JPEG"),
+            ImageFormat = record.Format?.ToUpperInvariant().Replace("JPG", "JPEG"),
             ImageUrl = record.Url
         }).ToList();
 

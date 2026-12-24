@@ -326,7 +326,7 @@ public partial class CommonHelper
         if (string.IsNullOrEmpty(str))
             return string.Empty;
 
-        var tempString = str.ToLower().Replace("_", " ");
+        var tempString = str.ToLowerInvariant().Replace("_", " ");
 
         return CultureInfo.InvariantCulture.TextInfo
             .ToTitleCase(tempString)
@@ -384,7 +384,7 @@ public partial class CommonHelper
 
         for (var i = m.Count - 1; i >= 0; i--)
         {
-            var tag = text[(m[i].Index + 1)..(m[i].Index + m[i].Length)].Trim().ToLower();
+            var tag = text[(m[i].Index + 1)..(m[i].Index + m[i].Length)].Trim().ToLowerInvariant();
 
             if (!IsValidTag(tag))
                 text = text.Remove(m[i].Index, m[i].Length);
