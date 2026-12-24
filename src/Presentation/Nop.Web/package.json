@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "7.3.1",
+    "@tarekraafat/autocomplete.js": "10.2.11",
     "admin-lte": "4.9.1",
     "bootstrap": "5.3.8",
     "bootstrap-icons": "1.11.3",
@@ -49,7 +50,6 @@
     "overlayscrollbars": "2.16.0",
     "select2": "4.1.0",
     "summernote": "^0.9.1",
-    "swiper": "14.2.0",
-    "typeahead.js": "^0.11.1"
+    "swiper": "14.2.0"
   }
 }

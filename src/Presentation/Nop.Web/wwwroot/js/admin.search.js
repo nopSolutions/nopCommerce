@@ -1,104 +1,139 @@
 ﻿var Admin = Admin || {};
 
 Admin.Search = (function () {
-    var itemTemplate = function (data) {
-        var path = function () {
-            if (data.grandParent) {
-                return $("<p/>").text([data.grandParent, data.parent].join(" > ")).html();
-            }
-            else {
-                return data.parent;
-            }
-        };
-        var result = '<div id="user-selection">' +
-            "<h5>" + data.title + "</h5>";
-        if (path()) {
-            result = result + path();
-        }
-        result = result + "</div>";
-        return result;
+    var getText = function (value) {
+        var element = document.createElement("span");
+        element.innerHTML = value || "";
+        return element.textContent || "";
     };
 
-    var substringMatcher = function (enumerate) {
-        var byRateAndTitle = function (a, b) {
-            if (a.rate < b.rate)
-                return 1;
-            if (a.rate > b.rate)
-                return -1;
-            if (a.title < b.title)
-                return -1;
-            if (a.title > b.title)
-                return 1;
-            return 0;
-        };
+    var appendHighlightedText = function (element, text, query) {
+        var matchIndex = text.toLowerCase().indexOf(query.toLowerCase());
+        if (matchIndex < 0) {
+            element.textContent = text;
+            return;
+        }
 
-        return function findMatches(q, cb) {
+        element.appendChild(document.createTextNode(text.substring(0, matchIndex)));
+        var match = document.createElement("mark");
+        match.textContent = text.substring(matchIndex, matchIndex + query.length);
+        element.appendChild(match);
+        element.appendChild(document.createTextNode(text.substring(matchIndex + query.length)));
+    };
 
-            var matches = [];
+    var getMatchRate = function (query, item) {
+        var searchText = query.toLowerCase();
+        if (getText(item.title).toLowerCase().includes(searchText)) {
+            return 10;
+        }
+        if (item.node && String(item.node).toLowerCase().includes(searchText)) {
+            return 5;
+        }
+        if (item.root && String(item.root).toLowerCase().includes(searchText)) {
+            return 1;
+        }
+        return 0;
+    };
 
-            var substrRegex = new RegExp(q, "i");
+    var byRateAndTitle = function (a, b) {
+        if (a._searchRate !== b._searchRate) {
+            return b._searchRate - a._searchRate;
+        }
+        if (a.title < b.title) {
+            return -1;
+        }
+        if (a.title > b.title) {
+            return 1;
+        }
+        return 0;
+    };
 
-            enumerate(function (item) {
+    var renderSuggestion = function (element, result, query) {
+        var item = result.value;
+        var selection = document.createElement("div");
+        selection.className = "admin-search-selection";
 
-                var rate = item.rate || 0;
-                var missKeyword = false;
+        var title = document.createElement("h5");
+        appendHighlightedText(title, getText(item.title), query);
+        selection.appendChild(title);
 
-                if (item.link == "#") {
-                  missKeyword = true;
-                }
-                else if (substrRegex.test(item.title)) {
-                    rate += 10;
-                }
-                else if (item.node && substrRegex.test(item.node)) {
-                    rate += 5;
-                }
-                else if (substrRegex.test(item.root)) {
-                    rate += 1;
-                } else {
-                    missKeyword = true;
-                }
+        var path = item.grandParent ? [item.grandParent, item.parent].join(" > ") : item.parent;
+        if (path) {
+            var pathElement = document.createElement("p");
+            pathElement.textContent = getText(path);
+            selection.appendChild(pathElement);
+        }
 
-                item.rate = rate;
-
-                if (!missKeyword) {
-                    matches.push(item);
-                }
-            });
-
-            matches.sort(byRateAndTitle);
-            cb(matches);
-        };
+        element.appendChild(selection);
     };
 
     return {
         init: function () {
             Admin.Navigation.initOnce();
 
-            var $input = $(".admin-search-box");
-            $input.blur(function (e) { e.preventDefault(); e.stopPropagation(); });
-            $input.typeahead({ minLength: 2, highlight: true, hint: false },
-            {
-                name: "pages",
-                displayKey: "name",
-                templates: {
-                    empty: [
-                            '<div class="empty-message">',
-                              "NO RESULTS",
-                            "</div>"
-                    ].join("\n"),
-                    suggestion: itemTemplate
+            var input = document.querySelector(".admin-search-box");
+            if (!input) {
+                return;
+            }
+
+            new autoComplete({
+                selector: ".admin-search-box",
+                threshold: 2,
+                data: {
+                    src: function (query) {
+                        var matches = [];
+                        Admin.Navigation.enumerate(function (item) {
+                            if (item.link === "#") {
+                                return;
+                            }
+
+                            var rate = getMatchRate(query, item);
+                            if (rate) {
+                                matches.push(Object.assign({}, item, {
+                                    _searchRate: (Number(item.rate) || 0) + rate
+                                }));
+                            }
+                        });
+                        return matches;
+                    },
+                    filter: function (results) {
+                        return results.sort(function (a, b) {
+                            return byRateAndTitle(a.value, b.value);
+                        });
+                    }
                 },
-                source: substringMatcher(Admin.Navigation.enumerate),
-                limit: 10
-            });
-
-            var navigateTo = function (item) {
-                $input.typeahead("val", "");
-                Admin.Navigation.open(item.link);
-            };
-
-            $input.on("typeahead:selected", function (e, item) {
-                navigateTo(item);
+                searchEngine: function () {
+                    return true;
+                },
+                resultsList: {
+                    maxResults: 10,
+                    noResults: true,
+                    class: "admin-search-results",
+                    element: function (list, data) {
+                        if (!data.results.length) {
+                            var empty = document.createElement("li");
+                            empty.className = "admin-search-empty";
+                            empty.textContent = "NO RESULTS";
+                            list.appendChild(empty);
+                        }
+                    }
+                },
+                resultItem: {
+                    class: "admin-search-suggestion",
+                    element: function (element, result) {
+                        element.textContent = "";
+                        renderSuggestion(element, result, input.value);
+                    }
+                },
+                events: {
+                    input: {
+                        selection: function (event) {
+                            var item = event.detail.selection.value;
+                            input.value = "";
+                            Admin.Navigation.open(item.link);
+                        }
+                    }
+                }
             });
         }
     };
