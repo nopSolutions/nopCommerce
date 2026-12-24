@@ -70,8 +70,8 @@ public static class HtmlExtensions
         selectedTabInput.Attributes.Add("value", tabNameToSelect);
         tabStrip.AppendLine(await selectedTabInput.RenderHtmlContentAsync());
 
-        tabStrip.AppendLine($"<div class=\"card card-primary card-outline card-outline-tabs\">");
-        tabStrip.AppendLine($"<div class=\"card-header p-0 pt-1 border-bottom-0\">");
+        tabStrip.AppendLine("<div class=\"card card-primary card-outline card-outline-tabs\">");
+        tabStrip.AppendLine("<div class=\"card-header p-0 pt-1 border-bottom-0\">");
 
         tabStrip.AppendLine("<ul class=\"nav nav-tabs\" id=\"custom-content-above-tab\" role=\"tablist\" >");
 
@@ -80,11 +80,13 @@ public static class HtmlExtensions
         var allTabNames = helper.ViewData.Model.Locales.Select(l => $"{name}-{l.LanguageId}-tab").Append(standardTabName);
         var standardTabSelected = string.IsNullOrEmpty(tabNameToSelect) || !allTabNames.Contains(tabNameToSelect) || standardTabName == tabNameToSelect;
 
-        tabStrip.AppendLine(string.Format("<li class=\"nav-item\">"));
+        tabStrip.AppendLine("<li class=\"nav-item\">");
+
         if (standardTabSelected)
             tabStrip.AppendLine($"<a class=\"nav-link active\" data-tab-name=\"{standardTabName}\" href=\"#{standardTabName}\" data-bs-toggle=\"pill\" role=\"tab\" aria-selected=\"false\">{await localizationService.GetResourceAsync("Admin.Common.Standard")}</a>");
         else
             tabStrip.AppendLine($"<a class=\"nav-link\" data-tab-name=\"{standardTabName}\" href=\"#{standardTabName}\" data-bs-toggle=\"pill\" role=\"tab\" aria-selected=\"false\">{await localizationService.GetResourceAsync("Admin.Common.Standard")}</a>");
+
         tabStrip.AppendLine("</li>");
 
         foreach (var locale in helper.ViewData.Model.Locales)
@@ -94,20 +96,21 @@ public static class HtmlExtensions
                 ?? throw new Exception("Language cannot be loaded");
 
             var localizedTabName = $"{name}-{language.Id}-tab";
-            tabStrip.AppendLine(string.Format("<li class=\"nav-item\">"));
+            tabStrip.AppendLine("<li class=\"nav-item\">");
             var iconUrl = helper.ViewContext.HttpContext.Request.PathBase + "/images/flags/" + language.FlagImageFileName;
             var active = localizedTabName == tabNameToSelect ? "active" : null;
             tabStrip.AppendLine($"<a class=\"nav-link {active}\" data-tab-name=\"{localizedTabName}\" href=\"#{localizedTabName}\" data-bs-toggle=\"pill\" role=\"tab\" aria-selected=\"false\"><img alt='' src='{iconUrl}'>{WebUtility.HtmlEncode(language.Name)}</a>");
 
             tabStrip.AppendLine("</li>");
         }
+
         tabStrip.AppendLine("</ul>");
         tabStrip.AppendLine("</div>");
         tabStrip.AppendLine("<div class=\"card-body\">");
 
         //default tab
         tabStrip.AppendLine("<div class=\"tab-content\" id=\"custom-content-above-tabContent\">");
-        tabStrip.AppendLine(string.Format("<div class=\"tab-pane fade{0}\" id=\"{1}\" role=\"tabpanel\">", standardTabSelected ? " show active" : null, standardTabName));
+        tabStrip.AppendLine($"<div class=\"tab-pane fade{(standardTabSelected ? " show active" : null)}\" id=\"{standardTabName}\" role=\"tabpanel\">");
         tabStrip.AppendLine(await standardTemplate(helper.ViewData.Model).RenderHtmlContentAsync());
         tabStrip.AppendLine("</div>");
 
@@ -118,10 +121,11 @@ public static class HtmlExtensions
                 ?? throw new Exception("Language cannot be loaded");
 
             var localizedTabName = $"{name}-{language.Id}-tab";
-            tabStrip.AppendLine(string.Format("<div class=\"tab-pane fade{0}\" id=\"{1}\" role=\"tabpanel\">", localizedTabName == tabNameToSelect ? " show active" : null, localizedTabName));
+            tabStrip.AppendLine($"<div class=\"tab-pane fade{(localizedTabName == tabNameToSelect ? " show active" : null)}\" id=\"{localizedTabName}\" role=\"tabpanel\">");
             tabStrip.AppendLine(await localizedTemplate(i).RenderHtmlContentAsync());
             tabStrip.AppendLine("</div>");
         }
+
         tabStrip.AppendLine("</div>");
         tabStrip.AppendLine("</div>");
         tabStrip.AppendLine("</div>");
@@ -142,11 +146,11 @@ public static class HtmlExtensions
         var cardName = string.Empty;
         const string dataKey = "nop.selected-card-name";
 
-        if (helper.ViewData.ContainsKey(dataKey))
-            cardName = helper.ViewData[dataKey].ToString();
+        if (helper.ViewData.TryGetValue(dataKey, out var value))
+            cardName = value?.ToString();
 
-        if (helper.ViewContext.TempData.TryGetValue(dataKey, out var value))
-            cardName = value.ToString();
+        if (helper.ViewContext.TempData.TryGetValue(dataKey, out value))
+            cardName = value?.ToString();
 
         return cardName;
     }
@@ -163,18 +167,19 @@ public static class HtmlExtensions
         //"SaveSelectedTab" method of \Area\Admin\Controllers\BaseAdminController.cs
         var tabName = string.Empty;
         var dataKey = "nop.selected-tab-name";
+        
         if (!string.IsNullOrEmpty(dataKeyPrefix))
             dataKey += $"-{dataKeyPrefix}";
 
-        if (helper.ViewData.ContainsKey(dataKey))
-            tabName = helper.ViewData[dataKey].ToString();
+        if (helper.ViewData.TryGetValue(dataKey, out var value))
+            tabName = value?.ToString();
 
-        if (helper.ViewContext.TempData.TryGetValue(dataKey, out var value))
-            tabName = value.ToString();
+        if (helper.ViewContext.TempData.TryGetValue(dataKey, out value))
+            tabName = value?.ToString();
 
         return tabName;
     }
-    
+
     #endregion
 
     #region Common extensions
@@ -191,6 +196,7 @@ public static class HtmlExtensions
     {
         await using var writer = new StringWriter();
         htmlContent.WriteTo(writer, HtmlEncoder.Default);
+
         return writer.ToString();
     }
 
