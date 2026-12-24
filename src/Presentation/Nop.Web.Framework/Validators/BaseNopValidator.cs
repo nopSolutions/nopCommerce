@@ -1,5 +1,6 @@
 ﻿using System.Linq.Dynamic.Core;
 using FluentValidation;
+using FluentValidation.Results;
 using Nop.Core;
 using Nop.Core.Infrastructure;
 using Nop.Data.Mapping;
@@ -13,7 +14,14 @@ namespace Nop.Web.Framework.Validators;
 /// <typeparam name="TModel">Type of model being validated</typeparam>
 public abstract partial class BaseNopValidator<TModel> : AbstractValidator<TModel> where TModel : class
 {
+    private bool _isInitialized;
+
     #region Utilities
+
+    protected virtual Task InitialAsync()
+    {
+        return Task.CompletedTask;
+    }
 
     /// <summary>
     /// Sets validation rule(s) to appropriate database model
@@ -101,4 +109,26 @@ public abstract partial class BaseNopValidator<TModel> : AbstractValidator<TMode
     }
 
     #endregion
+
+    public override async Task<ValidationResult> ValidateAsync(ValidationContext<TModel> context, CancellationToken cancellation = new CancellationToken())
+    {
+        if (_isInitialized) 
+            return await base.ValidateAsync(context, cancellation);
+        
+        await InitialAsync();
+        _isInitialized = true;
+        
+        return await base.ValidateAsync(context, cancellation);
+    }
+
+    public override ValidationResult Validate(ValidationContext<TModel> context)
+    {
+        if (_isInitialized)
+            return base.Validate(context);
+
+        InitialAsync().Wait();
+        _isInitialized = true;
+
+        return base.Validate(context);
+    }
 }
