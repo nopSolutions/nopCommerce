@@ -1,4 +1,6 @@
 ﻿using AwesomeAssertions;
+using Nop.Core.Domain.Localization;
+using Nop.Services.Configuration;
 using Nop.Services.Seo;
 using NUnit.Framework;
 
@@ -63,5 +65,30 @@ public class SeoExtensionsTests : ServiceTest
         seName.Should().Be("testтест");
         seName = await _urlRecordService.GetSeNameAsync("testтест", false, false);
         seName.Should().Be("test");
+    }
+
+    [Test]
+    [SetCulture("tr-TR")]
+    public async Task CanFindUpperCaseSlugRegardlessOfCurrentCulture()
+    {
+        var settingService = GetService<ISettingService>();
+        var localizationSettings = GetService<LocalizationSettings>();
+        var loadAllUrlRecordsOnStartup = localizationSettings.LoadAllUrlRecordsOnStartup;
+        localizationSettings.LoadAllUrlRecordsOnStartup = true;
+        await settingService.SaveSettingAsync(localizationSettings);
+        try
+        {
+            var urlRecordService = GetService<IUrlRecordService>();
+            var existingRecord = (await urlRecordService.GetAllUrlRecordsAsync()).First(record => record.Slug.Contains('i'));
+
+            var urlRecord = await urlRecordService.GetBySlugAsync(existingRecord.Slug.ToUpperInvariant());
+            urlRecord.Should().NotBeNull();
+            urlRecord.Slug.Should().Be(existingRecord.Slug);
+        }
+        finally
+        {
+            localizationSettings.LoadAllUrlRecordsOnStartup = loadAllUrlRecordsOnStartup;
+            await settingService.SaveSettingAsync(localizationSettings);
+        }
     }
 }

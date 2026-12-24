@@ -36,6 +36,17 @@ public class PictureServiceFileDescriptorTests : ServiceTest
     }
 
     [Test]
+    [SetCulture("tr-TR")]
+    [TestCase(".GIF", "image/gif")]
+    [TestCase(".JFIF", "image/jpeg")]
+    [TestCase(".TIF", "image/tiff")]
+    [TestCase(".TIFF", "image/tiff")]
+    public void GetPictureContentTypeByFileExtension_DoesNotDependOnCurrentCulture(string extension, string contentType)
+    {
+        _pictureService.GetPictureContentTypeByFileExtension(extension).Should().Be(contentType);
+    }
+
+    [Test]
     public async Task GetDefaultPictureUrlAsync_DoesNotLeakFileDescriptors()
     {
         if (!OperatingSystem.IsLinux() && !OperatingSystem.IsMacOS())
