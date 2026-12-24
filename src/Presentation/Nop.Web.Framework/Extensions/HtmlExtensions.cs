@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Nop.Core.Infrastructure;
 using Nop.Services.Localization;
 using Nop.Services.Stores;
-using Nop.Web.Framework.Events;
 using Nop.Web.Framework.Models;
 
 namespace Nop.Web.Framework.Extensions;
@@ -175,75 +174,7 @@ public static class HtmlExtensions
 
         return tabName;
     }
-
-    /// <summary>
-    /// Add a tab to TabStrip
-    /// </summary>
-    /// <param name="eventMessage">AdminTabStripCreated</param>
-    /// <param name="tabId">Tab Id</param>
-    /// <param name="tabName">Tab name</param>
-    /// <param name="url">url</param>
-    /// <returns>Html content of new Tab</returns>
-    public static IHtmlContent TabContentByURL(this AdminTabStripCreated eventMessage, string tabId, string tabName, string url)
-    {
-        return new HtmlString($@"
-                <script>
-                    $(function() {{
-                        $('<li><a data-tab-name='{tabId}' data-bs-toggle='tab' href='#{tabId}'>{tabName}</a></li>').appendTo('#{eventMessage.TabStripName} .nav-tabs:first');
-                        $.get('{url}', function(result) {{
-                            $(`<div class='tab-pane' id='{tabId}'>` + result + `</div>`).appendTo('#{eventMessage.TabStripName} .tab-content:first');
-                        }});
-                    }});
-                </script>");
-    }
-
-    /// <summary>
-    /// Add a tab to TabStrip
-    /// </summary>
-    /// <param name="eventMessage">AdminTabStripCreated</param>
-    /// <param name="tabId">Tab Id</param>
-    /// <param name="tabName">Tab name</param>
-    /// <param name="contentModel">Content model</param>
-    /// <returns>Html content of new Tab</returns>
-    public static IHtmlContent TabContentByModel(this AdminTabStripCreated eventMessage, string tabId, string tabName, string contentModel)
-    {
-        return new HtmlString($@"
-                <script>
-                    $(function() {{
-                        $(`<li><a data-tab-name='{tabId}' data-bs-toggle='tab' href='#{tabId}'>{tabName}</a></li>`).appendTo('#{eventMessage.TabStripName} .nav-tabs:first');
-                        $(`<div class='tab-pane' id='{tabId}'>{contentModel}</div>`).appendTo('#{eventMessage.TabStripName} .tab-content:first');
-                    }});
-                </script>");
-    }
-
-    #region Form fields
-
-    /// <summary>
-    /// Generate hint control
-    /// </summary>
-    /// <param name="helper">HTML helper</param>
-    /// <param name="value">TexHint text</param>
-    /// <returns>
-    /// A task that represents the asynchronous operation
-    /// The task result contains the result
-    /// </returns>
-    public static async Task<IHtmlContent> HintAsync(this IHtmlHelper helper, string value)
-    {
-        //create tag builder
-        var builder = new TagBuilder("div");
-        builder.MergeAttribute("title", value);
-        builder.MergeAttribute("class", "ico-help");
-        builder.MergeAttribute("data-bs-toggle", "tooltip");
-        var icon = new StringBuilder();
-        icon.Append("<i class='fas fa-circle-question'></i>");
-        builder.InnerHtml.AppendHtml(icon.ToString());
-
-        //render tag
-        return new HtmlString(await builder.RenderHtmlContentAsync());
-    }
-
-    #endregion
-
+    
     #endregion
 
     #region Common extensions
