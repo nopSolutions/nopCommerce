@@ -1902,61 +1902,6 @@ span.grid-report-item.red    { background-color: #dd4b39; color: #fff; }
   transition: all 0.3s ease-in 0s;
 }
 
-/* bootstrap touchspin */
-.bootstrap-touchspin {
-  max-width: 300px;
-  width: 100%;
-}
-
-.bootstrap-touchspin input {
-  height: auto;
-  display: table-cell !important;
-  min-height: 34px;
-}
-
-.bootstrap-touchspin-postfix {
-  border-inline-start: none;
-}
-
-.input-group-btn-vertical {
-  top: 0;
-}
-
-.bootstrap-touchspin .input-group-btn-vertical i {
-  inset-inline-start: 6px;
-}
-
-.input-group-addon.bootstrap-touchspin-postfix {
-  background-color: #eee;
-  height: 34px;
-  padding-inline-end: 30px;
-}
-
-.bootstrap-touchspin .input-group-btn-vertical > .btn {
-  background: #fff;
-  border-color: #d2d6de;
-  border-radius: 0;
-  height: 18px;
-  font-size: 0;
-  padding-inline-end: 14px;
-  padding-inline-start: 6px;
-  margin-top: 1px;
-  margin-bottom: 1px;
-}
-
-.bootstrap-touchspin .input-group-btn-vertical > .btn:before {
-  font-size: 14px;
-}
-
-.bootstrap-touchspin .input-group-btn-vertical > .btn:hover {
-  border-color: #afafaf;
-}
-
-.bootstrap-touchspin .input-group-btn-vertical .bootstrap-touchspin-down {
-  margin-top: 14px;
-  height: 17px;
-}
-
 /* THROBBER */
 .throbber-header {
   font-size: 145%;
