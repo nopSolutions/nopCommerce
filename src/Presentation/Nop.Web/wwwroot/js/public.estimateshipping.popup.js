@@ -21,7 +21,8 @@
       jqXHR: false,
       displayErrors: false,
       delayTimer: false,
-      selectedShippingOption: false
+      selectedShippingOption: false,
+      isOpen: false
     },
 
     init: function () {
@@ -36,20 +37,25 @@
         }
       });
 
-      $(this.settings.opener).magnificPopup({
-        type: 'inline',
-        removalDelay: 500,
-        callbacks: {
-          beforeOpen: function () {
-            this.st.mainClass = this.st.el.attr('data-effect');
-          },
-          open: function () {
-            if (self.settings.handlers.openPopUp)
-              self.settings.handlers.openPopUp();
+      this.dialog = $content[0];
+      $(this.settings.opener).on('click', function (event) {
+        event.preventDefault();
 
-            self.params.displayErrors = true;
-          }
+        if (!self.dialog.open) {
+          self.dialog.showModal();
+          self.params.isOpen = true;
+          if (self.settings.handlers.openPopUp)
+            self.settings.handlers.openPopUp();
+
+          self.params.displayErrors = true;
         }
+      });
+      this.dialog.addEventListener('close', function () {
+        self.params.isOpen = false;
+      });
+      this.dialog.addEventListener('click', function (event) {
+        if (event.target === self.dialog)
+          self.dialog.close();
       });
 
       var addressChangedHandler = function () {
@@ -71,7 +77,7 @@
     },
 
     closePopup: function () {
-      $.magnificPopup.close();
+      this.dialog.close();
     },
     
     getShippingOptions: function (address) {
@@ -155,7 +161,7 @@
           }
 
           // if we have the already selected shipping options with the same address, reload it
-          if (!$.magnificPopup.instance.isOpen && selectedShippingOption && this.addressesAreEqual(selectedShippingOption.address, address))
+          if (!this.params.isOpen && selectedShippingOption && this.addressesAreEqual(selectedShippingOption.address, address))
             this.selectShippingOption(activeOption);
 
           this.setActiveShippingOption(activeOption);

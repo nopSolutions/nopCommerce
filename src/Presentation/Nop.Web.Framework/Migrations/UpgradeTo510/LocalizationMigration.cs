@@ -18,7 +18,12 @@ public class LocalizationMigration : MigrationBase
 
         this.DeleteLocaleResources(new List<string>
         {
-            
+            //#8539
+            "Media.MagnificPopup.Previous",
+            "Media.MagnificPopup.Next",
+            "Media.MagnificPopup.Loading",
+            "Media.MagnificPopup.Counter",
+            "Media.MagnificPopup.Close",
         });
 
         #endregion

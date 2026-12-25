@@ -109,11 +109,6 @@ export default function copyDependencies()
       .src(`${nodeModules}farbstastic/*.{min.js,css,png}`)
       .pipe(gulp.dest(`${targetPath}farbstastic`)),
 
-    //Magnific Popup
-    gulp
-      .src(nodeModules + 'magnific-popup/dist/**/*.{css,min.js}')
-      .pipe(gulp.dest(`${targetPath}magnific-popup`)),
-
     //Chart.js
     gulp
       .src(nodeModules + 'chart.js/dist/chart.umd.{js,js.map}')

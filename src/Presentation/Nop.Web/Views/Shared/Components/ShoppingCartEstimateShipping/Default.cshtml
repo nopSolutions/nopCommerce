@@ -1,14 +1,13 @@
 ﻿@model EstimateShippingModel
 
-<a href="#estimate-shipping-popup" 
-   id="open-estimate-shipping-popup" 
-   data-effect="estimate-shipping-popup-zoom-in" 
+<a href="#estimate-shipping-popup"
+   id="open-estimate-shipping-popup"
    class="estimate-shipping-button">
     @T("ShoppingCart.EstimateShipping.Button")
 </a>
-<div id="estimate-shipping-popup" class="estimate-shipping-popup mfp-with-anim mfp-hide">
+<dialog id="estimate-shipping-popup" class="estimate-shipping-popup">
     @await Html.PartialAsync("_EstimateShippingPopUp", Model)
-</div>
+</dialog>
 
 <script asp-location="Footer">
 

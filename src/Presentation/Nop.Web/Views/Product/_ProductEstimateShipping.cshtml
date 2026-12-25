@@ -5,12 +5,11 @@
     <div class="product-estimate-shipping">
         <a href="#estimate-shipping-popup-@Model.ProductId"
            id="open-estimate-shipping-popup-@Model.ProductId"
-           class="open-estimate-shipping-popup"
-           data-effect="estimate-shipping-popup-zoom-in">
+           class="open-estimate-shipping-popup">
         </a>
-        <div id="estimate-shipping-popup-@Model.ProductId" class="estimate-shipping-popup mfp-with-anim mfp-hide">
+        <dialog id="estimate-shipping-popup-@Model.ProductId" class="estimate-shipping-popup">
             @await Html.PartialAsync("_EstimateShippingPopUp", Model)
-        </div>
+        </dialog>
     </div>
 
     <script asp-location="Footer">
@@ -60,7 +59,7 @@
                         }
                     },
                     load: function () {
-                        if (!$.magnificPopup.instance.isOpen) {
+                        if (!popUp.params.isOpen) {
                             var shippingTitle = $('<div/>').addClass('shipping-title')
                                 .append($('<span/>').addClass('shipping-price-title').text('@JavaScriptEncoder.Default.Encode(T("Products.EstimateShipping.PriceTitle").Text)'))
                                 .append($('<span/>').addClass('shipping-loading'));

@@ -7,20 +7,20 @@
         galeryThumbsCount++;
 }
 
-<link rel="stylesheet" href="~/lib_npm/magnific-popup/magnific-popup.css" />
-<script asp-exclude-from-bundle="true" src="~/lib_npm/magnific-popup/jquery.magnific-popup.min.js" asp-location="Footer"></script>
+<link rel="stylesheet" href="~/lib_npm/glightbox/css/glightbox.min.css" />
+<script asp-exclude-from-bundle="true" src="~/lib_npm/glightbox/js/glightbox.min.js" asp-location="Footer"></script>
 
 <div class="picture-gallery">
     @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsBeforePictures, additionalData = Model })
     <div class="picture">
         @if (Model.DefaultPictureZoomEnabled && galeryThumbsCount == 1)
         {
-            <a href="@Model.DefaultPictureModel.FullSizeImageUrl" title="@Model.DefaultPictureModel.Title" id="main-product-img-lightbox-anchor-@Model.Id">
+            <a href="@Model.DefaultPictureModel.FullSizeImageUrl" title="@Model.DefaultPictureModel.Title" id="main-product-img-lightbox-anchor-@Model.Id" class="glightbox">
                 <img alt="@Model.DefaultPictureModel.AlternateText" src="@Model.DefaultPictureModel.ImageUrl" title="@Model.DefaultPictureModel.Title" id="main-product-img-@Model.Id" />
             </a>
             <script asp-location="Footer">
                 $(function() {
-                    $('#main-product-img-lightbox-anchor-@Model.Id').magnificPopup({ type: 'image' });
+                    GLightbox({ selector: '#main-product-img-lightbox-anchor-@Model.Id' });
                 });
             </script>
         }
@@ -36,54 +36,37 @@
         <div class="picture-thumbs">
             @foreach (var picture in Model.PictureModels)
             {
-                <a class="thumb-item" data-pictureid="@picture.Id" href="@picture.FullSizeImageUrl" alt="@picture.AlternateText" title="@picture.Title">
+                <a class="thumb-item glightbox" data-gallery="product-gallery-@Model.Id" data-pictureid="@picture.Id" href="@picture.FullSizeImageUrl" alt="@picture.AlternateText" title="@picture.Title">
                     <img src="@picture.ThumbImageUrl" alt="@picture.AlternateText" title="@picture.Title" data-defaultsize="@picture.ImageUrl" data-fullsize="@picture.FullSizeImageUrl" />
                 </a>
             }
 
             @if (Model.Product3dObjectModel?.Id > 0)
             {
-                <a class="thumb-item" data-is3d="true">
+                <a class="thumb-item glightbox" data-gallery="product-gallery-@Model.Id" data-is3d="true" data-type="inline" href="#product-3d-object-@Model.Product3dObjectModel.Id">
                     <img src="@Model.Product3dObjectModel.ThumbImageUrl" alt="@Model.Product3dObjectModel.AlternateText" data-model-viewer="1" />
                 </a>
             }
         </div>
         <script asp-location="Footer">
             $(function() {
-                $('.picture-thumbs').magnificPopup(
-                    {
-                        type: 'image',
-                        callbacks: {
-                          elementParse: function(item) {
-                            var pic = item.el.data()
-
-                            if (pic.is3d)
-                            {
-                                item.type = 'inline';
-                                item.src = $('model-viewer');
-                                $('model-viewer').show();
-                            }
-                          }
-                        },
-                        delegate: 'a',
-                        removalDelay: 300,
-                        gallery: {
-                            enabled: true,
-                            navigateByImgClick: true,
-                            preload: [0, 1],
-                            tPrev: '@T("Media.MagnificPopup.Previous")',
-                            tNext: '@T("Media.MagnificPopup.Next")',
-                            tCounter: '@T("Media.MagnificPopup.Counter")'
-                        },
-                        tClose: '@T("Media.MagnificPopup.Close")',
-                        tLoading: '@T("Media.MagnificPopup.Loading")'
-                    });
+                GLightbox({
+                    selector: '.picture-thumbs .glightbox',
+                    afterSlideLoad: function (data) {
+                        var modelViewer = data.slide.querySelector('.model-3d-viewer');
+                        if (modelViewer)
+                            modelViewer.style.display = '';
+                    }
+                });
             });
         </script>
         <script asp-location="Footer">
             $(function() {
                 $('.thumb-item > img').on('click',
                     function() {
+                        if ($(this).data('model-viewer'))
+                            return;
+
                         $('#main-product-img-@Model.Id').attr('src', $(this).attr('data-defaultsize'));
                         $('#main-product-img-@Model.Id').attr('title', $(this).attr('title'));
                         $('#main-product-img-@Model.Id').attr('alt', $(this).attr('alt'));
