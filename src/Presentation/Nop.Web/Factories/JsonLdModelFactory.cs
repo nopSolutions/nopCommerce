@@ -168,7 +168,7 @@ public partial class JsonLdModelFactory : IJsonLdModelFactory
         {
             var ratingPercent = model.ProductReviewOverview.RatingSum * 100 / model.ProductReviewOverview.TotalReviews / 5;
 
-            var ratingValue = ratingPercent / (decimal)20;
+            var ratingValue = ratingPercent / 20m;
 
             product.AggregateRating = new JsonLdAggregateRatingModel
             {
