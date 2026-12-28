@@ -385,19 +385,14 @@ public partial class SettingService : ISettingService
     /// <returns>A task that represents the asynchronous operation</returns>
     public virtual async Task SaveSettingAsync<T>(T settings, int storeId = 0) where T : ISettings, new()
     {
-        /* We do not clear cache after each setting update.
-         * This behavior can increase performance because cached settings will not be cleared 
-         * and loaded from database after each update */
-        foreach (var prop in typeof(T).GetProperties())
+        //we do not clear cache after each setting update.
+        //this behavior can increase performance because cached settings will not be cleared 
+        //and loaded from database after each update
+        foreach (var (prop, key) in GetSettingProperties(typeof(T)))
         {
-            // get properties we can read and write to
-            if (!prop.CanRead || !prop.CanWrite)
-                continue;
-
             if (!TypeDescriptor.GetConverter(prop.PropertyType).CanConvertFrom(typeof(string)))
                 continue;
 
-            var key = typeof(T).Name + "." + prop.Name;
             var value = prop.GetValue(settings, null);
             if (value != null)
                 await SetSettingAsync(prop.PropertyType, key, value, storeId, false);
@@ -467,11 +462,9 @@ public partial class SettingService : ISettingService
     {
         var settingsToDelete = new List<Setting>();
         var allSettings = await GetAllSettingsAsync();
-        foreach (var prop in typeof(T).GetProperties())
-        {
-            var key = typeof(T).Name + "." + prop.Name;
+        
+        foreach (var (prop, key) in GetSettingProperties(typeof(T))) 
             settingsToDelete.AddRange(allSettings.Where(x => x.Name.Equals(key, StringComparison.InvariantCultureIgnoreCase)));
-        }
 
         await DeleteSettingsAsync(settingsToDelete);
     }
