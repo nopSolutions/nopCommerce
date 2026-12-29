@@ -122,7 +122,7 @@ public partial class BrowscapXmlHelper
                 return $"^{sb}$";
             }));
 
-        _crawlerUserAgentsRegexp = new Regex(crawlerRegexpPattern);
+        _crawlerUserAgentsRegexp = new Regex(crawlerRegexpPattern, RegexOptions.Compiled);
 
         if ((string.IsNullOrEmpty(crawlerOnlyUserAgentStringsPath) || _fileProvider.FileExists(crawlerOnlyUserAgentStringsPath)) && !needSaveCrawlerOnly)
             return;
