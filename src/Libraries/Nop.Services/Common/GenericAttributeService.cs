@@ -142,7 +142,7 @@ public partial class GenericAttributeService : IGenericAttributeService
             if (string.IsNullOrWhiteSpace(valueStr))
                 //delete
                 await DeleteAttributeAsync(prop);
-            else
+            else if (!string.Equals(prop.Value, valueStr, StringComparison.Ordinal))
             {
                 //update
                 prop.Value = valueStr;
