@@ -89,7 +89,7 @@ public partial class TopicService : ITopicService
 
         var cacheKey = _staticCacheManager.PrepareKeyForDefaultCache(NopTopicDefaults.TopicBySystemNameCacheKey, systemName, storeId, customerRoleIds);
 
-        return await _staticCacheManager.GetAsync(cacheKey, async () =>
+        var topics = await _staticCacheManager.GetAsync(cacheKey, async () =>
         {
             var query = _topicRepository.Table
                 .Where(t => t.Published);
@@ -104,10 +104,15 @@ public partial class TopicService : ITopicService
             //apply ACL constraints
             query = await _aclService.ApplyAcl(query, customerRoleIds);
 
-            return await query.Where(t => t.SystemName == systemName)
+            var topic = await query.Where(t => t.SystemName == systemName)
                 .OrderBy(t => t.Id)
                 .FirstOrDefaultAsync();
+            
+            //cache "not found" as an empty array; the memory cache does not store null
+            return topic is null ? Array.Empty<Topic>() : new[] { topic };
         });
+
+        return topics.FirstOrDefault();
     }
 
     /// <summary>

@@ -1172,17 +1172,18 @@ public partial class UrlRecordService : IUrlRecordService
 
         var key = _staticCacheManager.PrepareKeyForDefaultCache(NopSeoDefaults.UrlRecordBySlugCacheKey, slug);
 
-        return await _staticCacheManager.GetAsync(key, async () =>
+        var urlRecords = await _staticCacheManager.GetAsync(key, async () =>
         {
             // gradual loading
-            var query = from ur in _urlRecordRepository.Table
-                        where ur.Slug == slug
-                        //first, try to find an active record
-                        orderby ur.IsActive descending, ur.Id
-                        select ur;
+            var urlRecord = await _urlRecordRepository.Table.Where(ur => ur.Slug == slug)
+                .OrderByDescending(ur => ur.IsActive)
+                .ThenBy(ur => ur.Id).FirstOrDefaultAsync();
 
-            return await query.FirstOrDefaultAsync();
+            //cache "not found" as an empty array; the memory cache does not store null
+            return urlRecord is null ? Array.Empty<UrlRecord>() : new[] { urlRecord };
         });
+
+        return urlRecords.FirstOrDefault();
     }
 
     /// <summary>
