@@ -260,9 +260,11 @@ public partial class WebWorkContext : IWorkContext
                 var customerCookie = GetCustomerCookie();
                 if (Guid.TryParse(customerCookie, out var customerGuid))
                 {
-                    //get customer from cookie (should not be registered)
+                    //get customer from cookie (should not be registered and should not be a system account)
                     var customerByCookie = await _customerService.GetCustomerByGuidAsync(customerGuid);
-                    if (customerByCookie != null && !await _customerService.IsRegisteredAsync(customerByCookie))
+                    if (customerByCookie != null &&
+                        !await _customerService.IsRegisteredAsync(customerByCookie) &&
+                        !customerByCookie.IsSystemAccount)
                         customer = customerByCookie;
                 }
             }
@@ -276,8 +278,10 @@ public partial class WebWorkContext : IWorkContext
 
         if (!customer.Deleted && customer.Active && !customer.RequireReLogin)
         {
-            //set customer cookie
-            SetCustomerCookie(customer.CustomerGuid);
+            //don't persist system accounts (SearchEngine, BackgroundTask) to cookie —
+            //a transient search engine identification should not permanently lock the session
+            if (!customer.IsSystemAccount)
+                SetCustomerCookie(customer.CustomerGuid);
 
             //cache the found customer
             _cachedCustomer = customer;
