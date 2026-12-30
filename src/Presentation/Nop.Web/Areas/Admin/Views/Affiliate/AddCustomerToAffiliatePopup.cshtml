@@ -1,4 +1,5 @@
 ﻿@model AffiliateCustomerSearchModel
+
 @{
     Layout = "_AdminPopupLayout";
 
@@ -14,12 +15,14 @@
       asp-route-customerIdInput="@customerIdInput"
       asp-route-customerInfoInput="@customerInfoInput"
       asp-route-btnId="@btnId">
-    <div class="content-header clearfix">
-        <h1 class="float-left">
-            @T("Admin.Affiliates.AssociatedCustomer.Choose")
-        </h1>
-        <div class="float-right">
-            &nbsp;
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <h1>
+                @T("Admin.Affiliates.AssociatedCustomer.Choose")
+            </h1>
+            <div class="app-content-header-actions">
+                &nbsp;
+            </div>
         </div>
     </div>
 
@@ -38,7 +41,7 @@
     else
     {
         <input type="hidden" asp-for="AddCustomerToAffiliateModel.CustomerId" />
-        <div class="content">
+        <section class="app-content">
             <div class="form-horizontal">
                 <div class="cards-group">
                     <div class="card card-default card-search card-popup">
@@ -82,7 +85,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <button type="button" id="search-customers" class="btn btn-primary btn-search">
-                                        <i class="fa fa-search"></i>
+                                        <i class="fas fa-magnifying-glass"></i>
                                         @T("Admin.Common.Search")
                                     </button>
                                 </div>
@@ -146,6 +149,6 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     }
 </form>

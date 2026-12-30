@@ -627,7 +627,7 @@ public partial class OrderReportService : IOrderReportService
                          - orderItem.OrderPaymentFeeExclTaxSum
                          - orderItem.OrderTaxSum
                          - orderItem.OrderRefundedAmountSum
-                         - Convert.ToDecimal(orderItem.OrderTotalCost),
+                         - orderItem.OrderTotalCost ?? 0m,
                 Shipping = orderItem.OrderShippingExclTaxSum.ToString(CultureInfo.CurrentCulture),
                 Tax = orderItem.OrderTaxSum.ToString(CultureInfo.CurrentCulture),
                 OrderTotal = orderItem.OrderTotalSum.ToString(CultureInfo.CurrentCulture)
