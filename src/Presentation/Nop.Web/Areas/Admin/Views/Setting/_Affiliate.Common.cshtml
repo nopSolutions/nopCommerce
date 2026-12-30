@@ -27,7 +27,7 @@
             <span asp-validation-for="UseDefaultCommissionIfNotSetOnCatalog"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="UseDefaultCommissionIfNotSetOnCatalog">
+    <div class="nested-setting">
         <div class="form-group row">
             <div class="col-md-3">
                 <nop-override-store-checkbox asp-for="UsePercentage_OverrideForStore" asp-input="UsePercentage"
@@ -61,7 +61,7 @@
                 <span asp-validation-for="CommissionAmount"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
     <div class="form-group row">
         <div class="col-md-3">
             <nop-override-store-checkbox asp-for="HoldingPeriodInDays_OverrideForStore" asp-input="HoldingPeriodInDays"
