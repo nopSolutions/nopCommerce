@@ -66,28 +66,32 @@
         }
     </script>
 
-    <div class="content-header clearfix">
-        <h1 class="float-left">
-            @T("Admin.Orders.Shipments.ViewDetails") - @Model.Id
-            <small>
-                <i class="fas fa-arrow-circle-left"></i>
-                <a asp-action="Edit" asp-route-id="@Model.OrderId">@T("Admin.Orders.Shipments.BackToOrder")</a>
-            </small>
-        </h1>
-        <div class="float-right">
-            <a asp-action="PdfPackagingSlip" asp-route-shipmentId="@Model.Id" class="btn btn-info">
-                <i class="far fa-file-pdf"></i>
-                @T("Admin.Orders.Shipments.PrintPackagingSlip")
-            </a>
-            <span id="shipment-delete" class="btn btn-danger">
-                <i class="far fa-trash-can"></i>
-                @T("Admin.Common.Delete")
-            </span>
-            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.OrderShipmentDetailsButtons, additionalData = Model })
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <h1>
+                @T("Admin.Orders.Shipments.ViewDetails") - @Model.Id
+                <small>
+                    <a asp-action="Edit" asp-route-id="@Model.OrderId">
+                        <i class="fas fa-arrow-circle-left"></i>
+                        @T("Admin.Orders.Shipments.BackToOrder")
+                    </a>
+                </small>
+            </h1>
+            <div class="app-content-header-actions">
+                <a asp-action="PdfPackagingSlip" asp-route-shipmentId="@Model.Id" class="btn btn-info text-white">
+                    <i class="far fa-file-pdf"></i>
+                    @T("Admin.Orders.Shipments.PrintPackagingSlip")
+                </a>
+                <span id="shipment-delete" class="btn btn-danger">
+                    <i class="far fa-trash-can"></i>
+                    @T("Admin.Common.Delete")
+                </span>
+                @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.OrderShipmentDetailsButtons, additionalData = Model })
+            </div>
         </div>
     </div>
 
-    <section class="content">
+    <section class="app-content">
         <div class="container-fluid">
             <div asp-validation-summary="All"></div>
             <div class="form-horizontal">
@@ -107,13 +111,11 @@
                                     <nop-label asp-for="TrackingNumber" />
                                 </div>
                                 <div class="col-md-9">
-                                    <div class="input-group input-group-short float-left">
+                                    <div class="input-group input-group-short float-start">
                                         <nop-editor asp-for="TrackingNumber" />
-                                        <span class="input-group-append">
-                                            <button type="submit" name="settrackingnumber" class="btn btn-info">
-                                                @T("Admin.Orders.Shipments.TrackingNumber.Button")
-                                            </button>
-                                        </span>
+                                        <button type="submit" name="settrackingnumber" class="btn btn-info text-white">
+                                            @T("Admin.Orders.Shipments.TrackingNumber.Button")
+                                        </button>
                                     </div>
                                     @if (!string.IsNullOrEmpty(Model.TrackingNumberUrl))
                                     {
@@ -128,11 +130,9 @@
                                 <div class="col-md-9">
                                     <div class="input-group">
                                         <nop-editor asp-for="AdminComment" />
-                                        <span class="input-group-append">
-                                            <button type="submit" name="setadmincomment" class="btn btn-info">
-                                                @T("Admin.Orders.Shipments.AdminComment.Button")
-                                            </button>
-                                        </span>
+                                        <button type="submit" name="setadmincomment" class="btn btn-info text-white">
+                                            @T("Admin.Orders.Shipments.AdminComment.Button")
+                                        </button>
                                     </div>
                                 </div>
                             </div>
@@ -162,10 +162,10 @@
                                                     @T("Admin.Orders.Shipments.ReadyForPickupDate.EnterUtc")&nbsp;&nbsp;
                                                 </div>
                                             }
-                                            <div class="input-group-append col-md-3">
+                                            <div class="col-md-3">
                                                 @if (Model.CanMarkAsReadyForPickup)
                                                 {
-                                                    <button type="submit" name="setasreadyforpickup" id="setasreadyforpickup" class="btn btn-info btn-flat">
+                                                    <button type="submit" name="setasreadyforpickup" id="setasreadyforpickup" class="btn btn-info btn-flat text-white">
                                                         @T("Admin.Orders.Shipments.ReadyForPickupDate.Button")
                                                     </button>
                                                 }
@@ -207,10 +207,10 @@
                                                     @T("Admin.Orders.Shipments.ShippedDate.EnterUtc")&nbsp;&nbsp;
                                                 </div>
                                             }
-                                            <div class="input-group-append col-md-3">
+                                            <div class="col-md-3">
                                                 @if (Model.CanShip)
                                                 {
-                                                    <button type="submit" name="setasshipped" id="setasshipped" class="btn btn-info btn-flat">
+                                                    <button type="submit" name="setasshipped" id="setasshipped" class="btn btn-info btn-flat text-white">
                                                         @T("Admin.Orders.Shipments.ShippedDate.Button")
                                                     </button>
                                                 }
@@ -251,10 +251,10 @@
                                                 @T("Admin.Orders.Shipments.DeliveryDate.EnterUtc")&nbsp;&nbsp;
                                             </div>
                                         }
-                                        <div class="input-group-append col-md-3">
+                                        <div class="col-md-3">
                                             @if (Model.CanDeliver)
                                             {
-                                                <button type="submit" name="setasdelivered" id="setasdelivered" class="btn btn-info btn-flat">
+                                                <button type="submit" name="setasdelivered" id="setasdelivered" class="btn btn-info btn-flat text-white">
                                                     @T("Admin.Orders.Shipments.DeliveryDate.Button")
                                                 </button>
                                             }

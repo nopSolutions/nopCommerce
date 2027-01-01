@@ -15,7 +15,7 @@
                     <span asp-validation-for="UseItemClassification"></span>
                 </div>
             </div>
-            <nop-nested-setting asp-for="UseItemClassification">
+            <div class="nested-setting">
                 <div class="form-group row">
                     <div class="col-md-3">
                         <nop-label asp-for="SelectedCountryIds" />
@@ -50,7 +50,7 @@
                         </div>
                     </div>
                 </div>
-            </nop-nested-setting>
+            </div>
             <div class="form-group row">
                 <div class="col-md-9 offset-md-3">
                     <button type="submit" name="saveIC" class="btn btn-primary">@T("Admin.Common.Save")</button>
@@ -97,7 +97,7 @@
 
                 <div class="card card-default">
                     <div class="card-body">
-                        <button type="submit" id="btnAddNewRecord" class="btn bg-olive ml-1"
+                        <button type="submit" id="btnAddNewRecord" class="btn text-bg-olive ml-1"
                                 onclick="javascript:OpenWindow('@(Url.Action("ProductToClassification", "ItemClassification", new { btnId = "recordsUpdate", formId = "configuration-form" }))', 800, 800, true);return false;">
                             @T("Plugins.Tax.Avalara.ItemClassification.AddProduct")
                         </button>

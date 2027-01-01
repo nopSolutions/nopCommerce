@@ -41,7 +41,7 @@
             <span asp-validation-for="AllowCustomerToChooseDeliveryDate"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="AllowCustomerToChooseDeliveryDate">
+    <div class="nested-setting">
         <div class="form-group row advanced-setting">
             <div class="col-md-3">
                 <nop-override-store-checkbox asp-for="DeliveryDateRangeDays_OverrideForStore" asp-input="DeliveryDateRangeDays" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -52,5 +52,5 @@
                 <span asp-validation-for="DeliveryDateRangeDays"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
 </div>

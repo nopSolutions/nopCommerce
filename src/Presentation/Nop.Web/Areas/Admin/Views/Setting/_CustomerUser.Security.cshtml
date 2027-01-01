@@ -147,7 +147,7 @@
                 <span asp-validation-for="OtpSettings.LoginByPhoneEnabled"></span>
             </div>
         </div>
-        <nop-nested-setting asp-for="OtpSettings.LoginByPhoneEnabled">
+        <div class="nested-setting">
             <div class="form-group row">
                 <div class="col-md-3">
                     <nop-label asp-for="OtpSettings.OtpTimeLife" />
@@ -193,7 +193,7 @@
                     <span asp-validation-for="OtpSettings.OtpLength"></span>
                 </div>
             </div>
-        </nop-nested-setting>
+        </div>
         <div class="form-group row advanced-setting">
             <div class="col-md-3">
                 <nop-label asp-for="CustomerSettings.PhoneNumberValidationEnabled" />

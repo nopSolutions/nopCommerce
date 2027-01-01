@@ -24,18 +24,20 @@ else
         asp-route-menuItemId="@Context.Request.Query["menuItemId"]"
         asp-route-entityIdInput="@Context.Request.Query["entityIdInput"]"
         asp-route-btnId="@Context.Request.Query["btnId"]"
-        asp-route-entityInfoBlock="@Context.Request.Query["entityInfoBlock"]">
+          asp-route-entityInfoBlock="@Context.Request.Query["entityInfoBlock"]">
 
-        <div class="content-header clearfix">
-            <h1 class="float-left">
-                @T("Admin.ContentManagement.Menus.MenuItems.SelectProduct")
-            </h1>
-            <div class="float-right">
-                &nbsp;
+        <div class="app-content-header">
+            <div class="container-fluid">
+                <h1>
+                    @T("Admin.ContentManagement.Menus.MenuItems.SelectProduct")
+                </h1>
+                <div class="app-content-header-actions">
+                    &nbsp;
+                </div>
             </div>
         </div>
 
-        <section class="content">
+        <section class="app-content">
             <div class="container-fluid">
                 <div class="form-horizontal">
                     <div class="cards-group">

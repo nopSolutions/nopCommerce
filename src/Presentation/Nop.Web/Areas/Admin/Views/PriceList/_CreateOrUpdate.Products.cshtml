@@ -19,15 +19,18 @@
                     },
                     new ColumnProperty(nameof(PriceListItemModel.StandardPrice))
                     {
-                        Title = T("Admin.Catalog.PriceList.Products.Fields.StandardPrice").Text
+                        Title = T("Admin.Catalog.PriceList.Products.Fields.StandardPrice").Text,
+                        Width = "100"
                     },
                     new ColumnProperty(nameof(PriceListItemModel.CalculatedPrice))
                     {
-                        Title = T("Admin.Catalog.PriceList.Products.Fields.CalculatedPrice").Text
+                        Title = T("Admin.Catalog.PriceList.Products.Fields.CalculatedPrice").Text,
+                        Width = "100"
                     },
                     new ColumnProperty(nameof(PriceListItemModel.ManualPrice))
                     {
                         Title = T("Admin.Catalog.PriceList.Products.Fields.ManualPrice").Text,
+                        Width = "100",
                         Editable = true,
                         EditType = EditType.String
                     },

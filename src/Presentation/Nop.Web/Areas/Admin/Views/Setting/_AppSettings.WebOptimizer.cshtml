@@ -10,7 +10,7 @@
             <span asp-validation-for="WebOptimizerConfigModel.EnableJavaScriptBundling"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="WebOptimizerConfigModel.EnableJavaScriptBundling">
+    <div class="nested-setting">
         <div class="form-group row advanced-setting">
             <div class="col-md-3">
                 <nop-label asp-for="WebOptimizerConfigModel.JavaScriptBundleSuffix" />
@@ -20,7 +20,7 @@
                 <span asp-validation-for="WebOptimizerConfigModel.JavaScriptBundleSuffix"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
     <div class="form-group row">
         <div class="col-md-3">
             <nop-label asp-for="WebOptimizerConfigModel.EnableCssBundling" />
@@ -30,7 +30,7 @@
             <span asp-validation-for="WebOptimizerConfigModel.EnableCssBundling"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="WebOptimizerConfigModel.EnableCssBundling">
+    <div class="nested-setting">
         <div class="form-group row advanced-setting">
             <div class="col-md-3">
                 <nop-label asp-for="WebOptimizerConfigModel.CssBundleSuffix" />
@@ -40,7 +40,7 @@
                 <span asp-validation-for="WebOptimizerConfigModel.CssBundleSuffix"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
     <div class="form-group row">
         <div class="col-md-3">
             <nop-label asp-for="WebOptimizerConfigModel.EnableDiskCache" />
@@ -50,7 +50,7 @@
             <span asp-validation-for="WebOptimizerConfigModel.EnableDiskCache"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="WebOptimizerConfigModel.EnableDiskCache">
+    <div class="nested-setting">
         <div class="form-group row advanced-setting">
             <div class="col-md-3">
                 <nop-label asp-for="WebOptimizerConfigModel.CacheDirectory" />
@@ -60,5 +60,5 @@
                 <span asp-validation-for="WebOptimizerConfigModel.CacheDirectory"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
 </div>

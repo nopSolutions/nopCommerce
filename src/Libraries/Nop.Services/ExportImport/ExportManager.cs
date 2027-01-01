@@ -1309,6 +1309,10 @@ public partial class ExportManager : IExportManager
             await xmlWriter.WriteStringAsync("RecurringCycleLength", product.RecurringCycleLength, await IgnoreExportProductPropertyAsync(p => p.RecurringProduct));
             await xmlWriter.WriteStringAsync("RecurringCyclePeriodId", product.RecurringCyclePeriodId, await IgnoreExportProductPropertyAsync(p => p.RecurringProduct));
             await xmlWriter.WriteStringAsync("RecurringTotalCycles", product.RecurringTotalCycles, await IgnoreExportProductPropertyAsync(p => p.RecurringProduct));
+            await xmlWriter.WriteStringAsync("SpecifyAffiliateCommission", product.SpecifyAffiliateCommission, await IgnoreExportProductPropertyAsync(p => p.Affiliate));
+            await xmlWriter.WriteStringAsync("AffiliateUsePercentage", product.AffiliateUsePercentage, await IgnoreExportProductPropertyAsync(p => p.Affiliate));
+            await xmlWriter.WriteStringAsync("AffiliateCommissionAmount", product.AffiliateCommissionAmount, await IgnoreExportProductPropertyAsync(p => p.Affiliate));
+            await xmlWriter.WriteStringAsync("AffiliateCommissionPercentage", product.AffiliateCommissionPercentage, await IgnoreExportProductPropertyAsync(p => p.Affiliate));
             await xmlWriter.WriteStringAsync("IsRental", product.IsRental, await IgnoreExportProductPropertyAsync(p => p.IsRental));
             await xmlWriter.WriteStringAsync("RentalPriceLength", product.RentalPriceLength, await IgnoreExportProductPropertyAsync(p => p.IsRental));
             await xmlWriter.WriteStringAsync("RentalPricePeriodId", product.RentalPricePeriodId, await IgnoreExportProductPropertyAsync(p => p.IsRental));
@@ -1432,7 +1436,7 @@ public partial class ExportManager : IExportManager
                                 productAttributeMapping.ValidationMaxLength.Value);
                         }
 
-                        if (string.IsNullOrEmpty(productAttributeMapping.ValidationFileAllowedExtensions))
+                        if (!string.IsNullOrEmpty(productAttributeMapping.ValidationFileAllowedExtensions))
                         {
                             await xmlWriter.WriteStringAsync("ValidationFileAllowedExtensions",
                                 productAttributeMapping.ValidationFileAllowedExtensions);
@@ -1673,6 +1677,10 @@ public partial class ExportManager : IExportManager
                 AllowBlank = true
             },
             new PropertyByName<Product>("RecurringTotalCycles", (p, _) => p.RecurringTotalCycles, await IgnoreExportProductPropertyAsync(p => p.RecurringProduct)),
+            new PropertyByName<Product>("SpecifyAffiliateCommission", (p, _) => p.SpecifyAffiliateCommission, await IgnoreExportProductPropertyAsync(p => p.Affiliate)),
+            new PropertyByName<Product>("AffiliateUsePercentage", (p, _) => p.AffiliateUsePercentage, await IgnoreExportProductPropertyAsync(p => p.Affiliate)),
+            new PropertyByName<Product>("AffiliateCommissionAmount", (p, _) => p.AffiliateCommissionAmount, await IgnoreExportProductPropertyAsync(p => p.Affiliate)),
+            new PropertyByName<Product>("AffiliateCommissionPercentage", (p, _) => p.AffiliateCommissionPercentage, await IgnoreExportProductPropertyAsync(p => p.Affiliate)),
             new PropertyByName<Product>("IsRental", (p, _) => p.IsRental, await IgnoreExportProductPropertyAsync(p => p.IsRental)),
             new PropertyByName<Product>("RentalPriceLength", (p, _) => p.RentalPriceLength, await IgnoreExportProductPropertyAsync(p => p.IsRental)),
             new PropertyByName<Product>("RentalPricePeriod", (p, _) => p.RentalPricePeriodId, await IgnoreExportProductPropertyAsync(p => p.IsRental))
@@ -1841,6 +1849,8 @@ public partial class ExportManager : IExportManager
             await xmlWriter.WriteStringAsync("CurrencyRate", order.CurrencyRate);
             await xmlWriter.WriteStringAsync("CustomerCurrencyCode", order.CustomerCurrencyCode);
             await xmlWriter.WriteStringAsync("AffiliateId", order.AffiliateId, ignore);
+            await xmlWriter.WriteStringAsync("AffiliateCommissionId", order.AffiliateCommissionId, ignore);
+            await xmlWriter.WriteStringAsync("AffiliateCommissionAmount", order.AffiliateCommissionAmount, ignore);
             await xmlWriter.WriteStringAsync("PaymentMethodSystemName", order.PaymentMethodSystemName, ignore);
             await xmlWriter.WriteStringAsync("AuthorizationTransactionId", order.AuthorizationTransactionId, ignore);
             await xmlWriter.WriteStringAsync("AuthorizationTransactionCode", order.AuthorizationTransactionCode, ignore);
@@ -1971,6 +1981,8 @@ public partial class ExportManager : IExportManager
             new PropertyByName<Order>("CurrencyRate", (p, _) => p.CurrencyRate),
             new PropertyByName<Order>("CustomerCurrencyCode", (p, _) => p.CustomerCurrencyCode),
             new PropertyByName<Order>("AffiliateId", (p, _) => p.AffiliateId, ignore),
+            new PropertyByName<Order>("AffiliateCommissionId", (p, _) => p.AffiliateCommissionId, ignore),
+            new PropertyByName<Order>("AffiliateCommissionAmount", (p, _) => p.AffiliateCommissionAmount, ignore),
             new PropertyByName<Order>("PaymentMethodSystemName", (p, _) => p.PaymentMethodSystemName, ignore),
             new PropertyByName<Order>("ShippingPickupInStore", (p, _) => p.PickupInStore, ignore),
             new PropertyByName<Order>("ShippingMethod", (p, _) => p.ShippingMethod),
@@ -3105,7 +3117,10 @@ public partial class ExportManager : IExportManager
             new PropertyByName<PriceList>("Active", (p, _) => p.Active),
             new PropertyByName<PriceList>("StartDateUtc", (p, _) => p.StartDateUtc),
             new PropertyByName<PriceList>("EndDateUtc", (p, _) => p.EndDateUtc),
-            new PropertyByName<PriceList>("PriceCalculationType", (p, _) => p.PriceCalculationTypeId),
+            new PropertyByName<PriceList>("PriceCalculationType", (p, _) => p.PriceCalculationTypeId)
+            {
+                DropDownElements = await PriceCalculationTypeEnum.PercentageDecrease.ToSelectListAsync()
+            },
             new PropertyByName<PriceList>("PriceCalculationValue", (p, _) => p.PriceCalculationValue),
             new PropertyByName<PriceList>("Customers",  async (pr, _) =>  string.Join(", ",
                 (await _priceListService.GetPriceListCustomersByPriceListIdAsync(pr.Id)).Select(priceListCustomer => priceListCustomer.CustomerId.ToString()))),
@@ -3137,8 +3152,8 @@ public partial class ExportManager : IExportManager
             // get handles to the worksheets
             // Worksheet names cannot be more than 31 characters
             var worksheet = workbook.Worksheets.Add(typeof(PriceList).Name);
-            var fpWorksheet = workbook.Worksheets.Add("DataForProductsFilters");
-            fpWorksheet.Visibility = XLWorksheetVisibility.VeryHidden;
+            var fWorksheet = workbook.Worksheets.Add("DataForFilters");
+            fWorksheet.Visibility = XLWorksheetVisibility.VeryHidden;
 
             //create Headers and format them 
             var manager = new PropertyManager<PriceList>(properties, _catalogSettings);
@@ -3148,7 +3163,7 @@ public partial class ExportManager : IExportManager
             foreach (var priceList in priceLists)
             {
                 manager.CurrentObject = priceList;
-                await manager.WriteDefaultToXlsxAsync(worksheet, row++);
+                await manager.WriteDefaultToXlsxAsync(worksheet, row++, fWorksheet: fWorksheet);
 
                 var priceListItems = (await _priceListService.GetPriceListItemsByPriceListIdAsync(priceList.Id)).ToList();
                 if (!priceListItems.Any())
@@ -3162,7 +3177,7 @@ public partial class ExportManager : IExportManager
                 {
                     row++;
                     priceListItemsManager.CurrentObject = priceListItem;
-                    await priceListItemsManager.WriteDefaultToXlsxAsync(worksheet, row, 2, fpWorksheet);
+                    await priceListItemsManager.WriteDefaultToXlsxAsync(worksheet, row, 2);
                     worksheet.Row(row).OutlineLevel = 1;
                     worksheet.Row(row).Collapse();
                 }

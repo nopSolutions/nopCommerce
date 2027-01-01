@@ -61,7 +61,7 @@
             <span asp-validation-for="AllowPostVoting"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="AllowPostVoting">
+    <div class="nested-setting">
         <div class="form-group row advanced-setting">
             <div class="col-md-3">
                 <nop-override-store-checkbox asp-for="MaxVotesPerDay_OverrideForStore" asp-input="MaxVotesPerDay" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -72,5 +72,5 @@
                 <span asp-validation-for="MaxVotesPerDay"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
 </div>

@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using Nop.Core;
 using Nop.Core.Domain.Affiliates;
 using Nop.Core.Domain.Customers;
+using Nop.Core.Domain.Orders;
 using Nop.Data;
 using Nop.Services.Affiliates;
 using Nop.Services.Customers;
+using Nop.Services.Orders;
 
 namespace Nop.Web.Framework.Mvc.Filters;
 
@@ -41,20 +43,26 @@ public sealed class CheckAffiliateAttribute : TypeFilterAttribute
 
         #region Fields
 
+        protected readonly AffiliateSettings _affiliateSettings;
         protected readonly IAffiliateService _affiliateService;
         protected readonly ICustomerService _customerService;
+        protected readonly IOrderService _orderService;
         protected readonly IWorkContext _workContext;
 
         #endregion
 
         #region Ctor
 
-        public CheckAffiliateFilter(IAffiliateService affiliateService,
+        public CheckAffiliateFilter(AffiliateSettings affiliateSettings,
+            IAffiliateService affiliateService,
             ICustomerService customerService,
+            IOrderService orderService,
             IWorkContext workContext)
         {
+            _affiliateSettings = affiliateSettings;
             _affiliateService = affiliateService;
             _customerService = customerService;
+            _orderService = orderService;
             _workContext = workContext;
         }
 
@@ -80,8 +88,37 @@ public sealed class CheckAffiliateAttribute : TypeFilterAttribute
             if (customer.IsSystemAccount)
                 return;
 
+            if (customer.AffiliateId == 0)
+            {
+                customer.AffiliateId = affiliate.Id;
+            }
+            else
+            {
+                switch (_affiliateSettings.AffiliateStorageStrategy)
+                {
+                    case AffiliateStorageStrategyType.NoOverwrites:
+                        //ignore if the customer already has an affiliate
+                        return;
+
+                    case AffiliateStorageStrategyType.AlwaysOverwrite:
+                        //always overwrite
+                        customer.AffiliateId = affiliate.Id;
+                        break;
+
+                    case AffiliateStorageStrategyType.OverwriteAfterOrder:
+                        //check for complete orders with existing affiliate; if there are not any yet, keep it
+                        var orders = await _orderService
+                            .GetAffiliatedOrdersAsync(customer.Id, customer.AffiliateId, osIds: [(int)OrderStatus.Complete], showHidden: true, getOnlyTotalCount: true);
+
+                        //if there are any, overwrite it
+                        if (orders.TotalCount > 0)
+                            customer.AffiliateId = affiliate.Id;
+
+                        break;
+                }
+            }
+
             //update affiliate identifier
-            customer.AffiliateId = affiliate.Id;
             await _customerService.UpdateCustomerAsync(customer);
         }
 

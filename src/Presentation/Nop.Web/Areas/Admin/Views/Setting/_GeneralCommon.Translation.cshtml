@@ -41,7 +41,7 @@
             <span asp-validation-for="TranslationSettings.AllowPreTranslate"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="TranslationSettings.AllowPreTranslate">
+    <div class="nested-setting">
         <div class="form-group row">
             <div class="col-md-3">
                 <nop-label asp-for="TranslationSettings.TranslateFromLanguageId" />
@@ -102,5 +102,5 @@
             </div>
         </div>
 
-    </nop-nested-setting>
+    </div>
 </div>

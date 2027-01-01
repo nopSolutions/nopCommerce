@@ -773,6 +773,7 @@ public partial class OrderController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Orders.ORDERS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> PartiallyRefundOrderPopup(int id, bool online)
     {
         //try to get an order with the specified id
@@ -1470,6 +1471,7 @@ public partial class OrderController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Orders.ORDERS_CREATE_EDIT_DELETE)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> UploadLicenseFilePopup(int id, int orderItemId)
     {
         //try to get an order with the specified id

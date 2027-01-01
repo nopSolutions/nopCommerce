@@ -20,12 +20,12 @@
     // Url connector
     var connectorUrl = Url.Action("Connector", "ElFinder");
 }
-<script src="~/lib_npm/summernote/summernote-bs4.min.js" asp-location="Head"></script>
+<script src="~/lib_npm/summernote/summernote-bs5.min.js" asp-location="Head"></script>
 <script src="~/lib_npm/elfinder/js/elfinder.min.js" asp-location="Head"></script>
 <script src="~/lib/summernote/summernote-image-attributes.js" asp-location="Head"></script>
 <script src="~/lib/summernote/summernote-link-browse.js" asp-location="Head"></script>
 
-<link href="~/lib_npm/summernote/summernote-bs4.min.css" rel="stylesheet" />
+<link href="~/lib_npm/summernote/summernote-bs5.min.css" rel="stylesheet" />
 <link href="~/lib_npm/elfinder/css/elfinder.min.css" rel="stylesheet" />
 <link href="~/lib_npm/elfinder/css/theme.css" rel="stylesheet" />
 <link href="~/lib/summernote/summernote-link-button.css" rel="stylesheet" />
@@ -36,24 +36,6 @@
 }
 
 <script asp-location="Head">
-    const ELFINDER_COMMANDS = elFinder.prototype._options.commands;
-    const ELFINDER_TOOLBAR = [
-        ['back', 'forward'],
-        ['reload'],
-        ['home', 'up'],
-        ['mkdir', 'upload'],
-        ['open', 'download'],
-        ['undo', 'redo'],
-        ['info'],
-        ['quicklook'],
-        ['copy', 'cut', 'paste'],
-        ['rm'],
-        ['duplicate', 'rename', 'edit'],
-        ['selectall', 'selectnone', 'selectinvert'],
-        ['view', 'sort'],
-        ['search']
-    ];
-
     // ElFinder dialog for link browse button
     function openElFinderDialogForLink(fileSelectedCallback) {
         $('<div/>').dialogelfinder({
@@ -73,10 +55,7 @@
                 }
             },
             resizable: false,
-            commands: ELFINDER_COMMANDS,
-            uiOptions: {
-                toolbar: ELFINDER_TOOLBAR
-            }
+            commands: elFinder.prototype._options.commands,
         }).dialogelfinder('instance');
     };
 
@@ -97,10 +76,7 @@
                     }
                 },
                 resizable: false,
-                commands: ELFINDER_COMMANDS,
-                uiOptions: {
-                    toolbar: ELFINDER_TOOLBAR
-                }
+                commands: elFinder.prototype._options.commands,
             }).dialogelfinder('instance');
         }
 

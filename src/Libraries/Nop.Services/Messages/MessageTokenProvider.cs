@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Nop.Core;
 using Nop.Core.Domain;
+using Nop.Core.Domain.Affiliates;
 using Nop.Core.Domain.Blogs;
 using Nop.Core.Domain.Catalog;
 using Nop.Core.Domain.Common;
@@ -410,6 +411,15 @@ public partial class MessageTokenProvider : IMessageTokenProvider
                         "%Vendor.Name%",
                         "%Vendor.Email%",
                         "%Vendor.VendorAttributes%"
+                    }
+                },
+                //affiliate tokens
+                {
+                    TokenGroupNames.AffiliateTokens,
+                    new[]
+                    {
+                        "%Affiliate.Email%",
+                        "%Affiliate.FriendlyUrlName%"
                     }
                 },
 
@@ -1139,14 +1149,18 @@ public partial class MessageTokenProvider : IMessageTokenProvider
         tokens.Add(new Token("Order.Product(s)", await ProductListToHtmlTableAsync(order, languageId, vendorId), true));
 
         var language = await _languageService.GetLanguageByIdAsync(languageId);
-        if (language != null && !string.IsNullOrEmpty(language.LanguageCulture))
+        if (language != null
+            && !string.IsNullOrEmpty(language.LanguageCulture)
+            && await _customerService.GetCustomerByIdAsync(order.CustomerId) is Customer customer)
         {
-            var customer = await _customerService.GetCustomerByIdAsync(order.CustomerId);
-            var createdOn = _dateTimeHelper.ConvertToUserTime(order.CreatedOnUtc, TimeZoneInfo.Utc, await _dateTimeHelper.GetCustomerTimeZoneAsync(customer));
+            var createdOn = _dateTimeHelper
+                .ConvertToUserTime(order.CreatedOnUtc, TimeZoneInfo.Utc, await _dateTimeHelper.GetCustomerTimeZoneAsync(customer));
             tokens.Add(new Token("Order.CreatedOn", createdOn.ToString("D", new CultureInfo(language.LanguageCulture))));
         }
         else
+        {
             tokens.Add(new Token("Order.CreatedOn", order.CreatedOnUtc.ToString("D")));
+        }
 
         var orderUrl = await RouteUrlAsync(order.StoreId, NopRouteNames.Standard.ORDER_DETAILS, new { orderId = order.Id });
         tokens.Add(new Token("Order.OrderURLForCustomer", orderUrl, true));
@@ -1257,7 +1271,7 @@ public partial class MessageTokenProvider : IMessageTokenProvider
     public virtual async Task AddReturnRequestTokensAsync(IList<Token> tokens, ReturnRequest returnRequest, Order order, OrderItem orderItem, int languageId)
     {
         if (orderItem != null)
-        { 
+        {
             var product = await _productService.GetProductByIdAsync(orderItem.ProductId);
             tokens.Add(new Token("ReturnRequest.OrderId", orderItem.OrderId));
             tokens.Add(new Token("ReturnRequest.Product.Name", await _localizationService.GetLocalizedAsync(product, x => x.Name, languageId)));
@@ -1275,7 +1289,7 @@ public partial class MessageTokenProvider : IMessageTokenProvider
         }
 
         if (order != null)
-        { 
+        {
             var withdrawalUrl = await RouteUrlAsync(routeName: NopRouteNames.Standard.RETURN_REQUEST,
                 routeValues: new { orderId = order.Id, token = await _genericAttributeService.GetAttributeAsync<string>(order, NopOrderDefaults.WithdrawalTokenAttribute) });
 
@@ -1320,8 +1334,7 @@ public partial class MessageTokenProvider : IMessageTokenProvider
     /// <returns>A task that represents the asynchronous operation</returns>
     public virtual async Task AddCustomerTokensAsync(IList<Token> tokens, int customerId)
     {
-        if (customerId <= 0)
-            throw new ArgumentOutOfRangeException(nameof(customerId));
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(customerId);
 
         var customer = await _customerService.GetCustomerByIdAsync(customerId);
 
@@ -1336,6 +1349,9 @@ public partial class MessageTokenProvider : IMessageTokenProvider
     /// <returns>A task that represents the asynchronous operation</returns>
     public virtual async Task AddCustomerTokensAsync(IList<Token> tokens, Customer customer)
     {
+        if (customer is null)
+            return;
+
         tokens.Add(new Token("Customer.Email", customer.Email));
         tokens.Add(new Token("Customer.Username", customer.Username));
         tokens.Add(new Token("Customer.FullName", await _customerService.GetCustomerFullNameAsync(customer)));
@@ -1377,6 +1393,24 @@ public partial class MessageTokenProvider : IMessageTokenProvider
 
         //event notification
         await _eventPublisher.EntityTokensAddedAsync(vendor, tokens);
+    }
+
+    /// <summary>
+    /// Add affiliate tokens
+    /// </summary>
+    /// <param name="tokens">List of already added tokens</param>
+    /// <param name="affiliate">Affiliate</param>
+    /// <returns>A task that represents the asynchronous operation</returns>
+    public virtual async Task AddAffiliateTokensAsync(IList<Token> tokens, Affiliate affiliate)
+    {
+        var affiliateAddress = await _addressService.GetAddressByIdAsync(affiliate.AddressId);
+        if (!string.IsNullOrEmpty(affiliateAddress?.Email))
+            tokens.Add(new Token("Affiliate.Email", affiliateAddress.Email));
+
+        tokens.Add(new Token("Affiliate.FriendlyUrlName", affiliate.FriendlyUrlName));
+
+        //event notification
+        await _eventPublisher.EntityTokensAddedAsync(affiliate, tokens);
     }
 
     /// <summary>
@@ -1706,6 +1740,10 @@ public partial class MessageTokenProvider : IMessageTokenProvider
 
             MessageTemplateSystemNames.PRIVATE_MESSAGE_NOTIFICATION => [TokenGroupNames.StoreTokens, TokenGroupNames.PrivateMessageTokens, TokenGroupNames.CustomerTokens],
             MessageTemplateSystemNames.NEW_VENDOR_ACCOUNT_APPLY_STORE_OWNER_NOTIFICATION => [TokenGroupNames.StoreTokens, TokenGroupNames.CustomerTokens, TokenGroupNames.VendorTokens],
+
+            MessageTemplateSystemNames.NEW_AFFILIATE_ACCOUNT_APPLY_STORE_OWNER_NOTIFICATION or
+            MessageTemplateSystemNames.AFFILIATE_ACCOUNT_ACTIVE_CUSTOMER_NOTIFICATION => [TokenGroupNames.StoreTokens, TokenGroupNames.CustomerTokens, TokenGroupNames.AffiliateTokens],
+
             MessageTemplateSystemNames.VENDOR_INFORMATION_CHANGE_STORE_OWNER_NOTIFICATION => [TokenGroupNames.StoreTokens, TokenGroupNames.VendorTokens],
             MessageTemplateSystemNames.GIFT_CARD_NOTIFICATION => [TokenGroupNames.StoreTokens, TokenGroupNames.GiftCardTokens],
 

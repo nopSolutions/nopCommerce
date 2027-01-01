@@ -414,7 +414,7 @@
 
                         <div class="card-footer">
                             <div class="form-group row">
-                                <div class="col-auto mr-auto">
+                                <div class="col-auto me-auto">
                                     <div class="form-text-row mb-2">
                                         <img alt="google maps" src="@Url.Content("~/css/admin/images/gmaps.ico")" />
                                         <a href="@Html.Raw(Model.ShippingAddressGoogleMapsUrl)" style="margin-bottom: 10px;" target="_blank">@T("Admin.Orders.Fields.ShippingAddress.ViewOnGoogleMaps")</a>
@@ -533,7 +533,7 @@
 
                         <div class="card-footer">
                             <div class="form-group row">
-                                <div class="col-auto mr-auto">
+                                <div class="col-auto me-auto">
                                     <div class="form-text-row mb-2">
                                         <img alt="google maps" src="@Url.Content("~/css/admin/images/gmaps.ico")" />
                                         <a href="@Html.Raw(Model.PickupAddressGoogleMapsUrl)" style="margin-bottom: 10px;" target="_blank">@T("Admin.Orders.Fields.PickupAddress.ViewOnGoogleMaps")</a>
@@ -595,20 +595,18 @@
                                 <div id="divShippingMethod">
                                     <nop-editor asp-for="ShippingMethod" />
                                 </div>
-                                <span class="input-group-append">
-                                    <button type="submit" onclick="toggleEditShippingMethod(true);return false;" id="btnEditShippingMethod" class="btn btn-primary">
-                                        @T("Admin.Common.Edit")
-                                    </button>
+                                <button type="submit" onclick="toggleEditShippingMethod(true);return false;" id="btnEditShippingMethod" class="btn btn-primary">
+                                    @T("Admin.Common.Edit")
+                                </button>
 
-                                    <button type="submit" id="btnSaveShippingMethod" name="save-shipping-method" class="btn btn-primary">
-                                        @T("Admin.Common.Save")
-                                    </button>
-                                    <nop-action-confirmation asp-button-id="btnSaveShippingMethod" />
+                                <button type="submit" id="btnSaveShippingMethod" name="save-shipping-method" class="btn btn-primary">
+                                    @T("Admin.Common.Save")
+                                </button>
+                                <nop-action-confirmation asp-button-id="btnSaveShippingMethod" />
 
-                                    <button type="submit" onclick="toggleEditShippingMethod(false);return false;" id="btnCancelShippingMethod" class="btn btn-secondary">
-                                        @T("Admin.Common.Cancel")
-                                    </button>
-                                </span>
+                                <button type="submit" onclick="toggleEditShippingMethod(false);return false;" id="btnCancelShippingMethod" class="btn btn-secondary">
+                                    @T("Admin.Common.Cancel")
+                                </button>
                             </div>
                         }
                         else

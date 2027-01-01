@@ -118,14 +118,19 @@ public partial class StateProvinceService : IStateProvinceService
                 select sp;
             var stateProvinces = await query.ToListAsync();
 
-            if (languageId > 0)
-                //we should sort states by localized names when they have the same display order
-            {
-                stateProvinces = await stateProvinces.ToAsyncEnumerable()
-                    .OrderBy(c => c.DisplayOrder)
-                    .ThenBy(async (c, _) => await _localizationService.GetLocalizedAsync(c, x => x.Name, languageId))
-                    .ToListAsync();
-            }
+            if (languageId <= 0) 
+                return stateProvinces;
+
+            var localizedNames = new Dictionary<int, string>();
+
+            foreach (var stateProvince in stateProvinces)
+                localizedNames[stateProvince.Id] = await _localizationService.GetLocalizedAsync(stateProvince, x => x.Name, languageId);
+
+            //we should sort states by localized names when they have the same display order
+            stateProvinces = stateProvinces
+                .OrderBy(sp => sp.DisplayOrder)
+                .ThenBy(sp => localizedNames.TryGetValue(sp.Id, out var name) ? name : sp.Name)
+                .ToList();
 
             return stateProvinces;
         });

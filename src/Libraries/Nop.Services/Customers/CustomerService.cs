@@ -1,8 +1,6 @@
 ﻿using System.Xml;
 using Nop.Core;
 using Nop.Core.Caching;
-using Nop.Core.Domain.Blogs;
-using Nop.Core.Domain.Catalog;
 using Nop.Core.Domain.Common;
 using Nop.Core.Domain.Customers;
 using Nop.Core.Domain.Orders;
@@ -25,9 +23,7 @@ public partial class CustomerService : ICustomerService
     protected readonly CustomerSettings _customerSettings;
     protected readonly IGenericAttributeService _genericAttributeService;
     protected readonly IHtmlFormatter _htmlFormatter;
-    protected readonly INopDataProvider _dataProvider;
     protected readonly IRepository<Address> _customerAddressRepository;
-    protected readonly IRepository<BlogComment> _blogCommentRepository;
     protected readonly IRepository<Customer> _customerRepository;
     protected readonly IRepository<CustomerAddressMapping> _customerAddressMappingRepository;
     protected readonly IRepository<CustomerCustomerRoleMapping> _customerCustomerRoleMappingRepository;
@@ -36,8 +32,6 @@ public partial class CustomerService : ICustomerService
     protected readonly IRepository<GenericAttribute> _gaRepository;
     protected readonly IRepository<Order> _orderRepository;
     protected readonly IRepository<PrivateMessage> _privateMessageRepository;
-    protected readonly IRepository<ProductReview> _productReviewRepository;
-    protected readonly IRepository<ProductReviewHelpfulness> _productReviewHelpfulnessRepository;
     protected readonly IRepository<ShoppingCartItem> _shoppingCartRepository;
     protected readonly IShortTermCacheManager _shortTermCacheManager;
     protected readonly IStaticCacheManager _staticCacheManager;
@@ -52,9 +46,7 @@ public partial class CustomerService : ICustomerService
     public CustomerService(CustomerSettings customerSettings,
         IGenericAttributeService genericAttributeService,
         IHtmlFormatter htmlFormatter,
-        INopDataProvider dataProvider,
         IRepository<Address> customerAddressRepository,
-        IRepository<BlogComment> blogCommentRepository,
         IRepository<Customer> customerRepository,
         IRepository<CustomerAddressMapping> customerAddressMappingRepository,
         IRepository<CustomerCustomerRoleMapping> customerCustomerRoleMappingRepository,
@@ -63,8 +55,6 @@ public partial class CustomerService : ICustomerService
         IRepository<GenericAttribute> gaRepository,
         IRepository<Order> orderRepository,
         IRepository<PrivateMessage> privateMessageRepository,
-        IRepository<ProductReview> productReviewRepository,
-        IRepository<ProductReviewHelpfulness> productReviewHelpfulnessRepository,
         IRepository<ShoppingCartItem> shoppingCartRepository,
         IShortTermCacheManager shortTermCacheManager,
         IStaticCacheManager staticCacheManager,
@@ -75,9 +65,7 @@ public partial class CustomerService : ICustomerService
         _customerSettings = customerSettings;
         _genericAttributeService = genericAttributeService;
         _htmlFormatter = htmlFormatter;
-        _dataProvider = dataProvider;
         _customerAddressRepository = customerAddressRepository;
-        _blogCommentRepository = blogCommentRepository;
         _customerRepository = customerRepository;
         _customerAddressMappingRepository = customerAddressMappingRepository;
         _customerCustomerRoleMappingRepository = customerCustomerRoleMappingRepository;
@@ -86,8 +74,6 @@ public partial class CustomerService : ICustomerService
         _gaRepository = gaRepository;
         _orderRepository = orderRepository;
         _privateMessageRepository = privateMessageRepository;
-        _productReviewRepository = productReviewRepository;
-        _productReviewHelpfulnessRepository = productReviewHelpfulnessRepository;
         _shoppingCartRepository = shoppingCartRepository;
         _shortTermCacheManager = shortTermCacheManager;
         _staticCacheManager = staticCacheManager;
@@ -304,8 +290,7 @@ public partial class CustomerService : ICustomerService
         var customersWithCarts =
             from c in customers
             join item in items on c.Id equals item.CustomerId
-            //we change ordering for the MySQL engine to avoid problems with the ONLY_FULL_GROUP_BY server property that is set by default since the 5.7.5 version
-            orderby _dataProvider.ConfigurationName == "MySql" ? c.CreatedOnUtc : item.CreatedOnUtc descending
+            orderby item.CreatedOnUtc descending
             select c;
 
         return await customersWithCarts.Distinct().ToPagedListAsync(pageIndex, pageSize);
@@ -322,8 +307,7 @@ public partial class CustomerService : ICustomerService
     public virtual async Task<Customer> GetShoppingCartCustomerAsync(IList<ShoppingCartItem> shoppingCart)
     {
         var customerId = shoppingCart.FirstOrDefault()?.CustomerId;
-
-        return customerId.HasValue && customerId != 0 ? await GetCustomerByIdAsync(customerId.Value) : null;
+        return await GetCustomerByIdAsync(customerId ?? 0);
     }
 
     /// <summary>
@@ -671,45 +655,60 @@ public partial class CustomerService : ICustomerService
     /// A task that represents the asynchronous operation
     /// The task result contains the number of deleted customers
     /// </returns>
-    public virtual async Task<int> DeleteGuestCustomersAsync(DateTime? createdFromUtc, DateTime? createdToUtc, bool onlyWithoutShoppingCart)
+    public virtual async Task<int> DeleteGuestCustomersAsync(DateTime? createdFromUtc, DateTime? createdToUtc,
+        bool onlyWithoutShoppingCart)
     {
         var guestRole = await GetCustomerRoleBySystemNameAsync(NopCustomerDefaults.GuestsRoleName);
 
-        var allGuestCustomers =
-            from guest in _customerRepository.Table
+        var allGuestCustomers = from guest in _customerRepository.Table
             join ccm in _customerCustomerRoleMappingRepository.Table on guest.Id equals ccm.CustomerId
             where ccm.CustomerRoleId == guestRole.Id
             select guest;
 
+        //build the base filter query (same logic as before, no temp tables yet)
         var guestsToDelete =
             from guest in _customerRepository.Table
             join g in allGuestCustomers on guest.Id equals g.Id
             from sCart in _shoppingCartRepository.Table.Where(sci => sci.CustomerId == guest.Id).DefaultIfEmpty()
             from order in _orderRepository.Table.Where(o => o.CustomerId == guest.Id).DefaultIfEmpty()
-            from blogComment in _blogCommentRepository.Table.Where(o => o.CustomerId == guest.Id).DefaultIfEmpty()
-            from productReview in _productReviewRepository.Table.Where(o => o.CustomerId == guest.Id).DefaultIfEmpty()
-            from productReviewHelpfulness in _productReviewHelpfulnessRepository.Table.Where(o => o.CustomerId == guest.Id).DefaultIfEmpty()
-            where (!onlyWithoutShoppingCart || sCart == null) &&
-                order == null && blogComment == null && productReview == null && productReviewHelpfulness == null &&
-                !guest.IsSystemAccount &&
-                (createdFromUtc == null || guest.CreatedOnUtc > createdFromUtc) &&
-                (createdToUtc == null || guest.CreatedOnUtc < createdToUtc)
-            select new { CustomerId = guest.Id };
+            where !guest.IsSystemAccount && order == null &&
+                  (!onlyWithoutShoppingCart || sCart == null) &&
+                  (createdFromUtc == null || guest.CreatedOnUtc > createdFromUtc) &&
+                  (createdToUtc == null || guest.CreatedOnUtc < createdToUtc)
+            select guest.Id;
 
-        await using var tmpGuests = await _dataProvider.CreateTempDataStorageAsync("tmp_guestsToDelete", guestsToDelete);
-        await using var tmpAddresses = await _dataProvider.CreateTempDataStorageAsync("tmp_guestsAddressesToDelete",
-            _customerAddressMappingRepository.Table
-                .Where(ca => tmpGuests.Any(c => c.CustomerId == ca.CustomerId))
-                .Select(ca => new { AddressId = ca.AddressId }));
+        var totalRecordsDeleted = 0;
 
-        //delete guests
-        var totalRecordsDeleted = await _customerRepository.DeleteAsync(c => tmpGuests.Any(tmp => tmp.CustomerId == c.Id));
+        while (true)
+        {
+            //grab just one small batch of IDs — short, fast query
+            var batch = await guestsToDelete
+                .Take(_customerSettings.DeleteGuestCustomersBatchSize)
+                .ToArrayAsync();
 
-        //delete attributes
-        await _gaRepository.DeleteAsync(ga => tmpGuests.Any(c => c.CustomerId == ga.EntityId) && ga.KeyGroup == nameof(Customer));
+            //no more guests to delete — we're done
+            if (!batch.Any())
+                break;
 
-        //delete m -> m addresses
-        await _customerAddressRepository.DeleteAsync(a => tmpAddresses.Any(tmp => tmp.AddressId == a.Id));
+            //get addresses
+            var addressIds = await _customerAddressMappingRepository.Table
+                .Where(ca => batch.Contains(ca.CustomerId))
+                .Select(ca => ca.AddressId)
+                .ToListAsync();
+
+            //delete customers
+            await _customerRepository.DeleteAsync(c => batch.Contains(c.Id));
+
+            //delete their generic attributes
+            await _gaRepository.DeleteAsync(ga =>
+                batch.Contains(ga.EntityId) && ga.KeyGroup == nameof(Customer));
+
+            //delete their addresses
+            if (addressIds.Any())
+                await _customerAddressRepository.DeleteAsync(a => addressIds.Contains(a.Id));
+
+            totalRecordsDeleted += batch.Length;
+        }
 
         return totalRecordsDeleted;
     }
@@ -1480,14 +1479,15 @@ public partial class CustomerService : ICustomerService
     {
         ArgumentNullException.ThrowIfNull(customer);
 
+        if (string.IsNullOrEmpty(token))
+            return false;
+
         var cPrt = await _genericAttributeService.GetAttributeAsync<string>(customer, NopCustomerDefaults.PasswordRecoveryTokenAttribute);
+        
         if (string.IsNullOrEmpty(cPrt))
             return false;
 
-        if (!cPrt.Equals(token, StringComparison.InvariantCultureIgnoreCase))
-            return false;
-
-        return true;
+        return CommonHelper.FixedTimeEquals(cPrt, token);
     }
 
     /// <summary>

@@ -33,6 +33,7 @@ using Nop.Services.Media;
 using Nop.Services.Messages;
 using Nop.Services.Orders;
 using Nop.Services.PriceLists;
+using Nop.Services.Security;
 using Nop.Services.Seo;
 using Nop.Services.Shipping;
 using Nop.Services.Shipping.Date;
@@ -72,6 +73,7 @@ public partial class ImportManager : IImportManager
     protected readonly INewsLetterSubscriptionTypeService _newsLetterSubscriptionTypeService;
     protected readonly INopFileProvider _fileProvider;
     protected readonly IOrderService _orderService;
+    protected readonly IPermissionService _permissionService;
     protected readonly IPictureService _pictureService;
     protected readonly IPriceListService _priceListService;
     protected readonly IProductAttributeService _productAttributeService;
@@ -122,6 +124,7 @@ public partial class ImportManager : IImportManager
         INewsLetterSubscriptionTypeService newsLetterSubscriptionTypeService,
         INopFileProvider fileProvider,
         IOrderService orderService,
+        IPermissionService permissionService,
         IPictureService pictureService,
         IPriceListService priceListService,
         IProductAttributeService productAttributeService,
@@ -167,6 +170,7 @@ public partial class ImportManager : IImportManager
         _newsLetterSubscriptionService = newsLetterSubscriptionService;
         _newsLetterSubscriptionTypeService = newsLetterSubscriptionTypeService;
         _orderService = orderService;
+        _permissionService = permissionService;
         _pictureService = pictureService;
         _priceListService = priceListService;
         _productAttributeService = productAttributeService;
@@ -675,10 +679,10 @@ public partial class ImportManager : IImportManager
             manager.CurrentLanguage = language;
             manager.ReadLocalizedFromXlsx(lWorksheet, iRow);
 
+            string localizedName = null;
+
             foreach (var property in manager.GetLocalizedProperties)
             {
-                string localizedName = null;
-
                 switch (property.PropertyName)
                 {
                     case "Name":
@@ -726,10 +730,10 @@ public partial class ImportManager : IImportManager
             manager.CurrentLanguage = language;
             manager.ReadLocalizedFromXlsx(lWorksheet, iRow);
 
+            string localizedName = null;
+
             foreach (var property in manager.GetLocalizedProperties)
             {
-                string localizedName = null;
-
                 switch (property.PropertyName)
                 {
                     case "Name":
@@ -1109,7 +1113,19 @@ public partial class ImportManager : IImportManager
             return string.Empty;
 
         if (!Uri.IsWellFormedUriString(urlString, UriKind.Absolute))
-            return urlString;
+        {
+            var fullPath = _fileProvider.GetFullPath(urlString);
+
+            if (!_fileProvider.FileExists(fullPath))
+                return string.Empty;
+
+            var imageContentType = _pictureService.GetPictureContentTypeByFileExtension(_fileProvider.GetFileExtension(urlString));
+            
+            if (imageContentType == null) 
+                return string.Empty;
+
+            return fullPath;
+        }
 
         if (!_catalogSettings.ExportImportAllowDownloadImages)
             return string.Empty;
@@ -1120,6 +1136,11 @@ public partial class ImportManager : IImportManager
 
         var fileName = _fileProvider.GetFileName(urlString);
         if (string.IsNullOrEmpty(fileName))
+            return string.Empty;
+
+        var contentType = _pictureService.GetPictureContentTypeByFileExtension(_fileProvider.GetFileExtension(urlString));
+
+        if (contentType == null)
             return string.Empty;
 
         var filePath = _fileProvider.Combine(tempDirectory, fileName);
@@ -1471,8 +1492,8 @@ public partial class ImportManager : IImportManager
             // Resolve
             var importManager = EngineContext.Current.Resolve<IImportManager>(scope);
 
-            using var sr = new StreamReader(path);
-            await importManager.ImportProductsFromXlsxAsync(sr.BaseStream);
+            using (var sr = new StreamReader(path)) 
+                await importManager.ImportProductsFromXlsxAsync(sr.BaseStream);
 
             try
             {
@@ -1640,6 +1661,12 @@ public partial class ImportManager : IImportManager
 
         var manager = new PropertyManager<PriceList>(defaultProperties, _catalogSettings);
 
+        if (_catalogSettings.ExportImportUseDropdownlistsForAssociatedEntities)
+        {
+            manager.SetSelectList("PriceCalculationType",
+                await PriceCalculationTypeEnum.PercentageDecrease.ToSelectListAsync(useLocalization: false));
+        }
+
         var priceListItemProperties = new[]
         {
             new PropertyByName<PriceListItem>("Sku"),
@@ -1756,7 +1783,7 @@ public partial class ImportManager : IImportManager
             return;
 
         var sku = priceListItemManager.GetDefaultProperty(nameof(Product.Sku)).StringValue;
-        var manualPrice = priceListItemManager.GetDefaultProperty(nameof(PriceListItem.ManualPrice)).DecimalValue;
+        var manualPrice = priceListItemManager.GetDefaultProperty(nameof(PriceListItem.ManualPrice)).DecimalValueNullable;
 
         var priceListItemProduct = await _productService.GetProductBySkuAsync(sku);
         var priceListItem = (await _priceListService.GetPriceListItemsByPriceListIdAsync(lastLoadedPriceList.Id))
@@ -1782,7 +1809,7 @@ public partial class ImportManager : IImportManager
     }
 
     /// <returns>A task that represents the asynchronous operation</returns>
-    protected virtual async Task ImportProductLocalizedAsync(Product product, ImportProductMetadata metadata, int iRow, IList<Language> languages)
+    protected virtual async Task ImportProductLocalizedAsync(Product product, ImportProductMetadata metadata, int iRow, IList<Language> languages, Vendor currentVendor)
     {
         if (metadata.LocalizedWorksheets.Any())
         {
@@ -1796,10 +1823,10 @@ public partial class ImportManager : IImportManager
                 manager.CurrentLanguage = language;
                 manager.ReadLocalizedFromXlsx(lWorksheet, iRow);
 
+                string localizedName = null;
+
                 foreach (var property in manager.GetLocalizedProperties)
                 {
-                    string localizedName = null;
-
                     switch (property.PropertyName)
                     {
                         case "Name":
@@ -1807,10 +1834,10 @@ public partial class ImportManager : IImportManager
                             await _localizedEntityService.SaveLocalizedValueAsync(product, p => p.Name, localizedName, language.Id);
                             break;
                         case "ShortDescription":
-                            await _localizedEntityService.SaveLocalizedValueAsync(product, p => p.ShortDescription, property.StringValue, language.Id);
+                            await _localizedEntityService.SaveLocalizedValueAsync(product, p => p.ShortDescription, currentVendor != null ? CommonHelper.EnsureOnlyAllowedHtml(property.StringValue) : property.StringValue, language.Id);
                             break;
                         case "FullDescription":
-                            await _localizedEntityService.SaveLocalizedValueAsync(product, p => p.FullDescription, property.StringValue, language.Id);
+                            await _localizedEntityService.SaveLocalizedValueAsync(product, p => p.FullDescription, currentVendor != null ? CommonHelper.EnsureOnlyAllowedHtml(property.StringValue) : property.StringValue, language.Id);
                             break;
                         case "MetaKeywords":
                             await _localizedEntityService.SaveLocalizedValueAsync(product, p => p.MetaKeywords, property.StringValue, language.Id);
@@ -1830,6 +1857,12 @@ public partial class ImportManager : IImportManager
                 }
             }
         }
+    }
+
+    /// <returns>A task that represents the asynchronous operation</returns>
+    protected virtual async Task ImportProductLocalizedAsync(Product product, ImportProductMetadata metadata, int iRow, IList<Language> languages)
+    {
+        await ImportProductLocalizedAsync(product, metadata, iRow, languages, await _workContext.GetCurrentVendorAsync());
     }
 
     #endregion
@@ -1941,6 +1974,9 @@ public partial class ImportManager : IImportManager
         var countries = await _countryService.GetAllCountriesAsync();
         var states = await _stateProvinceService.GetStateProvincesAsync();
 
+        var isCurrentCustomerAdmin = await _customerService.IsAdminAsync(await _workContext.GetCurrentCustomerAsync());
+        var isManageAclGranted = await _permissionService.AuthorizeAsync(StandardPermission.Configuration.MANAGE_ACL);
+
         while (true)
         {
             var allColumnsAreEmpty = manager.GetDefaultProperties
@@ -1953,8 +1989,16 @@ public partial class ImportManager : IImportManager
             manager.ReadDefaultFromXlsx(defaultWorksheet, iRow);
 
             var customerGuid = manager.GetDefaultProperty("CustomerGuid").GuidValue;
-            var customer = await _customerService.GetCustomerByGuidAsync(customerGuid) ??
-                           await _customerService.GetCustomerByEmailAsync(manager.GetDefaultProperty("Email").StringValue);
+            var customer = await _customerService.GetCustomerByGuidAsync(customerGuid)
+                ?? await _customerService.GetCustomerByEmailAsync(manager.GetDefaultProperty("Email").StringValue);
+
+            //ensure that the current customer cannot change data of "Administrators" if he's not an admin himself
+            if (customer != null && await _customerService.IsAdminAsync(customer) && !isCurrentCustomerAdmin)
+            {
+                iRow++;
+
+                continue;
+            }
 
             int? avatarPictureId = null;
             string password = null;
@@ -2114,23 +2158,26 @@ public partial class ImportManager : IImportManager
             else
                 await _customerService.UpdateCustomerAsync(customer);
 
-            var customerRoles = await _customerService.GetCustomerRolesAsync(customer);
-
-            foreach (var roleId in rolesToSave)
+            if (isManageAclGranted)
             {
-                var role = allRoles.FirstOrDefault(r => r.Id == roleId);
+                var customerRoles = await _customerService.GetCustomerRolesAsync(customer);
 
-                if (role == null || customerRoles.Any(cr => cr.Id == roleId))
-                    continue;
+                foreach (var roleId in rolesToSave)
+                {
+                    var role = allRoles.FirstOrDefault(r => r.Id == roleId);
 
-                await _customerService.AddCustomerRoleMappingAsync(
-                    new CustomerCustomerRoleMapping { CustomerId = customer.Id, CustomerRoleId = roleId });
-            }
+                    if (role == null || customerRoles.Any(cr => cr.Id == roleId))
+                        continue;
 
-            if (!isNew && rolesToSave.Any())
-            {
-                foreach (var customerRole in customerRoles.Where(cr => !rolesToSave.Contains(cr.Id)).ToList())
-                    await _customerService.RemoveCustomerRoleMappingAsync(customer, customerRole);
+                    await _customerService.AddCustomerRoleMappingAsync(
+                        new CustomerCustomerRoleMapping { CustomerId = customer.Id, CustomerRoleId = roleId });
+                }
+
+                if (!isNew && rolesToSave.Any())
+                {
+                    foreach (var customerRole in customerRoles.Where(cr => !rolesToSave.Contains(cr.Id)).ToList())
+                        await _customerService.RemoveCustomerRoleMappingAsync(customer, customerRole);
+                }
             }
 
             if (avatarPictureId.HasValue)
@@ -2318,10 +2365,10 @@ public partial class ImportManager : IImportManager
                         product.Name = property.StringValue;
                         break;
                     case "ShortDescription":
-                        product.ShortDescription = property.StringValue;
+                        product.ShortDescription = currentVendor != null ? CommonHelper.EnsureOnlyAllowedHtml(property.StringValue) : property.StringValue;
                         break;
                     case "FullDescription":
-                        product.FullDescription = property.StringValue;
+                        product.FullDescription = currentVendor != null ? CommonHelper.EnsureOnlyAllowedHtml(property.StringValue) : property.StringValue;
                         break;
                     case "Vendor":
                         //vendor can't change this field
@@ -2421,6 +2468,18 @@ public partial class ImportManager : IImportManager
                         break;
                     case "RecurringTotalCycles":
                         product.RecurringTotalCycles = property.IntValue;
+                        break;
+                    case "SpecifyAffiliateCommission":
+                        product.SpecifyAffiliateCommission = property.BooleanValue;
+                        break;
+                    case "AffiliateUsePercentage":
+                        product.AffiliateUsePercentage = property.BooleanValue;
+                        break;
+                    case "AffiliateCommissionAmount":
+                        product.AffiliateCommissionAmount = property.DecimalValueNullable;
+                        break;
+                    case "AffiliateCommissionPercentage":
+                        product.AffiliateCommissionPercentage = property.DecimalValueNullable;
                         break;
                     case "IsRental":
                         product.IsRental = property.BooleanValue;
@@ -2658,7 +2717,7 @@ public partial class ImportManager : IImportManager
             await _urlRecordService.SaveSlugAsync(product, await _urlRecordService.ValidateSeNameAsync(product, seName, product.Name, true), 0);
 
             //save product localized data
-            await ImportProductLocalizedAsync(product, metadata, iRow, languages);
+            await ImportProductLocalizedAsync(product, metadata, iRow, languages, currentVendor);
 
             tempProperty = metadata.Manager.GetDefaultProperty("Categories");
 
@@ -3315,7 +3374,9 @@ public partial class ImportManager : IImportManager
         var allOrdersByGuids = await _orderService.GetOrdersByGuidsAsync(metadata.AllOrderGuids.ToArray());
 
         //performance optimization, load all customers by guid in one SQL request
-        var allCustomersByGuids = await _customerService.GetCustomersByGuidsAsync(metadata.AllCustomerGuids.ToArray());
+        var allCustomersByGuids = (await _customerService.GetCustomersByGuidsAsync(metadata.AllCustomerGuids.ToArray()))
+            .Where(customer => customer is not null)
+            .ToList();
 
         Order lastLoadedOrder = null;
 
@@ -3435,6 +3496,12 @@ public partial class ImportManager : IImportManager
                         break;
                     case "AffiliateId":
                         order.AffiliateId = property.IntValue;
+                        break;
+                    case "AffiliateCommissionId":
+                        order.AffiliateCommissionId = property.IntValueNullable;
+                        break;
+                    case "AffiliateCommissionAmount":
+                        order.AffiliateCommissionAmount = property.DecimalValueNullable;
                         break;
                     case "PaymentMethodSystemName":
                         order.PaymentMethodSystemName = property.StringValue;

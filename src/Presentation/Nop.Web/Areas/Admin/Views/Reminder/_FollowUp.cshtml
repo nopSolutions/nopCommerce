@@ -22,14 +22,14 @@
 				<div class="col-sm-8 @Html.IdFor(m => Model[i].Enabled)-followup-block">
 					<div class="row">
 						<div class="col-3">
-							@Html.EditorFor(m => m[i].DelayBeforeSend)
+                            <input asp-for="@Model[i].DelayBeforeSend" type="number" value="@Model[i].DelayBeforeSend" class="form-control input-sm" />
 						</div>
 						<div class="col-auto" style="width: 150px;">
 							<nop-select asp-for="@Model[i].DelayPeriodId" asp-items="@(await ((MessageDelayPeriod)@Model[i].DelayPeriodId).ToSelectListAsync())" style="max-width: 200px;" />
 							<span asp-validation-for="@Model[i].DelayPeriodId"></span>
 						</div>
 						<div class="col-auto label-wrapper">
-							<div title='@T("Admin.Promotions.Reminder.FollowUp.DelayBeforeSend.Hint")' data-toggle='tooltip' class='ico-help'><i class='fas fa-circle-question'></i></div>
+							<div title='@T("Admin.Promotions.Reminder.FollowUp.DelayBeforeSend.Hint")' data-bs-toggle='tooltip' class='ico-help'><i class='fas fa-circle-question'></i></div>
 						</div>
 					</div>
 					<span asp-validation-for="@Model[i].DelayBeforeSend"></span>

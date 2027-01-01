@@ -46,7 +46,7 @@
             <span asp-validation-for="IsPasswordProtected"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="IsPasswordProtected">
+    <div class="nested-setting">
         <div class="form-group row advanced-setting">
             <div class="col-md-3">
                 <nop-label asp-for="Password" />
@@ -56,7 +56,7 @@
                 <span asp-validation-for="Password"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
     @await Component.InvokeAsync(typeof(AclCustomerRolesViewComponent), Model)
     <div class="form-group row advanced-setting">
         <div class="col-md-3">

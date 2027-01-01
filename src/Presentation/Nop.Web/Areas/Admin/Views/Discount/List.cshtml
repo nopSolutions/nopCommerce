@@ -12,21 +12,22 @@
     var hideSearchBlock = await genericAttributeService.GetAttributeAsync<bool>(await workContext.GetCurrentCustomerAsync(), hideSearchBlockAttributeName);
 }
 
-
-<div class="content-header clearfix">
-    <h1 class="float-left">
-        @T("Admin.Promotions.Discounts")
-    </h1>
-    <div class="float-right">
-        <a asp-action="Create" class="btn btn-primary">
-            <i class="fas fa-square-plus"></i>
-            @T("Admin.Common.AddNew")
-        </a>
-        @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.DiscountListButtons, additionalData = Model })
+<div class="app-content-header">
+    <div class="container-fluid">
+        <h1>
+            @T("Admin.Promotions.Discounts")
+        </h1>
+        <div class="app-content-header-actions">
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="fas fa-square-plus"></i>
+                @T("Admin.Common.AddNew")
+            </a>
+            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.DiscountListButtons, additionalData = Model })
+        </div>
     </div>
 </div>
 
-<section class="content">
+<section class="app-content">
     <div class="container-fluid">
     <div class="form-horizontal">
         <div class="cards-group">

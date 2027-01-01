@@ -105,7 +105,7 @@ public class FixedByWeightByTotalComputationMethod : BasePlugin, IShippingRateCo
 
         //percentage rate of subtotal
         if (shippingByWeightByTotalRecord.PercentageRateOfSubtotal > decimal.Zero)
-            shippingTotal += Math.Round((decimal)((((float)subTotal) * ((float)shippingByWeightByTotalRecord.PercentageRateOfSubtotal)) / 100f), 2);
+            shippingTotal += Math.Round(subTotal * shippingByWeightByTotalRecord.PercentageRateOfSubtotal / 100m, 2);
 
         return Math.Max(shippingTotal, decimal.Zero);
     }

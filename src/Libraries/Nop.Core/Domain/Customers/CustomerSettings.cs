@@ -232,6 +232,11 @@ public partial class CustomerSettings : ISettings
     /// </summary>
     public int DeleteGuestTaskOlderThanMinutes { get; set; }
 
+    /// <summary>
+    /// Gets or sets the number of guest customer records to delete in a single batch
+    /// </summary>
+    public int DeleteGuestCustomersBatchSize { get; set; }
+
     #region Form fields
 
     /// <summary>

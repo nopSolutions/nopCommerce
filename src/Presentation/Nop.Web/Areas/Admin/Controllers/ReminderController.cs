@@ -95,7 +95,7 @@ public partial class ReminderController : BaseAdminController
             async Task updateFollowUpsAsync(List<FollowUpModel> followUpModels)
             {
                 foreach (var folowUp in followUpModels)
-                    await _reminderService.UpdateFollowUpAsync(folowUp.Name, storeId, folowUp.Enabled, folowUp.DelayBeforeSend, (MessageDelayPeriod)folowUp.DelayPeriodId);
+                    await _reminderService.UpdateFollowUpAsync(folowUp.Name, storeId, folowUp.Enabled, (int)folowUp.DelayBeforeSend, (MessageDelayPeriod)folowUp.DelayPeriodId);
             }
         }
 

@@ -221,6 +221,7 @@ public partial class ContactFormAttributeController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_SETTINGS)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ValueCreatePopup(int contactFormAttributeId)
     {
         var contactFormAttribute = await _contactFormAttributeService.GetAttributeByIdAsync(contactFormAttributeId);
@@ -266,6 +267,7 @@ public partial class ContactFormAttributeController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_SETTINGS)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ValueEditPopup(int id)
     {
         var contactFormAttributeValue = await _contactFormAttributeService.GetAttributeValueByIdAsync(id);

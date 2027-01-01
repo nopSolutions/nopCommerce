@@ -12,20 +12,24 @@
     var hideSearchBlock = await genericAttributeService.GetAttributeAsync<bool>(await workContext.GetCurrentCustomerAsync(), hideSearchBlockAttributeName);
 }
 
-<div class="content-header clearfix">
-    <h1 class="float-left">
-        @string.Format(T("Admin.Orders.Products.AddNew.Title1").Text, Model.OrderId)
-        <small>
-            <i class="fas fa-arrow-circle-left"></i>
-            <a asp-action="Edit" asp-route-id="@Model.OrderId">@T("Admin.Orders.Products.AddNew.BackToOrder")</a>
-        </small>
-    </h1>
-    <div class="float-right">
-        &nbsp;
+<div class="app-content-header">
+    <div class="container-fluid">
+        <h1>
+            @string.Format(T("Admin.Orders.Products.AddNew.Title1").Text, Model.OrderId)
+            <small>
+                <a asp-action="Edit" asp-route-id="@Model.OrderId">
+                    <i class="fas fa-arrow-circle-left"></i>
+                    @T("Admin.Orders.Products.AddNew.BackToOrder")
+                </a>
+            </small>
+        </h1>
+        <div class="app-content-header-actions">
+            &nbsp;
+        </div>
     </div>
 </div>
 
-<section class="content">
+<section class="app-content">
     <div class="container-fluid">
         <div class="form-horizontal">
             <div class="cards-group">

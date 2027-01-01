@@ -226,6 +226,7 @@ public partial class VendorAttributeController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_SETTINGS)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ValueCreatePopup(int vendorAttributeId)
     {
         //try to get a vendor attribute with the specified id
@@ -274,6 +275,7 @@ public partial class VendorAttributeController : BaseAdminController
 
     //edit
     [CheckPermission(StandardPermission.Configuration.MANAGE_SETTINGS)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ValueEditPopup(int id)
     {
         //try to get a vendor attribute value with the specified id

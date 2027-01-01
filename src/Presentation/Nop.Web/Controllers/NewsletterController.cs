@@ -82,9 +82,13 @@ public partial class NewsletterController : BasePublicController
         //try to subscribe a customer for all 'ticked by default' subscriptions in the current store
         if (subscribe)
         {
-            var subscriptionTypes = (await _newsLetterSubscriptionTypeService.GetAllNewsLetterSubscriptionTypesAsync(store.Id))
+            var subscriptionTypes = (await _newsLetterSubscriptionTypeService.GetAllNewsLetterSubscriptionTypesAsync(store.Id)).ToList();
+            var tickedByDefaultSubscriptionTypes = subscriptionTypes
                 .Where(type => type.TickedByDefault)
                 .ToList();
+
+            if (tickedByDefaultSubscriptionTypes.Any())
+                subscriptionTypes = tickedByDefaultSubscriptionTypes;
 
             var language = await _workContext.GetWorkingLanguageAsync();
 

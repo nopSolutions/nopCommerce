@@ -99,9 +99,11 @@ public partial class NopTabsTagHelper : TagHelper
 
         tabsTitlediv.InnerHtml.AppendHtml(await tabsTitle.RenderHtmlContentAsync());
         tabsContentout.InnerHtml.AppendHtml(await tabsContent.RenderHtmlContentAsync());
+        outputiner.InnerHtml.AppendHtml(await tabsTitlediv.RenderHtmlContentAsync());
+        outputiner.InnerHtml.AppendHtml(await tabsContentout.RenderHtmlContentAsync());
+
         //append data
-        output.Content.AppendHtml(await tabsTitlediv.RenderHtmlContentAsync());
-        output.Content.AppendHtml(await tabsContentout.RenderHtmlContentAsync());
+        output.Content.AppendHtml(await outputiner.RenderHtmlContentAsync());
 
         _ = bool.TryParse(RenderSelectedTabInput, out var renderSelectedTabInput);
         if (string.IsNullOrEmpty(RenderSelectedTabInput) || renderSelectedTabInput)
@@ -113,23 +115,11 @@ public partial class NopTabsTagHelper : TagHelper
             selectedTabInput.Attributes.Add("name", "selected-tab-name");
             selectedTabInput.Attributes.Add("value", _htmlHelper.GetSelectedTabName());
             output.PreContent.SetHtmlContent(await selectedTabInput.RenderHtmlContentAsync());
-
-            //render tabs script
-            if (output.Attributes.ContainsName("id"))
-            {
-                var script = new TagBuilder("script");
-                script.InnerHtml.AppendHtml(
-                    "$(function() {" +
-                    "bindBootstrapTabSelectEvent('" + output.Attributes["id"].Value + "', 'selected-tab-name');" +
-                    "});");
-                var scriptTag = await script.RenderHtmlContentAsync();
-                output.PostContent.SetHtmlContent(scriptTag);
-            }
         }
 
         output.TagName = "div";
 
-        var itemClass = "card card-primary card-outline card-outline-tabs nav-tabs-custom";
+        var itemClass = "nav-tabs-custom";
         //merge classes
         var classValue = output.Attributes.ContainsName("class")
             ? $"{output.Attributes["class"].Value} {itemClass}"

@@ -75,7 +75,9 @@
 
             if (row.CustomWishlistName && row.CustomWishlistName.length > 0)
             {
-                div += "<div>" + "@T("Enums.Nop.Core.Domain.Orders.ShoppingCartType.Wishlist")" + ": " + $('<div/>').text(row.CustomWishlistName).html() + "</div>";
+                var textRenderer = $.fn.dataTable.render.text().display;
+
+                div += "<div>" + "@T("Enums.Nop.Core.Domain.Orders.ShoppingCartType.Wishlist")" + ": " + textRenderer(row.CustomWishlistName) + "</div>";
             }
 
             return '<a href="' + link + '">' + data + '</a>' + div;

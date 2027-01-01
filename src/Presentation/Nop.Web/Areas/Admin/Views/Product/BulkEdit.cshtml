@@ -15,27 +15,31 @@
 @if (Model.LicenseCheckModel.BlockPages != true)
 {
     <form asp-controller="Product" asp-action="BulkEdit" method="post">
-        <div class="content-header clearfix">
-            <h1 class="float-left">
-                @T("Admin.Catalog.Products.BulkEdit")
-                <small>
-                    <i class="fas fa-arrow-circle-left"></i>
-                    <a asp-action="List">@T("Admin.Catalog.Products.BackToList")</a>
-                </small>
-            </h1>
-            <div class="float-right">
-                <button type="submit" id="bulk-edit-save-selected" name="bulk-edit-save-selected" class="btn btn-primary">
-                    <i class="far fa-save"></i>
-                    @T("Admin.Catalog.Products.BulkEdit.SaveSelected")
-                </button>
-                <button type="submit" id="bulk-edit-save-all" name="bulk-edit-save-all" class="btn btn-success">
-                    <i class="far fa-save"></i>
-                    @T("Admin.Catalog.Products.BulkEdit.SaveAll")
-                </button>
+        <div class="app-content-header">
+            <div class="container-fluid">
+                <h1>
+                    @T("Admin.Catalog.Products.BulkEdit")
+                    <small>
+                        <a asp-action="List">
+                            <i class="fas fa-arrow-circle-left"></i>
+                            @T("Admin.Catalog.Products.BackToList")
+                        </a>
+                    </small>
+                </h1>
+                <div class="app-content-header-actions">
+                    <button type="submit" id="bulk-edit-save-selected" name="bulk-edit-save-selected" class="btn btn-primary">
+                        <i class="far fa-save"></i>
+                        @T("Admin.Catalog.Products.BulkEdit.SaveSelected")
+                    </button>
+                    <button type="submit" id="bulk-edit-save-all" name="bulk-edit-save-all" class="btn btn-success">
+                        <i class="far fa-save"></i>
+                        @T("Admin.Catalog.Products.BulkEdit.SaveAll")
+                    </button>
+                </div>
             </div>
         </div>
 
-        <section class="content">
+        <section class="app-content">
             <div class="container-fluid">
                 <div class="form-horizontal">
                     <div class="cards-group">

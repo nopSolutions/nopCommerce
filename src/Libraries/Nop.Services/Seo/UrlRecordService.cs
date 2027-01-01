@@ -1162,10 +1162,10 @@ public partial class UrlRecordService : IUrlRecordService
             var records = await _staticCacheManager.GetAsync(
                 _staticCacheManager.PrepareKeyForDefaultCache(NopSeoDefaults.UrlRecordSlugLookupCacheKey),
                 async () => (await GetAllUrlRecordsAsync())
-                    .GroupBy(x => x.Slug.ToLower())
+                    .GroupBy(x => x.Slug.ToLowerInvariant())
                     .ToDictionary(g => g.Key, g => g.OrderByDescending(x => x.IsActive).ThenBy(x => x.Id).First()));
 
-            return records.TryGetValue(slug.ToLower(), out var record)
+            return records.TryGetValue(slug.ToLowerInvariant(), out var record)
                 ? record
                 : null;
         }

@@ -5,7 +5,7 @@
 }
 
 <form asp-controller="RfqAdmin" asp-action="Configure" method="post">
-    <section class="content">
+    <section class="app-content">
         <div class="container-fluid">
             <div class="card card-default">
                 <div class="card-body">
@@ -18,7 +18,7 @@
                             <span asp-validation-for="Enabled"></span>
                         </div>
                     </div>
-                    <nop-nested-setting asp-for="Enabled">
+                    <div class="nested-setting">
                         <div class="form-group row">
                             <div class="col-md-3">
                                 <nop-label asp-for="ShowCaptchaOnRequestPage" />
@@ -52,7 +52,7 @@
                                 <span asp-validation-for="AllowCustomerGenerateQuotePdf"></span>
                             </div>
                         </div>
-                    </nop-nested-setting>
+                    </div>
                     <div class="form-group row">
                         <div class="col-md-9 offset-md-3">
                             <input type="submit" name="save" class="btn btn-primary" value="@T("Admin.Common.Save")" />

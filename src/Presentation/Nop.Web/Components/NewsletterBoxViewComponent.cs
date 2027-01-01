@@ -5,12 +5,12 @@ using Nop.Web.Framework.Components;
 
 namespace Nop.Web.Components;
 
-public partial class NewsLetterBoxViewComponent : NopViewComponent
+public partial class NewsletterBoxViewComponent : NopViewComponent
 {
     protected readonly CustomerSettings _customerSettings;
     protected readonly INewsLetterModelFactory _newsLetterModelFactory;
 
-    public NewsLetterBoxViewComponent(CustomerSettings customerSettings, INewsLetterModelFactory newsLetterModelFactory)
+    public NewsletterBoxViewComponent(CustomerSettings customerSettings, INewsLetterModelFactory newsLetterModelFactory)
     {
         _customerSettings = customerSettings;
         _newsLetterModelFactory = newsLetterModelFactory;

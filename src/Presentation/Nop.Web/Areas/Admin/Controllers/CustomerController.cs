@@ -196,8 +196,7 @@ public partial class CustomerController : BaseAdminController
                     ctrlAttributes = form[controlId];
                     if (!StringValues.IsNullOrEmpty(ctrlAttributes))
                     {
-                        var selectedAttributeId = int.Parse(ctrlAttributes);
-                        if (selectedAttributeId > 0)
+                        if (int.TryParse(ctrlAttributes, out var selectedAttributeId) && selectedAttributeId > 0)
                         {
                             attributesXml = _customerAttributeParser.AddAttribute(attributesXml,
                                 attribute, selectedAttributeId.ToString());
@@ -212,8 +211,7 @@ public partial class CustomerController : BaseAdminController
                         foreach (var item in cblAttributes.ToString()
                                      .Split(_separator, StringSplitOptions.RemoveEmptyEntries))
                         {
-                            var selectedAttributeId = int.Parse(item);
-                            if (selectedAttributeId > 0)
+                            if (int.TryParse(item, out var selectedAttributeId) && selectedAttributeId > 0)
                             {
                                 attributesXml = _customerAttributeParser.AddAttribute(attributesXml,
                                     attribute, selectedAttributeId.ToString());
@@ -548,6 +546,13 @@ public partial class CustomerController : BaseAdminController
         if (customer == null || customer.Deleted)
             return RedirectToAction("List");
 
+        //ensure that the current customer cannot change data of "Administrators" if he's not an admin himself
+        if (await _customerService.IsAdminAsync(customer) && !await _customerService.IsAdminAsync(await _workContext.GetCurrentCustomerAsync()))
+        {
+            _notificationService.ErrorNotification("You're not allowed to edit administrators. Only administrators can do it.");
+            return RedirectToAction("Edit", new { id = customer.Id });
+        }
+
         //validate customer roles
         var allCustomerRoles = await _customerService.GetAllCustomerRolesAsync(true);
         var newCustomerRoles = new List<CustomerRole>();
@@ -590,7 +595,7 @@ public partial class CustomerController : BaseAdminController
             var customerAttributeWarnings = await _customerAttributeParser.GetAttributeWarningsAsync(customerAttributesXml);
             foreach (var error in customerAttributeWarnings)
                 ModelState.AddModelError(string.Empty, error);
-        }        
+        }
 
         if (ModelState.IsValid)
         {
@@ -876,6 +881,13 @@ public partial class CustomerController : BaseAdminController
         var customer = await _customerService.GetCustomerByIdAsync(id);
         if (customer == null)
             return RedirectToAction("List");
+
+        //ensure that the current customer cannot change data of "Administrators" if he's not an admin himself
+        if (await _customerService.IsAdminAsync(customer) && !await _customerService.IsAdminAsync(await _workContext.GetCurrentCustomerAsync()))
+        {
+            _notificationService.ErrorNotification("You're not allowed to edit administrators. Only administrators can do it.");
+            return RedirectToAction("Edit", new { id = customer.Id });
+        }
 
         await _genericAttributeService.SaveAttributeAsync(customer, NopCustomerDefaults.SelectedMultiFactorAuthenticationProviderAttribute, string.Empty);
 
@@ -1632,7 +1644,7 @@ public partial class CustomerController : BaseAdminController
                 .Split(_separator, StringSplitOptions.RemoveEmptyEntries)
                 .Select(x => Convert.ToInt32(x))
                 .ToArray();
-            customers.AddRange(await _customerService.GetCustomersByIdsAsync(ids));
+            customers.AddRange((await _customerService.GetCustomersByIdsAsync(ids)).Where(customer => customer is not null));
         }
 
         try
@@ -1689,7 +1701,7 @@ public partial class CustomerController : BaseAdminController
                 .Split(_separator, StringSplitOptions.RemoveEmptyEntries)
                 .Select(x => Convert.ToInt32(x))
                 .ToArray();
-            customers.AddRange(await _customerService.GetCustomersByIdsAsync(ids));
+            customers.AddRange((await _customerService.GetCustomersByIdsAsync(ids)).Where(customer => customer is not null));
         }
 
         try

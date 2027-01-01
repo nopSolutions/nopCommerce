@@ -191,7 +191,7 @@ public partial class DownloadController : BasePublicController
     public virtual async Task<IActionResult> GetOrderNoteFile(int orderNoteId)
     {
         var orderNote = await _orderService.GetOrderNoteByIdAsync(orderNoteId);
-        if (orderNote == null)
+        if (orderNote is not { DisplayToCustomer: true })
             return InvokeHttp404();
 
         var order = await _orderService.GetOrderByIdAsync(orderNote.OrderId);

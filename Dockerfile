@@ -1,5 +1,5 @@
 # create the build instance 
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0-alpine AS build
 
 ARG TARGETPLATFORM
 ARG BUILDPLATFORM
@@ -17,6 +17,7 @@ RUN dotnet publish Nop.Web.csproj -c Release -o /app/published
 WORKDIR /app/published
 
 RUN mkdir logs bin
+RUN chown -R app:app /app
 
 RUN chmod 775 App_Data \
               App_Data/DataProtectionKeys \
@@ -30,10 +31,10 @@ RUN chmod 775 App_Data \
               wwwroot/images \
               wwwroot/images/thumbs \
               wwwroot/images/uploaded \
-	      wwwroot/sitemaps
+			  wwwroot/sitemaps
 
 # create the runtime instance 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine AS runtime 
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine AS runtime 
 
 # add globalization support
 RUN apk add --no-cache icu-libs icu-data-full
@@ -50,5 +51,6 @@ COPY --from=build /app/published .
 
 ENV ASPNETCORE_URLS=http://+:80
 EXPOSE 80
-                            
+
+USER app
 ENTRYPOINT ["dotnet", "Nop.Web.dll"]

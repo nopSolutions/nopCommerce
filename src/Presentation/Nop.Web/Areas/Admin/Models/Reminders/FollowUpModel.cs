@@ -14,7 +14,7 @@ public partial record FollowUpModel : BaseNopModel
     public bool Enabled { get; set; }
 
     [NopResourceDisplayName("Admin.Promotions.Reminder.FollowUp.DelayBeforeSend")]
-    public int DelayBeforeSend { get; set; }
+    public int? DelayBeforeSend { get; set; }
 
     public int DelayPeriodId { get; set; }
 }

@@ -2,7 +2,7 @@
 
 <div asp-validation-summary="All"></div>
 
-<div class="content">
+<div class="app-content">
     <div class="form-horizontal">
         <div class="cards-group">
             <div class="card card-default">
@@ -75,7 +75,7 @@
                             <span asp-validation-for="ConversionsApiEnabled"></span>
                         </div>
                     </div>
-                    <nop-nested-setting asp-for="ConversionsApiEnabled" disable-auto-generation="true">
+                    <div class="nested-setting">
                         <div class="form-group row" id="pnlConversionsApiEnabled">
                             <div class="col-md-3">
                                 <nop-label asp-for="AccessToken" />
@@ -94,7 +94,7 @@
                                 <span asp-validation-for="AccessToken"></span>
                             </div>
                         </div>
-                    </nop-nested-setting>
+                    </div>
                     @if (!Model.HideStoresList)
                     {
                         <div class="form-group row">

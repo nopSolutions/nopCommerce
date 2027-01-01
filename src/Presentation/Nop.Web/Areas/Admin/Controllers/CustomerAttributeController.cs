@@ -223,6 +223,7 @@ public partial class CustomerAttributeController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_SETTINGS)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ValueCreatePopup(int customerAttributeId)
     {
         //try to get a customer attribute with the specified id
@@ -270,6 +271,7 @@ public partial class CustomerAttributeController : BaseAdminController
     }
 
     [CheckPermission(StandardPermission.Configuration.MANAGE_SETTINGS)]
+    [ValidateQueryParams]
     public virtual async Task<IActionResult> ValueEditPopup(int id)
     {
         //try to get a customer attribute value with the specified id

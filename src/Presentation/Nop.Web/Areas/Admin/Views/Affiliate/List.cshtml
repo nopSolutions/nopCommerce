@@ -12,20 +12,22 @@
     var hideSearchBlock = await genericAttributeService.GetAttributeAsync<bool>(await workContext.GetCurrentCustomerAsync(), hideSearchBlockAttributeName);
 }
 
-<div class="content-header clearfix">
-    <h1 class="float-left">
-        @T("Admin.Affiliates")
-    </h1>
-    <div class="float-right">
-        <a asp-action="Create" class="btn btn-primary">
-            <i class="fas fa-square-plus"></i>
-            @T("Admin.Common.AddNew")
-        </a>
-        @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.AffiliateListButtons, additionalData = Model })
+<div class="app-content-header">
+    <div class="container-fluid">
+        <h1>
+            @T("Admin.Affiliates")
+        </h1>
+        <div class="app-content-header-actions">
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="fas fa-square-plus"></i>
+                @T("Admin.Common.AddNew")
+            </a>
+            @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.AffiliateListButtons, additionalData = Model })
+        </div>
     </div>
 </div>
 
-<section class="content">
+<section class="app-content">
     <div class="container-fluid">
     <div class="form-horizontal">
         <div class="cards-group">
@@ -74,7 +76,7 @@
                                         <nop-editor asp-for="LoadOnlyWithOrders" />
                                     </div>
                                 </div>
-                                <nop-nested-setting asp-for="LoadOnlyWithOrders">
+                                <div class="nested-setting">
                                     <div class="form-group row">
                                         <div class="col-md-4">
                                             <nop-label asp-for="OrdersCreatedFromUtc" />
@@ -91,7 +93,7 @@
                                             <nop-editor asp-for="OrdersCreatedToUtc" />
                                         </div>
                                     </div>
-                                </nop-nested-setting>
+                                </div>
                             </div>
                         </div>
                         <div class="row">
@@ -131,6 +133,11 @@
                         },
                         ColumnCollection = new List<ColumnProperty>
                         {
+                            new ColumnProperty(nameof(AffiliateModel.CreatedOn))
+                            {
+                                Title = T("Admin.Affiliates.Fields.CreatedOn").Text,
+                                Render = new RenderDate()
+                            },
                             new ColumnProperty($"{nameof(AffiliateModel.Address)}.{nameof(AddressModel.FirstName)}")
                             {
                                 Title = T("Admin.Address.Fields.FirstName").Text

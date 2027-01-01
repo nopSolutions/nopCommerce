@@ -124,34 +124,28 @@ public class PunchOutService
             ?? throw new NopException("Unknown PunchOut identity.");
 
         // client validation verification
-        var storedIdentity = sender?.SharedSecretHash;
-        var incomingSecret = sharedSecret;
+        var incomingSecretHash = _punchOutIdentityService.CreateHashBySharedSecret(sharedSecret);
 
-        var incomingBytes = Encoding.UTF8.GetBytes(incomingSecret);
-        var expectedBytes = Encoding.UTF8.GetBytes(storedIdentity);
+        if (CommonHelper.FixedTimeEquals(incomingSecretHash, sender.SharedSecretHash)) 
+            return string.Empty;
 
-        if (!CryptographicOperations.FixedTimeEquals(incomingBytes, expectedBytes))
+        var errorXml = PunchOutXmlBuilder.BuildErrorResponse(new PunchOutErrorResponse
         {
-            var errorXml = PunchOutXmlBuilder.BuildErrorResponse(new PunchOutErrorResponse
-            {
-                StatusCode = "401",
-                StatusText = "Authentication Failed",
-                ErrorMessage = "Invalid shared secret"
-            });
+            StatusCode = "401",
+            StatusText = "Authentication Failed",
+            ErrorMessage = "Invalid shared secret"
+        });
 
-            await _punchOutLogService.LogAsync(new PunchOutLog
-            {
-                PayloadId = payloadId,
-                MessageTypeId = (int)PunchOutMessageType.SetupRequest,
-                DirectionId = (int)PunchOutDirection.Outbound,
-                RawXml = errorXml,
-                Error = "Invalid shared secret"
-            });
+        await _punchOutLogService.LogAsync(new PunchOutLog
+        {
+            PayloadId = payloadId,
+            MessageTypeId = (int)PunchOutMessageType.SetupRequest,
+            DirectionId = (int)PunchOutDirection.Outbound,
+            RawXml = errorXml,
+            Error = "Invalid shared secret"
+        });
 
-            return errorXml;
-        }
-
-        return string.Empty;
+        return errorXml;
     }
 
     /// <summary>
@@ -541,6 +535,7 @@ public class PunchOutService
                 Description = $"{name}{(!string.IsNullOrEmpty(attributes) ? $"({attributes})" : null)}",
                 Quantity = item.Quantity,
                 UnitPrice = priceValue,
+                UnitOfMeasure = _punchOutSettings.UnitOfMeasureCode ?? PunchOutDefaults.UnitOfMeasureCode,
                 CurrencyCode = currency.CurrencyCode
             });
         }
@@ -683,6 +678,9 @@ public class PunchOutService
                 //clear cache
                 var key = _staticCacheManager.PrepareKeyForDefaultCache(PunchOutDefaults.SessionTokenCacheKey, session.SessionId);
                 await _staticCacheManager.RemoveAsync(key);
+
+                //clear shopping cart
+                await _shoppingCartService.ClearShoppingCartAsync(customer, store.Id);
 
                 //standard logout 
                 await _authenticationService.SignOutAsync();

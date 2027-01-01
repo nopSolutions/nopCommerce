@@ -10,7 +10,7 @@
             <span asp-validation-for="AllowCustomersToSelectPageSize"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="AllowCustomersToSelectPageSize" disable-auto-generation="true">
+    <div class="nested-setting">
         <div class="form-group row advanced-setting" id="pnlPageSize">
             <div class="col-md-3">
                 <nop-label asp-for="PageSize" />
@@ -29,7 +29,7 @@
                 <span asp-validation-for="PageSizeOptions"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
     <div class="form-group row advanced-setting">
         <div class="col-md-3">
             <nop-label asp-for="PriceRangeFiltering" />
@@ -39,7 +39,7 @@
             <span asp-validation-for="PriceRangeFiltering"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="PriceRangeFiltering">
+    <div class="nested-setting">
         <div class="form-group row advanced-setting">
             <div class="col-md-3">
                 <nop-label asp-for="ManuallyPriceRange" />
@@ -50,7 +50,7 @@
             </div>
         </div>
         <div id="pnlPriceRange">
-            <nop-nested-setting asp-for="ManuallyPriceRange">
+            <div class="nested-setting">
                 <div class="form-group row advanced-setting">
                     <div class="col-md-3">
                         <nop-label asp-for="PriceFrom" />
@@ -69,9 +69,9 @@
                         <span asp-validation-for="PriceTo"></span>
                     </div>
                 </div>
-            </nop-nested-setting>
+            </div>
         </div>
-    </nop-nested-setting>
+    </div>
     <div class="form-group row advanced-setting">
         <div class="col-md-3">
             <nop-label asp-for="DisplayOrder" />

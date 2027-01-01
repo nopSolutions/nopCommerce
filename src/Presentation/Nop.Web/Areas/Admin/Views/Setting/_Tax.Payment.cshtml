@@ -11,7 +11,7 @@
             <span asp-validation-for="PaymentMethodAdditionalFeeIsTaxable"></span>
         </div>
     </div>
-    <nop-nested-setting asp-for="PaymentMethodAdditionalFeeIsTaxable">
+    <div class="nested-setting">
         <div class="form-group row">
             <div class="col-md-3">
                 <nop-override-store-checkbox asp-for="PaymentMethodAdditionalFeeIncludesTax_OverrideForStore" asp-input="PaymentMethodAdditionalFeeIncludesTax" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
@@ -32,5 +32,5 @@
                 <span asp-validation-for="PaymentMethodAdditionalFeeTaxClassId"></span>
             </div>
         </div>
-    </nop-nested-setting>
+    </div>
 </div>

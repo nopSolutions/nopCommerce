@@ -1,0 +1,36 @@
+﻿@model AffiliateCommissionEditModel
+
+@{
+    //page title
+    ViewBag.PageTitle = T("Admin.Affiliates.Commission.AddNew").Text;
+    //active menu item (system name)
+    NopHtml.SetActiveMenuItemSystemName("Affiliates");
+}
+
+<form asp-controller="Affiliate" asp-action="CreateCommission" method="post" id="commission-form">
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <h1>
+                @T("Admin.Affiliates.Commission.AddNew")
+                <small>
+                    <a asp-action="Edit" asp-route-id="@Model.AffiliateId">
+                        <i class="fas fa-arrow-circle-left"></i>
+                        @T("Admin.Affiliates.Commission.CreateOrUpdate.BackToAffiliate")
+                    </a>
+                </small>
+            </h1>
+            <div class="app-content-header-actions">
+                <button type="submit" name="save" class="btn btn-primary">
+                    <i class="far fa-floppy-disk"></i>
+                    @T("Admin.Common.Save")
+                </button>
+                <button type="submit" name="save-continue" class="btn btn-primary">
+                    <i class="far fa-floppy-disk"></i>
+                    @T("Admin.Common.SaveContinue")
+                </button>
+                @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.AffiliateCommissionDetailsButtons, additionalData = Model })
+            </div>
+        </div>
+    </div>
+    @await Html.PartialAsync("_CreateOrUpdateCommission", Model)
+</form>

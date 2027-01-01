@@ -166,7 +166,7 @@
                 dataType: 'json',
                 success: function(result) {
                     if (result.success) {
-                        window.location.href = '@Model.ReturnUrl';
+                        window.location.href = @Json.Serialize(Model.ReturnUrl);
                     } else {
                         notification(result.message || "@T("PhoneVerification.OtpCode.Error.Verification")", 'error');
                         otpInput.val("").prop("disabled", false).focus();

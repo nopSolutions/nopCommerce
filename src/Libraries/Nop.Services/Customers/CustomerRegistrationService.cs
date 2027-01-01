@@ -119,7 +119,7 @@ public partial class CustomerRegistrationService : ICustomerRegistrationService
         if (customerPassword.Password == null)
             return false;
 
-        return customerPassword.Password.Equals(savedPassword);
+        return CommonHelper.FixedTimeEquals(customerPassword.Password, savedPassword);
     }
 
     #endregion

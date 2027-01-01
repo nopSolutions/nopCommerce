@@ -78,12 +78,14 @@ public static class HtmlExtensions
 
         //default tab
         var standardTabName = $"{name}-standard-tab";
-        var standardTabSelected = string.IsNullOrEmpty(tabNameToSelect) || standardTabName == tabNameToSelect;
+        var allTabNames = helper.ViewData.Model.Locales.Select(l => $"{name}-{l.LanguageId}-tab").Append(standardTabName);
+        var standardTabSelected = string.IsNullOrEmpty(tabNameToSelect) || !allTabNames.Contains(tabNameToSelect) || standardTabName == tabNameToSelect;
+
         tabStrip.AppendLine(string.Format("<li class=\"nav-item\">"));
         if (standardTabSelected)
-            tabStrip.AppendLine($"<a class=\"nav-link active\" data-tab-name=\"{standardTabName}\" href=\"#{standardTabName}\" data-toggle=\"pill\" role=\"tab\" aria-selected=\"false\">{await localizationService.GetResourceAsync("Admin.Common.Standard")}</a>");
+            tabStrip.AppendLine($"<a class=\"nav-link active\" data-tab-name=\"{standardTabName}\" href=\"#{standardTabName}\" data-bs-toggle=\"pill\" role=\"tab\" aria-selected=\"false\">{await localizationService.GetResourceAsync("Admin.Common.Standard")}</a>");
         else
-            tabStrip.AppendLine($"<a class=\"nav-link\" data-tab-name=\"{standardTabName}\" href=\"#{standardTabName}\" data-toggle=\"pill\" role=\"tab\" aria-selected=\"false\">{await localizationService.GetResourceAsync("Admin.Common.Standard")}</a>");
+            tabStrip.AppendLine($"<a class=\"nav-link\" data-tab-name=\"{standardTabName}\" href=\"#{standardTabName}\" data-bs-toggle=\"pill\" role=\"tab\" aria-selected=\"false\">{await localizationService.GetResourceAsync("Admin.Common.Standard")}</a>");
         tabStrip.AppendLine("</li>");
 
         foreach (var locale in helper.ViewData.Model.Locales)
@@ -96,7 +98,7 @@ public static class HtmlExtensions
             tabStrip.AppendLine(string.Format("<li class=\"nav-item\">"));
             var iconUrl = helper.ViewContext.HttpContext.Request.PathBase + "/images/flags/" + language.FlagImageFileName;
             var active = localizedTabName == tabNameToSelect ? "active" : null;
-            tabStrip.AppendLine($"<a class=\"nav-link {active}\" data-tab-name=\"{localizedTabName}\" href=\"#{localizedTabName}\" data-toggle=\"pill\" role=\"tab\" aria-selected=\"false\"><img alt='' src='{iconUrl}'>{WebUtility.HtmlEncode(language.Name)}</a>");
+            tabStrip.AppendLine($"<a class=\"nav-link {active}\" data-tab-name=\"{localizedTabName}\" href=\"#{localizedTabName}\" data-bs-toggle=\"pill\" role=\"tab\" aria-selected=\"false\"><img alt='' src='{iconUrl}'>{WebUtility.HtmlEncode(language.Name)}</a>");
 
             tabStrip.AppendLine("</li>");
         }
@@ -125,15 +127,6 @@ public static class HtmlExtensions
         tabStrip.AppendLine("</div>");
         tabStrip.AppendLine("</div>");
         tabStrip.AppendLine("</div>");
-
-        //render tabs script
-        var script = new TagBuilder("script");
-        script.InnerHtml.AppendHtml(
-            "$(function() {" +
-            "bindBootstrapTabSelectEvent('" + name + "', 'selected-tab-name-" + name + "');" +
-            "});");
-        var scriptTag = await script.RenderHtmlContentAsync();
-        tabStrip.AppendLine(scriptTag);
 
         return new HtmlString(tabStrip.ToString());
     }
@@ -196,7 +189,7 @@ public static class HtmlExtensions
         return new HtmlString($@"
                 <script>
                     $(function() {{
-                        $('<li><a data-tab-name='{tabId}' data-toggle='tab' href='#{tabId}'>{tabName}</a></li>').appendTo('#{eventMessage.TabStripName} .nav-tabs:first');
+                        $('<li><a data-tab-name='{tabId}' data-bs-toggle='tab' href='#{tabId}'>{tabName}</a></li>').appendTo('#{eventMessage.TabStripName} .nav-tabs:first');
                         $.get('{url}', function(result) {{
                             $(`<div class='tab-pane' id='{tabId}'>` + result + `</div>`).appendTo('#{eventMessage.TabStripName} .tab-content:first');
                         }});
@@ -217,7 +210,7 @@ public static class HtmlExtensions
         return new HtmlString($@"
                 <script>
                     $(function() {{
-                        $(`<li><a data-tab-name='{tabId}' data-toggle='tab' href='#{tabId}'>{tabName}</a></li>`).appendTo('#{eventMessage.TabStripName} .nav-tabs:first');
+                        $(`<li><a data-tab-name='{tabId}' data-bs-toggle='tab' href='#{tabId}'>{tabName}</a></li>`).appendTo('#{eventMessage.TabStripName} .nav-tabs:first');
                         $(`<div class='tab-pane' id='{tabId}'>{contentModel}</div>`).appendTo('#{eventMessage.TabStripName} .tab-content:first');
                     }});
                 </script>");
@@ -240,7 +233,7 @@ public static class HtmlExtensions
         var builder = new TagBuilder("div");
         builder.MergeAttribute("title", value);
         builder.MergeAttribute("class", "ico-help");
-        builder.MergeAttribute("data-toggle", "tooltip");
+        builder.MergeAttribute("data-bs-toggle", "tooltip");
         var icon = new StringBuilder();
         icon.Append("<i class='fas fa-circle-question'></i>");
         builder.InnerHtml.AppendHtml(icon.ToString());
